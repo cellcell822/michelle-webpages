@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e9f2">
+<title>Stage Three｜AI & Modern AI Systems</title>
+<style>
+:root{--bg:#fff8fc;--paper:#ffffff;--pink:#f6dce9;--pink2:#fbeaf2;--ink:#20243a;--muted:#60647a;--purple:#57416f;--line:#ead9e4;--blue:#244b72;--shadow:0 8px 28px rgba(72,43,70,.08)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.72}
+a{color:#315d89} .hero{padding:48px 22px 36px;background:linear-gradient(135deg,#f8e5ef,#f1eafa 60%,#e9f2fb);border-bottom:1px solid var(--line)}
+.wrap{max-width:1060px;margin:auto} .eyebrow{letter-spacing:.16em;font-size:.78rem;font-weight:800;color:var(--purple)} h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.15;margin:.5rem 0;color:#2c2440} .hero p{max-width:820px;color:#45445b;font-size:1.03rem}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px} .pill{background:#fff9;border:1px solid #dfcddd;padding:6px 12px;border-radius:99px;font-size:.86rem;font-weight:700}
+main{max-width:1060px;margin:26px auto;padding:0 18px 60px} .notice,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.notice{border-left:5px solid #b77b9d} .notice b{color:var(--purple)} h2{margin:0;color:#332849;font-size:1.55rem} h3{color:#3b3152} h4{margin:0 0 7px;color:#513d66} .zh{margin:2px 0;color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px} .mini{background:#fffafd;border:1px solid var(--line);border-radius:14px;padding:14px} .mini b{display:block;color:var(--purple)} .progress-wrap{margin:18px 0} .progress-label{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem} progress{width:100%;height:13px;accent-color:#a65f8c}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0} .nav a,.btn{text-decoration:none;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:10px;font-size:.9rem;font-weight:700} .week{margin:28px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.week-head{display:flex;align-items:center;gap:15px;margin-bottom:12px} .week-no{background:var(--pink2);color:#6d3f61;border:1px solid #ebd2e1;border-radius:13px;padding:10px 12px;font-weight:900;font-size:.83rem;min-width:90px;text-align:center} .goal{background:#fbf4f8;border-radius:12px;padding:12px 14px;color:#45445b}
+.lesson{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden;background:#fff} .lesson summary{cursor:pointer;list-style:none;padding:15px;display:flex;align-items:center;gap:12px} .lesson summary::-webkit-details-marker{display:none} .lesson summary b{display:block;color:#332849} .lesson summary small{display:block;color:var(--muted);font-size:.88rem} .lesson-tag{background:#eee7f4;color:#57416f;border-radius:8px;padding:5px 8px;font-size:.76rem;font-weight:900;white-space:nowrap} .chev{margin-left:auto;color:#785a7a;font-size:1.2rem} .lesson[open] .chev{transform:rotate(45deg)} .lesson-body{padding:0 17px 17px;border-top:1px solid #f0e4ec} .concept{padding-top:12px} .concept p{margin:.7em 0} .concept li{margin:.35em 0} .concept table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem} .concept th,.concept td{border:1px solid var(--line);padding:8px;text-align:left} .concept th{background:#f8edf4} pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#202337;color:#f6eefa;padding:14px;border-radius:12px;font-size:.88rem;line-height:1.55} .analogy{background:#f2f6fb;border-left:4px solid #7294b4;padding:12px 14px;border-radius:9px;margin:14px 0} .task,.resources{margin-top:14px;background:#fcf8fb;border:1px solid var(--line);padding:13px 14px;border-radius:12px} .task p,.resources p{margin:0} .done{display:flex;align-items:center;gap:9px;margin-top:14px;font-weight:700;color:#4c5367} .done input{width:18px;height:18px;accent-color:#98618c}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px} .resource-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px} .resource-card b{color:#433050} .resource-card span{font-size:.88rem;color:var(--muted)} .resource-card em{font-size:.82rem;font-style:normal;font-weight:800;color:#315d89;margin-top:4px}
+input[type=search]{width:100%;padding:12px 14px;border:1px solid #d9c8d5;border-radius:12px;font-size:1rem;background:white;color:var(--ink)} .footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px} .small{font-size:.9rem;color:var(--muted)} .checklist li{margin:.55em 0} .toplink{position:fixed;bottom:16px;right:16px;background:#493956;color:white;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:var(--shadow);font-size:.85rem}
+@media(max-width:620px){.hero{padding:34px 18px 28px}main{padding:0 12px 45px}.week{padding:15px}.week-head{align-items:flex-start}.week-no{min-width:76px;font-size:.74rem}.lesson summary{padding:12px;gap:8px}.lesson-body{padding:0 12px 13px}.concept table{font-size:.82rem}}
+@media print{.toplink,.nav,.progress-wrap,input[type=search]{display:none}body{background:white}.week,.panel,.notice{box-shadow:none;break-inside:avoid}.lesson{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">32-WEEK AI & COMPUTER SCIENCE SELF-STUDY PROGRAMME</div>
+<h1>STAGE THREE<br>AI & MODERN AI SYSTEMS</h1>
+<p><b>人工智能與現代 AI 系統｜Weeks 17–24</b><br>從理解 AI 的基本原理，走到 Machine Learning、Neural Networks、Generative AI、LLMs、Prompt Engineering、RAG、AI Agents 及 Responsible AI。課程以概念理解及實際應用為主，不以成為專業 AI Engineer 為目標。</p>
+<div class="pills"><span class="pill">8 Weeks</span><span class="pill">16 Lessons</span><span class="pill">Bilingual 中英雙語</span><span class="pill">Beginner-friendly</span><span class="pill">3–5 hours / week</span></div>
+</div></header>
+<main>
+<section class="notice"><b>學習定位｜How to use this stage</b><p>Stage Two 已建立 Python、資料、資料庫、網頁、API 及 Software Engineering 基礎。Stage Three 會把這些知識連接到 AI。你不需要一開始就訓練大型模型，也不需要先掌握高等數學；先理解概念，再用小型實驗驗證。</p><p><b>建議節奏：</b>每週約 3–5 小時：閱讀及觀看 1–2 小時、實作 1–2 小時、反思及測驗 30–60 分鐘。先完成核心概念，不必追求每個框架或工具。</p></section>
+<section class="panel">
+<h2>Stage Three Learning Map｜課程地圖</h2>
+<div class="grid">
+<div class="mini"><b>W17 · AI Foundations</b>AI、ML、DL、Generative AI、AI 系統流程</div>
+<div class="mini"><b>W18 · Machine Learning</b>監督式／非監督式／強化學習、回歸、分類、評估</div>
+<div class="mini"><b>W19 · Neural Networks</b>神經網絡、Deep Learning、Embeddings、Transformers</div>
+<div class="mini"><b>W20 · Generative AI</b>LLMs、Tokens、Inference、Multimodal AI</div>
+<div class="mini"><b>W21 · Prompt Engineering</b>提示設計、進階技巧、評估與協作流程</div>
+<div class="mini"><b>W22 · RAG</b>知識庫、向量搜尋、文件問答、來源引用</div>
+<div class="mini"><b>W23 · AI Agents</b>工具使用、Agent loop、Memory、Guardrails</div>
+<div class="mini"><b>W24 · Responsible AI</b>偏見、私隱、安全、專題整合</div>
+</div>
+<div class="progress-wrap"><div class="progress-label"><span>My learning progress｜我的學習進度</span><span id="progressText">0 / 16 lessons</span></div><progress id="progressBar" value="0" max="16"></progress><p class="small">勾選每課底部的完成欄，進度會在此頁面即時更新。此進度只保存在目前瀏覽器頁面工作階段中。</p></div>
+<div class="nav"><a href="#week17">Week 17</a><a href="#week18">Week 18</a><a href="#week19">Week 19</a><a href="#week20">Week 20</a><a href="#week21">Week 21</a><a href="#week22">Week 22</a><a href="#week23">Week 23</a><a href="#week24">Week 24</a><a href="#resources">Resources</a><a href="#capstone">Capstone</a></div>
+</section>
+<section class="panel"><h2>How to study each lesson｜每課學習方法</h2>
+<ol class="checklist"><li><b>Understand the concept：</b>先用自己的話解釋概念，不要只背定義。</li><li><b>Connect to a real example：</b>找一個教育、日常生活、商業或金融例子。</li><li><b>Try the practical task：</b>完成實作任務，遇到不明白的地方才查工具及文件。</li><li><b>Question the AI output：</b>要求 AI 解釋、舉反例及指出限制，再自行核實。</li><li><b>Reflect：</b>寫下「我學懂了甚麼、仍不明白甚麼、可應用在哪裏」。</li></ol>
+</section>
+<div class="panel"><h2>Search lessons｜搜尋課程內容</h2><input type="search" id="searchBox" placeholder="輸入關鍵字，例如 RAG、Transformer、Prompt、Agent、Bias…"></div>
+
+    <section class="week" id="week17">
+      <div class="week-head"><div class="week-no">WEEK 17</div><div><h2>AI Foundations</h2><p class="zh">人工智能基礎與 AI 系統全貌</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>建立 AI、Machine Learning、Deep Learning、Generative AI 的清晰地圖，理解 AI 系統由資料到結果的流程。</p>
+      
+        <details class="lesson" id="w17-l1">
+          <summary><span class="lesson-tag">Lesson 1</span><span><b>What is AI? — AI, ML, Deep Learning &amp; Generative AI</b><small>甚麼是人工智能？分辨 AI、機器學習、深度學習與生成式 AI</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Artificial Intelligence (AI，人工智能)</b> 是一個廣泛領域，目標是讓電腦完成一些通常需要人類智能的工作，例如辨認圖片、理解語言、預測數字、規劃路線或生成文字。</p>
+<p><b>Machine Learning (ML，機器學習)</b> 是 AI 的一種方法：不是逐條寫死所有規則，而是讓電腦從例子和資料中找出規律，再用規律處理新資料。</p>
+<p><b>Deep Learning (DL，深度學習)</b> 是 ML 的一個分支，使用多層 <i>Neural Networks（神經網絡）</i> 學習複雜模式。它常用於圖片、語音、文字及大型模型。</p>
+<p><b>Generative AI（生成式 AI）</b> 能生成新內容，例如文字、圖片、音樂、語音或程式碼。大型語言模型（LLM）是生成式 AI 的重要類型，但不是所有 AI 都是生成式 AI。</p>
+<div class="analogy"><b>生活比喻：</b> AI 是整個「智能工具箱」；ML 是從大量例子學習的方法；DL 是其中一種較複雜的學習方法；Generative AI 是能創作新內容的一類應用。</div>
+<p><b>English key idea:</b> AI is the broad field. Machine learning is an approach that learns patterns from data. Deep learning uses multi-layer neural networks. Generative AI creates new content based on learned patterns.</p>
+<p><b>例子：</b>垃圾郵件分類是 ML；手機人臉辨識常用 DL；ChatGPT 撰寫文章屬於 Generative AI；導航路線規劃亦可使用 AI，但不一定是生成式 AI。</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>把以下例子分類：垃圾郵件分類、語音轉文字、AI 生成海報、地圖路線規劃。每個例子可能涉及多種技術，寫出主要任務及原因。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google AI — Learn AI Skills；Microsoft Learn — AI Concepts</p></div>
+            <label class="done"><input type="checkbox" data-key="w17-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w17-l2">
+          <summary><span class="lesson-tag">Lesson 2</span><span><b>How an AI System Works — Data, Models &amp; Evaluation</b><small>AI 系統如何運作？資料、模型與評估</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p>一個 AI 系統不只是「一個聰明的模型」。它通常包括 <b>Problem Definition（界定問題）</b>、<b>Data（資料）</b>、<b>Model（模型）</b>、<b>Training（訓練）</b>、<b>Evaluation（評估）</b>、<b>Deployment（部署）</b> 及 <b>Monitoring（監察）</b>。</p>
+<ol><li>先問：我們想解決甚麼問題？例如預測學生是否需要額外支援。</li><li>收集合適、合法及具代表性的資料。</li><li>選擇模型，讓它從訓練資料中學習。</li><li>用模型未見過的資料測試，檢查能否處理新情況。</li><li>部署後持續監察，因為現實世界和資料會改變。</li></ol>
+<p><b>Model（模型）</b> 是從資料中學到的數學模式；它不是人類，也不代表它真正理解事情。模型輸出通常是預測、分類、分數或生成內容。</p>
+<p><b>Evaluation（評估）</b> 不應只問「看起來準不準」，還要問：錯誤會造成甚麼後果？對不同群體是否公平？資料是否過時？結果是否可解釋？</p>
+<p><b>English key idea:</b> An AI solution is a complete system. A model is only one component. Data quality, evaluation, deployment, monitoring, and human oversight all matter.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>畫出一個 AI 系統流程圖：界定問題 → 收集資料 → 訓練 → 測試 → 使用 → 監察。為「預測每月家庭開支」列出可能資料及三項風險。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google Machine Learning Crash Course — ML models &amp; datasets；Microsoft Learn — AI Concepts</p></div>
+            <label class="done"><input type="checkbox" data-key="w17-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+    <section class="week" id="week18">
+      <div class="week-head"><div class="week-no">WEEK 18</div><div><h2>Machine Learning</h2><p class="zh">機器學習：讓電腦從資料中學習</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>理解監督式、非監督式及強化學習，掌握訓練資料、特徵、標籤、預測與模型評估。</p>
+      
+        <details class="lesson" id="w18-l1">
+          <summary><span class="lesson-tag">Lesson 3</span><span><b>Types of Machine Learning</b><small>機器學習的三大類型</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Supervised Learning（監督式學習）</b>：資料有正確答案（label）。模型看過例子後學習輸入與答案的關係。例如用樓面面積、地區和樓齡預測樓價。</p>
+<p><b>Unsupervised Learning（非監督式學習）</b>：資料沒有預先提供答案，模型嘗試找出群組或結構。例如按購物習慣把顧客分群。</p>
+<p><b>Reinforcement Learning（強化學習）</b>：Agent 在環境中採取行動，根據 Reward（獎勵）或 Penalty（懲罰）學習策略。例如訓練程式玩遊戲或控制機械人。</p>
+<table><tr><th>類型</th><th>資料特點</th><th>例子</th></tr><tr><td>Supervised</td><td>有答案標籤</td><td>預測房價、分類垃圾郵件</td></tr><tr><td>Unsupervised</td><td>沒有答案標籤</td><td>顧客分群、找相似模式</td></tr><tr><td>Reinforcement</td><td>行動及回饋</td><td>遊戲策略、機械人控制</td></tr></table>
+<p><b>English key idea:</b> Supervised learning learns from labelled examples; unsupervised learning discovers structure without labels; reinforcement learning learns through actions and rewards.</p>
+<div class="analogy"><b>比喻：</b>監督式像有答案的練習；非監督式像自己整理一堆未分類物品；強化學習像試玩遊戲，根據得分調整策略。</div></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>把以下任務配對學習類型：預測考試分數、把客戶分成幾種消費群、訓練 AI 玩棋類遊戲。說明理由。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google Machine Learning Crash Course；Microsoft AI for Beginners（繁體中文香港版可選）</p></div>
+            <label class="done"><input type="checkbox" data-key="w18-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w18-l2">
+          <summary><span class="lesson-tag">Lesson 4</span><span><b>Regression, Classification &amp; Model Evaluation</b><small>回歸、分類與模型表現評估</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Regression（回歸）</b> 預測一個數值，例如下月電費、樓價或銷售額。輸出通常是連續數字。</p>
+<p><b>Classification（分類）</b> 預測類別，例如郵件是垃圾郵件或正常郵件、交易是否可疑、圖片屬於貓還是狗。</p>
+<p>模型要用不同資料集測試：<b>Training Set</b> 用來學習；<b>Validation Set</b> 用來調整模型；<b>Test Set</b> 用來作較客觀的最後評估。若用測試答案反覆調整模型，測試結果便不再客觀。</p>
+<p><b>Overfitting（過度擬合）</b>：模型太熟悉訓練資料，連雜訊也記住了；訓練表現很好，但遇到新資料便失準。<b>Underfitting（欠擬合）</b>：模型太簡單，連主要規律也未學好。</p>
+<p>分類模型可看 <b>Accuracy（準確率）</b>、<b>Precision（精確率）</b>、<b>Recall（召回率）</b> 及 <b>Confusion Matrix（混淆矩陣）</b>。例如疾病篩查時，只看 Accuracy 可能掩蓋漏診問題。</p>
+<p><b>English key idea:</b> Regression predicts quantities; classification predicts categories. Evaluate on unseen data and choose metrics that reflect the real cost of errors.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>用一個例子分辨 Regression 和 Classification。再想像 100 封電郵中只有 2 封是垃圾郵件：為何 98% Accuracy 未必代表模型很好？</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google ML Crash Course — Linear Regression, Classification, Datasets &amp; Generalization；scikit-learn</p></div>
+            <label class="done"><input type="checkbox" data-key="w18-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+    <section class="week" id="week19">
+      <div class="week-head"><div class="week-no">WEEK 19</div><div><h2>Neural Networks &amp; Deep Learning</h2><p class="zh">神經網絡、深度學習與模型架構</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>以直觀方式理解神經元、權重、訓練、Embedding、Transformer，以及圖片和語言 AI 的基本原理。</p>
+      
+        <details class="lesson" id="w19-l1">
+          <summary><span class="lesson-tag">Lesson 5</span><span><b>Neural Networks — Neurons, Weights &amp; Learning</b><small>神經網絡：神經元、權重與學習</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Neural Network（神經網絡）</b> 是由多個計算單元組成的模型。每個人工 <b>Neuron（神經元）</b> 接收數字輸入，乘上不同的 <b>Weights（權重）</b>，加上 Bias（偏差），再經過 Activation Function（激活函數）產生輸出。</p>
+<p>簡化概念：輸入資料 → Hidden Layers（隱藏層）→ Output Layer（輸出層）。每一層會把資料轉換成新的表示，讓模型逐步學習複雜模式。</p>
+<p>訓練時，模型先作預測，再計算預測與正確答案的差距（<b>Loss</b>）。透過 <b>Backpropagation（反向傳播）</b> 計算權重應如何調整，再用 <b>Gradient Descent（梯度下降）</b> 等方法更新權重，反覆改善。</p>
+<p>不需要現在手算微積分。先掌握概念：模型預測 → 衡量錯誤 → 調整參數 → 再預測。</p>
+<p><b>English key idea:</b> A neural network transforms inputs through layers of weighted computations. During training, it adjusts its parameters to reduce a loss function.</p>
+<div class="analogy"><b>比喻：</b>像一組逐層處理資料的團隊。每層負責提取一些線索，最後一層綜合線索作出預測。</div></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>用自己的話解釋 Input、Hidden Layer、Output、Weight、Loss。用「辨認手寫數字」描述一次模型如何從錯誤中改善。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google ML Crash Course — Neural Networks；3Blue1Brown — Neural Networks 視覺教學</p></div>
+            <label class="done"><input type="checkbox" data-key="w19-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w19-l2">
+          <summary><span class="lesson-tag">Lesson 6</span><span><b>Deep Learning, Embeddings &amp; Transformers</b><small>深度學習、向量表示與 Transformer</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Deep Learning</b> 使用較深、多層的神經網絡處理複雜資料。圖片模型可能由邊緣、形狀逐步辨認物件；語言模型則要處理詞語、上下文及長距離關係。</p>
+<p><b>Embedding（嵌入向量）</b> 是把文字、圖片或其他資料轉成一串數字，讓模型能比較它們在意義或特徵上的相似程度。意思相近的句子，在合適的 embedding space 中通常會比較接近。</p>
+<p><b>Transformer</b> 是一種重要的神經網絡架構。它使用 <b>Attention（注意力機制）</b>，讓模型在處理某個詞時，能參考輸入中其他相關部分。這是現代許多大型語言模型的重要基礎。</p>
+<p><b>Token</b> 是模型處理文字的單位，可以是一個完整詞、詞的一部分、標點或其他片段；Token 不等於字數，也不一定等於英文單字。</p>
+<p><b>English key idea:</b> Embeddings represent content as vectors. Transformers use attention to model relationships among tokens and are a core architecture behind many modern language models.</p>
+<p>提示：理解概念比背公式重要。Embedding 並不是「真正理解」的證明；它只是有用的數值表示。</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>找三句意思相近及三句意思不同的句子，請 AI 解釋它們可能如何被 embedding 表示。再用生活比喻解釋 Attention。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google ML Crash Course — Embeddings &amp; Intro to LLMs；Hugging Face Course；3Blue1Brown</p></div>
+            <label class="done"><input type="checkbox" data-key="w19-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+    <section class="week" id="week20">
+      <div class="week-head"><div class="week-no">WEEK 20</div><div><h2>Generative AI &amp; LLMs</h2><p class="zh">生成式 AI、大型語言模型與多模態 AI</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>理解生成式 AI 的生成方式、LLM 的基本運作、Token、Context Window，以及文字、圖片、語音等多模態能力。</p>
+      
+        <details class="lesson" id="w20-l1">
+          <summary><span class="lesson-tag">Lesson 7</span><span><b>Generative AI &amp; Large Language Models</b><small>生成式 AI 與大型語言模型</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Generative AI</b> 從訓練中學到的模式生成新內容。它可以寫文章、摘要文件、產生圖片、協助寫程式或生成語音。</p>
+<p><b>Large Language Model (LLM，大型語言模型)</b> 是在大量文字資料上訓練的模型。典型的自回歸語言模型會根據前文，估計下一個 Token 的機率，再逐步生成後續內容。</p>
+<p>這並不等於它像人一樣理解世界。模型可以產生流暢答案，但仍可能出現 <b>Hallucination（幻覺／虛構內容）</b>，例如捏造研究、數字或來源。</p>
+<p><b>Training（訓練）</b> 是模型學習參數的過程；<b>Inference（推論）</b> 是已訓練模型接收輸入並產生輸出的過程。一般使用者與 ChatGPT 對話，主要是在進行 inference，而不是每次都重新訓練模型。</p>
+<p><b>Context Window（上下文視窗）</b> 是模型在一次處理中可參考的 Token 範圍。它有容量限制，長文件亦可能需要分段處理。</p>
+<p><b>English key idea:</b> An LLM generates text by predicting tokens based on context. Fluency does not guarantee factual accuracy; verify important claims.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>請 AI 用「接龍遊戲」比喻解釋 next-token prediction。然後問它三條需要查證的事實問題，練習核對來源而不是只相信答案。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google Introduction to LLMs；Microsoft Generative AI for Beginners；Hugging Face Course</p></div>
+            <label class="done"><input type="checkbox" data-key="w20-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w20-l2">
+          <summary><span class="lesson-tag">Lesson 8</span><span><b>Multimodal AI — Text, Images, Audio &amp; Video</b><small>多模態 AI：文字、圖片、語音與影片</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Multimodal AI（多模態人工智能）</b> 能處理或結合多種資料形式（modalities），例如文字、圖片、聲音及影片。傳統文字模型主要處理文字；多模態系統可以讓使用者上載圖片並提問，或以語音對話。</p>
+<p><b>Computer Vision（電腦視覺）</b> 涉及圖片分類、物件偵測、影像分割及 OCR（光學文字辨識）。<b>Speech AI</b> 可包括 Speech-to-Text（語音轉文字）、Text-to-Speech（文字轉語音）及語音理解。</p>
+<p>多模態輸入不是沒有風險：圖片可能包含個人資料；OCR 可能看錯字；語音辨識可能受口音、背景聲及語言混合影響；影片摘要亦可能漏掉關鍵細節。</p>
+<p><b>English key idea:</b> Multimodal systems work across different forms of information, such as text, images, audio, and video. Always consider input quality, privacy, and modality-specific errors.</p>
+<div class="analogy"><b>例子：</b>把一張數學題照片交給 AI，叫它解釋步驟；把會議錄音轉成文字再整理重點；把產品圖片配合文字描述作分類。</div></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>選擇一張不含私人資料的物件照片，讓多模態 AI 描述它。記錄 AI 看對及看錯的地方，並解釋錯誤可能來自哪種輸入限制。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google AI Learn；Microsoft AI Concepts；Hugging Face — Tasks</p></div>
+            <label class="done"><input type="checkbox" data-key="w20-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+    <section class="week" id="week21">
+      <div class="week-head"><div class="week-no">WEEK 21</div><div><h2>Prompt Engineering &amp; AI Collaboration</h2><p class="zh">提示工程、AI 協作與輸出評估</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>掌握清晰指令、背景、限制、輸出格式、迭代及評估，建立可重用的 AI 工作流程。</p>
+      
+        <details class="lesson" id="w21-l1">
+          <summary><span class="lesson-tag">Lesson 9</span><span><b>Prompt Engineering Fundamentals</b><small>提示工程基礎：如何清楚指示 AI</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Prompt（提示）</b> 是給生成式 AI 的輸入指令。好的 Prompt 不只是「問得長」，而是讓任務、背景、要求及成功標準清楚。</p>
+<p>可用以下結構：<b>Role</b>（角色／專業角度）、<b>Task</b>（任務）、<b>Context</b>（背景資料）、<b>Constraints</b>（限制）、<b>Output Format</b>（輸出格式）、<b>Success Criteria</b>（成功標準）。</p>
+<pre><code>Task: Explain compound interest.
+Audience: A beginner with no finance background.
+Context: Use a simple savings example.
+Constraints: Avoid jargon; explain every key term.
+Output: Traditional Chinese with English keywords,
+one worked example, and three quiz questions.</code></pre>
+<p>可以要求模型先列出假設、指出不確定之處、比較不同方案，或在資料不足時先提出一個澄清問題。</p>
+<p><b>English key idea:</b> A strong prompt specifies the task, context, constraints, audience, and desired output. Prompting is an iterative process, not a magic formula.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>把一個模糊指令（例如「教我 AI」）改寫成包含 Task、Audience、Context、Constraints、Output 的完整 Prompt。比較兩次答案。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>OpenAI prompting guides；Google Prompting Essentials；Microsoft Generative AI for Beginners</p></div>
+            <label class="done"><input type="checkbox" data-key="w21-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w21-l2">
+          <summary><span class="lesson-tag">Lesson 10</span><span><b>Advanced Prompting, Evaluation &amp; AI Workflow</b><small>進階提示、答案評估與 AI 工作流程</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p>進階技巧包括：<b>Few-shot prompting</b>（提供少量示例）、<b>Decomposition</b>（把複雜任務拆成小步驟）、<b>Structured Output</b>（要求表格、JSON 或固定欄位）、<b>Critique and revise</b>（先檢查再修訂）。</p>
+<p>對重要任務，不要只問「答案好不好」。建立評估準則，例如：Accuracy（準確性）、Completeness（完整性）、Relevance（相關性）、Clarity（清晰度）、Traceability（能否追溯來源）及 Safety（安全性）。</p>
+<p><b>Workflow（工作流程）</b>：輸入資料 → AI 初步處理 → 人類檢查 → 修正 → 輸出 → 記錄版本。對高風險決定，保留 Human-in-the-loop（人類監督）。</p>
+<p>不要把機密、學生個人資料、身份證號碼、密碼或未經授權的文件貼到一般 AI 工具。先了解所用服務的資料處理及隱私設定。</p>
+<p><b>English key idea:</b> Evaluate AI outputs against explicit criteria. Break complex work into steps, verify sources, protect sensitive data, and keep humans responsible for consequential decisions.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>建立一張 5 項評分表，評估 AI 對一篇文章的摘要。故意找一個有錯誤的答案，練習指出錯誤、要求修正及核對來源。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>OpenAI platform documentation；Microsoft Generative AI for Beginners — Prompt Engineering</p></div>
+            <label class="done"><input type="checkbox" data-key="w21-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+    <section class="week" id="week22">
+      <div class="week-head"><div class="week-no">WEEK 22</div><div><h2>RAG &amp; Knowledge Systems</h2><p class="zh">檢索增強生成與個人知識系統</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>理解如何讓 LLM 參考指定文件，學會 Chunking、Embeddings、Vector Search、Retrieval 及 Citation 的概念。</p>
+      
+        <details class="lesson" id="w22-l1">
+          <summary><span class="lesson-tag">Lesson 11</span><span><b>Why RAG? — Retrieval-Augmented Generation</b><small>為何需要 RAG？檢索增強生成</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>RAG（Retrieval-Augmented Generation，檢索增強生成）</b> 是一種把外部資料檢索與生成式 AI 結合的方法。模型回答問題前，系統先從指定文件或知識庫找出相關內容，再把內容交給 LLM 作答。</p>
+<p>為何需要 RAG？LLM 的內在知識可能不是最新，也未必知道你的私人或機構文件。RAG 可以讓答案參考較相關的外部資料，並提供來源線索。</p>
+<p>基本流程：文件 → 分段（Chunking）→ 建立 Embeddings → 存入索引／向量資料庫 → 使用者提問 → Retrieval（檢索相關片段）→ LLM 根據片段回答 → 顯示來源。</p>
+<p>RAG 不是保證正確的魔法。若文件過時、分段不當、檢索錯誤或模型忽略來源，答案仍可能錯誤。要測試「找不找得到」及「有沒有忠實回答」。</p>
+<p><b>English key idea:</b> RAG retrieves relevant external information and supplies it to a language model as context. It can improve grounding, but retrieval quality and source quality still determine reliability.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>假設你有 20 份課程 PDF。設計一個 RAG 問答系統，寫出文件如何進入知識庫、問題如何找到答案，以及如何顯示來源。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Microsoft Learn — RAG；Microsoft Generative AI for Beginners；Hugging Face</p></div>
+            <label class="done"><input type="checkbox" data-key="w22-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w22-l2">
+          <summary><span class="lesson-tag">Lesson 12</span><span><b>Build a Simple Knowledge Assistant</b><small>設計簡易知識助理：文件、向量搜尋與引用</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p>本課以系統設計為主，不要求立即建立昂貴或複雜的技術環境。先理解五個元件：</p>
+<ol><li><b>Document Loader</b>：讀取 PDF、Word、網頁或文字檔。</li><li><b>Chunking</b>：把長文件切成有意義的小段，保留標題及頁碼等 metadata。</li><li><b>Embedding Model</b>：把每段內容轉成向量。</li><li><b>Vector Store / Search</b>：儲存向量並找出相似內容。</li><li><b>LLM + Citations</b>：根據檢索片段生成答案，並標示文件來源。</li></ol>
+<p>簡化 Python 示意（只展示概念，並非完整可執行系統）：</p>
+<pre><code>question = "What is the assessment policy?"
+chunks = retrieve_relevant_chunks(question, knowledge_base)
+answer = llm_answer(
+    question=question,
+    context=chunks,
+    instruction="Use the context. Cite sources. Say if unknown."
+)</code></pre>
+<p>測試時要加入無答案問題，例如問文件中沒有的政策，檢查系統會否坦白說「資料不足」，而不是自行編造。</p>
+<p><b>English key idea:</b> A knowledge assistant needs document ingestion, chunking, embeddings, retrieval, grounded generation, and source attribution.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>用 3 份公開或自製文件建立一個迷你知識庫設計。寫出 5 條答案可在文件找到的問題，以及 2 條文件沒有答案的問題。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>LlamaIndex；LangChain Retrieval；Chroma documentation；Microsoft RAG learning</p></div>
+            <label class="done"><input type="checkbox" data-key="w22-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+    <section class="week" id="week23">
+      <div class="week-head"><div class="week-no">WEEK 23</div><div><h2>AI Agents &amp; Automation</h2><p class="zh">AI Agents、工具使用與自動化</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>分辨 Chatbot、Workflow 與 Agent，理解工具呼叫、規劃、記憶、權限及安全邊界。</p>
+      
+        <details class="lesson" id="w23-l1">
+          <summary><span class="lesson-tag">Lesson 13</span><span><b>What Is an AI Agent? — Tools, Goals &amp; Loops</b><small>甚麼是 AI Agent？工具、目標與行動循環</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>AI Agent（人工智能代理）</b> 是一個能根據目標，利用模型及工具逐步完成任務的系統。它可能會規劃步驟、呼叫工具、讀取結果，再決定下一步。</p>
+<p>簡化 Agent loop：<b>Observe</b>（接收資訊）→ <b>Plan</b>（規劃）→ <b>Act</b>（使用工具／採取行動）→ <b>Observe result</b>（檢查結果）→ 重複或完成。</p>
+<p><b>Tool Use / Function Calling</b> 讓模型選擇呼叫一個明確定義的功能，例如搜尋資料、計算數字、讀取日曆或查詢資料庫。模型提出工具呼叫，不代表它可以任意存取所有系統；權限由應用程式及使用者設定。</p>
+<p><b>Chatbot</b> 通常以對話回應；<b>Workflow</b> 是預先設計的步驟；<b>Agent</b> 通常有較多動態決策空間。三者可以結合。</p>
+<p><b>English key idea:</b> An agent uses a model, tools, and a control loop to pursue a goal. Tool permissions, verification, and stopping conditions are essential.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>設計一個「每週整理公開 AI 新聞」Agent。列出目標、可用工具、每一步的輸入輸出、停止條件，以及哪些行動必須先由人批准。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Google Build AI Agents；Microsoft AI Agents learning；OpenAI Agents documentation</p></div>
+            <label class="done"><input type="checkbox" data-key="w23-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w23-l2">
+          <summary><span class="lesson-tag">Lesson 14</span><span><b>Agent Workflows, Memory &amp; Guardrails</b><small>Agent 工作流程、記憶與安全護欄</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p>Agent 可以使用 <b>Short-term State</b>（目前任務狀態）及某些形式的 <b>Memory</b>（跨步驟或跨工作記憶）。記憶要有範圍、保存期限及刪除規則，避免把不必要的私人資料長期保存。</p>
+<p><b>Guardrails（安全護欄）</b> 是限制及檢查機制，例如只准使用白名單工具、限制可讀寫的資料、要求使用者確認付款或寄信、設定預算與步數上限、偵測敏感資料，以及保留 Audit Log（審計紀錄）。</p>
+<p>Agent 常見風險：錯誤規劃、工具回傳錯誤、重複執行、Prompt Injection（惡意內容誘導系統違反原指令）、過度權限及不可預期成本。</p>
+<p>可靠設計原則：<b>Least Privilege</b>（最小權限）、<b>Human Approval</b>（重要行動前人類批准）、<b>Observability</b>（可觀察及記錄）、<b>Fallback</b>（失敗時安全退回）。</p>
+<p><b>English key idea:</b> Safe agents need bounded memory, least-privilege access, approval gates, logs, budgets, and reliable fallback behavior.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>為一個可代你草擬電郵的 Agent 設計安全規則：它可以做甚麼？不能做甚麼？甚麼情況必須先問你？</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Microsoft AI Agents；OpenAI Agents docs；OWASP Top 10 for LLM Applications</p></div>
+            <label class="done"><input type="checkbox" data-key="w23-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+    <section class="week" id="week24">
+      <div class="week-head"><div class="week-no">WEEK 24</div><div><h2>Responsible AI &amp; Capstone</h2><p class="zh">負責任 AI、風險評估與綜合專題</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>建立 AI 素養及風險意識，完成一個可展示的 AI 應用設計或原型，為 Stage Four 跨行業應用作準備。</p>
+      
+        <details class="lesson" id="w24-l1">
+          <summary><span class="lesson-tag">Lesson 15</span><span><b>Responsible AI — Bias, Privacy, Safety &amp; Governance</b><small>負責任 AI：偏見、私隱、安全與管治</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p><b>Responsible AI（負責任人工智能）</b> 是在設計、開發及使用 AI 時，考慮人、社會、法律及安全影響。AI 的價值不只在於速度或準確度，也在於是否公平、可靠、透明及有人負責。</p>
+<p><b>Bias（偏見）</b> 可能來自訓練資料不具代表性、歷史不公平、標籤錯誤或設計選擇。<b>Privacy（私隱）</b> 涉及個人資料如何收集、使用及保存。<b>Safety & Security</b> 涉及有害輸出、資料外洩、Prompt Injection 及未授權操作。</p>
+<p><b>Explainability（可解釋性）</b> 是理解模型為何作出某個輸出；不同模型的可解釋程度不同。<b>Human Oversight（人類監督）</b> 尤其重要於教育、招聘、金融、醫療及公共服務等高影響場景。</p>
+<p>實務檢查：用途是否合理？資料是否有權使用？不同群體表現是否有差異？錯誤後果是甚麼？使用者是否知道 AI 參與？如何申訴、修正及停止系統？</p>
+<p><b>English key idea:</b> Responsible AI considers fairness, privacy, transparency, safety, accountability, and human oversight throughout the AI lifecycle.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>選擇教育、招聘或金融其中一個場景，完成 AI 風險清單：資料風險、偏見風險、錯誤後果、人工覆核方法及申訴安排。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Microsoft Responsible AI；Google Responsible AI；NIST AI Risk Management Framework</p></div>
+            <label class="done"><input type="checkbox" data-key="w24-l1"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+        <details class="lesson" id="w24-l2">
+          <summary><span class="lesson-tag">Lesson 16</span><span><b>Stage Three Capstone — Design an AI Solution</b><small>Stage Three 綜合專題：設計一個 AI 解決方案</small></span><span class="chev">＋</span></summary>
+          <div class="lesson-body">
+            <div class="concept"><p>本專題不要求你訓練大型模型。目標是證明你能把 Stage Three 的概念整合，清楚設計一個有用、可測試及有安全邊界的 AI 系統。</p>
+<p><b>建議題目 A：Personal Knowledge Assistant</b> — 把自己的公開學習筆記整理成知識庫，讓使用者提問並取得附來源的答案（RAG）。</p>
+<p><b>建議題目 B：Education Resource Assistant</b> — 根據自製、非敏感教材，生成分級解釋、練習題及答案，再由教師覆核。</p>
+<p><b>建議題目 C：Personal Finance Information Assistant</b> — 整理公開財經資料、解釋術語及列出來源；不得假裝保證回報，也不應在未經核實下自動交易。</p>
+<p><b>交付成果：</b>1. 問題及目標；2. 使用者及使用情境；3. 系統流程圖；4. 模型與工具選擇；5. 資料來源及私隱處理；6. 5 條測試問題及結果；7. 風險與人類監督；8. 下一步改善方向。</p>
+<p><b>English key idea:</b> A good AI project starts with a real problem, uses appropriate tools and data, evaluates outputs, documents limitations, and keeps humans accountable.</p></div>
+            <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>完成一份 1–2 頁專題設計書，並用 AI 扮演嚴格評審，檢查可行性、資料風險、錯誤處理及評估方法。</p></div>
+            <div class="resources"><h4>🔗 Suggested Resources｜延伸學習</h4><p>Microsoft Generative AI for Beginners；Google ML Crash Course；Hugging Face Course</p></div>
+            <label class="done"><input type="checkbox" data-key="w24-l2"> 我已完成這一課 / Mark as completed</label>
+          </div>
+        </details>
+    </section>
+<section class="panel" id="capstone">
+<h2>Stage Three Final Project｜階段總結專題</h2>
+<p>選擇一個真正有用、範圍細小的題目，展示你能把 AI 概念轉化為一個可靠的應用設計。</p>
+<div class="grid">
+<div class="mini"><b>Option A — Personal Knowledge Assistant</b>把自己的非敏感筆記整理成知識庫，讓 AI 根據文件回答並附上來源（RAG）。</div>
+<div class="mini"><b>Option B — Education Resource Assistant</b>根據自製教材生成分級解釋及練習，再由教師檢查內容。</div>
+<div class="mini"><b>Option C — Finance Information Assistant</b>整理公開財經資料、解釋術語及列出來源；不作保證回報或未經核實的自動交易。</div>
+</div>
+<h3>Project submission checklist｜專題交付清單</h3>
+<ul class="checklist"><li>問題、目標及目標使用者</li><li>系統流程圖及資料流程</li><li>選用模型、工具及原因</li><li>資料來源、私隱及權限設計</li><li>至少 5 條測試問題及評估結果</li><li>錯誤處理、限制及 Human-in-the-loop</li><li>下一步改善方向</li></ul>
+</section>
+<section class="panel" id="resources">
+<h2>Recommended Websites & Tools｜相關網站及工具</h2>
+<p>以下按學習用途整理。先選 2–3 個核心資源即可，不需要全部同時學習。</p>
+<div class="resource-grid"><a class="resource-card" href="https://ai.google/learn-ai-skills/" target="_blank" rel="noopener"><b>Google AI — Learn AI Skills</b><span>入門 AI、生成式 AI、LLM、AI Agents 等學習資源。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener"><b>Google Machine Learning Crash Course</b><span>互動式 ML 課程，包含回歸、分類、神經網絡、Embeddings、LLM、偏見等。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://learn.microsoft.com/en-us/training/paths/ai-concepts/" target="_blank" rel="noopener"><b>Microsoft Learn — AI Concepts</b><span>AI 基礎、生成式 AI、Agent、NLP、Computer Vision、RAG。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://microsoft.github.io/generative-ai-for-beginners/" target="_blank" rel="noopener"><b>Microsoft Generative AI for Beginners</b><span>循序漸進的生成式 AI 課程，包含概念及 Python／TypeScript 實作。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://github.com/microsoft/AI-For-Beginners" target="_blank" rel="noopener"><b>Microsoft AI for Beginners</b><span>12 週、24 課 AI 入門課程，支援繁體中文翻譯。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://huggingface.co/learn" target="_blank" rel="noopener"><b>Hugging Face Course</b><span>了解 Transformers、Datasets、Tokenizers、模型及 AI 社群工具。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://www.tensorflow.org/resources/learn-ml" target="_blank" rel="noopener"><b>TensorFlow Learn ML</b><span>ML、深度學習及實作學習路徑。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener"><b>scikit-learn User Guide</b><span>Python 傳統機器學習工具：分類、回歸、分群、模型評估。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" rel="noopener"><b>3Blue1Brown — Neural Networks</b><span>以動畫視覺化理解神經網絡及梯度下降。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://platform.openai.com/docs/" target="_blank" rel="noopener"><b>OpenAI Platform Docs</b><span>模型、API、Prompting、工具及應用程式開發文件。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://docs.llamaindex.ai/" target="_blank" rel="noopener"><b>LlamaIndex Documentation</b><span>文件資料、RAG 及知識助理框架。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://python.langchain.com/docs/concepts/retrieval/" target="_blank" rel="noopener"><b>LangChain Retrieval</b><span>理解文件載入、分段、檢索及 RAG。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://docs.trychroma.com/" target="_blank" rel="noopener"><b>Chroma Documentation</b><span>向量資料庫及相似度搜尋入門。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><b>NIST AI Risk Management Framework</b><span>AI 風險管理及治理參考框架。</span><em>Open resource ↗</em></a><a class="resource-card" href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener"><b>OWASP Top 10 for LLM Applications</b><span>LLM 應用安全風險，包括 Prompt Injection 等。</span><em>Open resource ↗</em></a></div>
+</section>
+<section class="panel">
+<h2>Suggested Tool Stack｜建議工具組合</h2>
+<div class="grid">
+<div class="mini"><b>學習及理解</b>ChatGPT / Gemini / Claude（用來解釋概念、比較答案及設計測驗）；3Blue1Brown（視覺化數學及神經網絡）。</div>
+<div class="mini"><b>Python 實驗</b>Google Colab 或 Jupyter Notebook；scikit-learn 作入門 ML；之後才按需要接觸 PyTorch 或 TensorFlow。</div>
+<div class="mini"><b>LLM 與模型探索</b>Hugging Face Hub / Course；OpenAI Platform Docs；Microsoft Generative AI for Beginners。</div>
+<div class="mini"><b>RAG 與 Agent</b>LlamaIndex、LangChain、Chroma。先理解資料流程，再選框架；不要為學框架而學框架。</div>
+</div>
+<p class="small">註：部分平台可能需要帳戶、API Key 或付費額度。API 使用前先查看價格、用量限制及資料處理條款。此課程可先用免費教學及概念練習完成大部分內容。</p>
+</section>
+<section class="notice">
+<b>重要學習原則｜Critical Thinking</b>
+<p>AI 生成的答案可能流暢但錯誤。重要資訊要查證原始來源；不要把私人或敏感資料輸入未經批准的工具；不要把 AI 輸出直接當成醫療、法律、金融或教育上的最終決定。AI 是輔助工具，人仍要負責判斷。</p>
+</section>
+<div class="footer">STAGE THREE · AI & MODERN AI SYSTEMS · WEEKS 17–24<br>Build understanding first. Then build useful systems.</div>
+</main>
+<a class="toplink" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to top</a>
+<script>
+const checks=[...document.querySelectorAll('input[type="checkbox"][data-key]')];
+function updateProgress(){const n=checks.filter(x=>x.checked).length;document.getElementById('progressText').textContent=n+' / 16 lessons';document.getElementById('progressBar').value=n;}
+checks.forEach(c=>c.addEventListener('change',updateProgress));
+document.getElementById('searchBox').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('.lesson').forEach(el=>{
+   const match=!q||el.innerText.toLowerCase().includes(q);
+   el.style.display=match?'':'none';
+   if(q&&match) el.open=true;
+ });
+ document.querySelectorAll('.week').forEach(w=>{
+   const visible=[...w.querySelectorAll('.lesson')].some(l=>l.style.display!=='none');
+   w.style.display=visible?'':'none';
+ });
+});
+</script>
+</body></html>

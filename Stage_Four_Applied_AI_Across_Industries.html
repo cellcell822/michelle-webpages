@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e9f2">
+<title>Stage Four｜Applied AI Across Industries</title>
+<style>
+:root{--bg:#fff8fc;--paper:#fff;--pink2:#fbeaf2;--ink:#20243a;--muted:#60647a;--purple:#57416f;--line:#ead9e4;--shadow:0 8px 28px rgba(72,43,70,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.72}
+a{color:#315d89}.hero{padding:48px 22px 36px;background:linear-gradient(135deg,#f8e5ef,#f1eafa 60%,#e9f2fb);border-bottom:1px solid var(--line)}.wrap{max-width:1060px;margin:auto}.eyebrow{letter-spacing:.16em;font-size:.78rem;font-weight:800;color:var(--purple)}h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.15;margin:.5rem 0;color:#2c2440}.hero p{max-width:850px;color:#45445b;font-size:1.03rem}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.pill{background:#fff9;border:1px solid #dfcddd;padding:6px 12px;border-radius:99px;font-size:.86rem;font-weight:700}
+main{max-width:1060px;margin:26px auto;padding:0 18px 60px}.notice,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}.notice{border-left:5px solid #b77b9d}.notice b{color:var(--purple)}h2{margin:0;color:#332849;font-size:1.55rem}h3{color:#3b3152}h4{margin:0 0 7px;color:#513d66}.zh{margin:2px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.mini{background:#fffafd;border:1px solid var(--line);border-radius:14px;padding:14px}.mini b{display:block;color:var(--purple)}.progress-wrap{margin:18px 0}.progress-label{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem}progress{width:100%;height:13px;accent-color:#a65f8c}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.nav a{text-decoration:none;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:10px;font-size:.9rem;font-weight:700}
+.week{margin:28px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);scroll-margin-top:16px}.week-head{display:flex;align-items:center;gap:15px;margin-bottom:12px}.week-no{background:var(--pink2);color:#6d3f61;border:1px solid #ebd2e1;border-radius:13px;padding:10px 12px;font-weight:900;font-size:.83rem;min-width:90px;text-align:center}.goal{background:#fbf4f8;border-radius:12px;padding:12px 14px;color:#45445b}
+.lesson{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden;background:#fff}.lesson summary{cursor:pointer;list-style:none;padding:15px;display:flex;align-items:center;gap:12px}.lesson summary::-webkit-details-marker{display:none}.lesson summary b{display:block;color:#332849}.lesson summary small{display:block;color:var(--muted);font-size:.88rem}.lesson-tag{background:#eee7f4;color:#57416f;border-radius:8px;padding:5px 8px;font-size:.76rem;font-weight:900;white-space:nowrap}.chev{margin-left:auto;color:#785a7a;font-size:1.2rem}.lesson[open] .chev{transform:rotate(45deg)}.lesson-body{padding:0 17px 17px;border-top:1px solid #f0e4ec}.concept{padding-top:12px}.concept p{margin:.7em 0}.analogy{background:#f2f6fb;border-left:4px solid #7294b4;padding:12px 14px;border-radius:9px;margin:14px 0}
+.task,.resources{margin-top:14px;background:#fcf8fb;border:1px solid var(--line);padding:13px 14px;border-radius:12px}.task p,.resources p{margin:0}.done{display:flex;align-items:center;gap:9px;margin-top:14px;font-weight:700;color:#4c5367}.done input{width:18px;height:18px;accent-color:#98618c}
+.resource-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}.resource-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}.resource-card b{color:#433050}.resource-card span{font-size:.88rem;color:var(--muted)}.resource-card em{font-size:.82rem;font-style:normal;font-weight:800;color:#315d89;margin-top:4px}
+input[type=search]{width:100%;padding:12px 14px;border:1px solid #d9c8d5;border-radius:12px;font-size:1rem;background:#fff;color:var(--ink)}.small{font-size:.9rem;color:var(--muted)}.checklist li{margin:.55em 0}.footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px}.toplink{position:fixed;bottom:16px;right:16px;background:#493956;color:#fff;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:var(--shadow);font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:#f8edf4}
+@media(max-width:620px){.hero{padding:34px 18px 28px}main{padding:0 12px 45px}.week{padding:15px}.week-head{align-items:flex-start}.week-no{min-width:76px;font-size:.74rem}.lesson summary{padding:12px;gap:8px}.lesson-body{padding:0 12px 13px}table{font-size:.82rem}}
+@media print{.toplink,.nav,input[type=search]{display:none}body{background:#fff}.week,.panel,.notice{box-shadow:none;break-inside:avoid}.lesson{break-inside:avoid}}
+</style></head><body>
+<header class="hero" id="top"><div class="wrap">
+<div class="eyebrow">32-WEEK AI & COMPUTER SCIENCE SELF-STUDY PROGRAMME</div>
+<h1>STAGE FOUR<br>APPLIED AI ACROSS INDUSTRIES</h1>
+<p><b>人工智能跨行業應用｜Weeks 25–32</b><br>由理解 AI 系統，走到把 AI 用於教育、商業、金融、數據分析及實際應用程式開發。課程以問題解決、資料判斷、實作和負責任使用為核心，不以成為專業 AI Engineer 為目標。</p>
+<div class="pills"><span class="pill">8 Weeks</span><span class="pill">16 Lessons</span><span class="pill">Bilingual 中英雙語</span><span class="pill">Beginner-friendly</span><span class="pill">3–5 hours / week</span><span class="pill">Final Capstone</span></div>
+</div></header><main>
+<section class="notice"><b>學習定位｜How to use this stage</b>
+<p>Stage One 建立數碼及電腦科學基礎；Stage Two 學習 Python、資料、資料庫、網頁、API 和軟件概念；Stage Three 理解 Machine Learning、LLMs、Prompt Engineering、RAG、AI Agents 和 Responsible AI。Stage Four 將這些知識放進真實行業問題。</p>
+<p><b>建議節奏：</b>每週約 3–5 小時：閱讀及理解 1–2 小時、實作 1–2 小時、反思及測試 30–60 分鐘。每課可先閱讀，再完成實作任務；不必一次過學會所有工具。</p>
+<p><b>重要原則：</b>先問「問題是否值得用 AI 解決？」再選工具。AI 不一定是最佳方案；簡單程式、資料庫、搜尋或人工流程，有時更準確、便宜和安全。</p></section>
+<section class="panel"><h2>Stage Four Learning Map｜課程地圖</h2><div class="grid"><div class="mini"><b>W25 · AI in Education</b>人工智能在教育中的應用</div><div class="mini"><b>W26 · AI in Business</b>人工智能在商業與企業中的應用</div><div class="mini"><b>W27 · AI in Finance</b>人工智能在金融與投資中的應用</div><div class="mini"><b>W28 · Data Science &amp; Analytics</b>數據科學與分析</div><div class="mini"><b>W29 · Cloud Computing</b>雲端運算與 AI 系統部署</div><div class="mini"><b>W30 · AI Ethics &amp; Governance</b>AI 倫理、私隱與管治</div><div class="mini"><b>W31 · AI Application Development</b>AI 應用程式開發</div><div class="mini"><b>W32 · Final Capstone Project</b>最終綜合專題：設計、建立與展示 AI 解決方案</div></div>
+<div class="progress-wrap"><div class="progress-label"><span>My learning progress｜我的學習進度</span><span id="progressText">0 / 16 lessons</span></div><progress id="progressBar" value="0" max="16"></progress><p class="small">勾選每課底部的完成欄，進度會即時更新；進度只保存在目前瀏覽器頁面工作階段中。</p></div>
+<div class="nav"><a href="#week25">Week 25</a><a href="#week26">Week 26</a><a href="#week27">Week 27</a><a href="#week28">Week 28</a><a href="#week29">Week 29</a><a href="#week30">Week 30</a><a href="#week31">Week 31</a><a href="#week32">Week 32</a><a href="#resources">Resources</a><a href="#course-summary">Course Summary</a><a href="#capstone">Capstone</a></div></section>
+<section class="panel"><h2>How to study each lesson｜每課學習方法</h2><ol class="checklist">
+<li><b>Understand the concept：</b>先用自己的話解釋概念，不要只背英文定義。</li><li><b>Connect to a real situation：</b>找一個教育、商業、金融或日常生活例子。</li><li><b>Try the practical task：</b>完成實作任務，先求可理解、可檢查，不追求複雜。</li><li><b>Verify the AI output：</b>要求 AI 說明資料來源、計算方法和不確定之處，再自行核實。</li><li><b>Reflect：</b>記下「我學懂了甚麼、仍不明白甚麼、可以如何應用」。</li>
+</ol></section>
+<div class="panel"><h2>Search lessons｜搜尋課程內容</h2><input type="search" id="searchBox" placeholder="輸入關鍵字，例如 Education、Finance、KPI、pandas、Cloud、Governance…"></div>
+
+    <section class="week" id="week25">
+      <div class="week-head"><div class="week-no">WEEK 25</div><div><h2>AI in Education</h2><p class="zh">人工智能在教育中的應用</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>理解 AI 如何支援教與學，同時保留教師的專業判斷、學生自主性及教育公平。</p>
+      
+    <details class="lesson" id="w25-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>Designing an AI Learning Assistant</b><small>設計 AI 學習助理</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>AI Learning Assistant（AI 學習助理）</b>以學習目標為中心，可以解釋概念、提供不同難度的例子、生成練習、給予提示，並按學生回答調整下一步。它不應只是替學生交出答案，而應幫助學生逐步建立理解。</p>
+<p><b>Personalised Learning（個人化學習）</b>是按學生目前的知識、速度、興趣和需要調整支援。同一個文法概念，可以先用簡單句子解釋，再提供填充題，最後要求學生自己造句。AI 可協助產生不同版本，但教師須檢查內容是否正確、適齡及符合課程目標。</p>
+<p><b>Scaffolding（學習鷹架）</b>是先提供較多支援，再逐步減少提示，讓學生由「有人帶住做」走向「自己做到」。好的 AI Tutor 會先問學生卡在哪裏，再提供提示，而不是立即交出完整答案。</p>
+<p><b>English key idea:</b> An educational AI assistant should support learning, not replace thinking. It can explain, scaffold, generate practice, and adapt feedback to a learner's needs.</p>
+<div class="analogy"><b>生活比喻：</b>AI 像一位隨時可以提問的助教；教師負責設定學習方向、了解學生、判斷教學效果及照顧情感和社交需要。</div>
+<p>設計原則：先定義 Learning Outcomes，再決定 AI 的角色、可用資料、提示方式、錯誤處理和教師覆核步驟。</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>為一個小學中文或英文課題設計 AI Learning Assistant。寫出學生程度、三個學習目標、AI 可以做的事、AI 不可代替學生做的事，以及教師如何核實答案。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>UNESCO AI Competency Framework for Teachers；ChatGPT / Gemini 作教學設計草稿伙伴；Microsoft Copilot</p></div>
+        <label class="done"><input type="checkbox" data-key="w25-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w25-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>Assessment, Feedback &amp; Inclusive Learning</b><small>評估、回饋與共融學習</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Formative Assessment（促進學習的評估）</b>是在學習過程中收集證據，了解學生已掌握甚麼、仍有甚麼迷思，然後調整教學。AI 可協助生成診斷題、整理常見錯誤及提供不同語言或難度的回饋。</p>
+<p><b>Feedback（回饋）</b>應具體、可行、指向下一步。例如「你已找出主旨，下一步請用文章中的兩個細節支持答案」比單說「很好」更能幫助學生改善。AI 生成回饋後，教師要檢查它是否準確、友善，並避免標籤學生。</p>
+<p><b>Inclusive Learning（共融學習）</b>要考慮語言背景、不同學習速度、視覺／聽覺需要及數碼設備差異。AI 可把長文改寫成易讀版本或提供詞彙解釋，但不應單憑 AI 輸出替學生作診斷或能力定論。</p>
+<p><b>English key idea:</b> AI can help teachers create formative assessments and timely feedback. Assessment decisions must remain evidence-based, fair, accessible, and subject to human review.</p>
+<p>AI 可以協助「整理證據」，但不能單靠一次生成的分數判定學生能力。評估需要多種證據、清晰準則及教師專業判斷。</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>設計一份五題形成性評估，包含基礎題、應用題及開放題。要求 AI 生成答案參考及評分準則，再找出至少兩個可能不公平或不準確之處。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>UNESCO 教師 AI 能力框架；Google Forms；Microsoft Forms；ChatGPT / Gemini</p></div>
+        <label class="done"><input type="checkbox" data-key="w25-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+    <section class="week" id="week26">
+      <div class="week-head"><div class="week-no">WEEK 26</div><div><h2>AI in Business</h2><p class="zh">人工智能在商業與企業中的應用</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>由商業問題出發，識別 AI 使用場景，衡量效率、成本、風險和實際價值。</p>
+      
+    <details class="lesson" id="w26-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>Business Processes, Automation &amp; AI Assistants</b><small>商業流程、自動化與 AI 助理</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Business Process（商業流程）</b>是一件工作由開始到完成的步驟，例如收到客戶查詢、分類、分派、回覆、更新紀錄和跟進。AI 不應一開始就被放進流程；先理解現有流程，找出重複、耗時和容易出錯的步驟。</p>
+<p><b>Automation（自動化）</b>是讓系統按規則自動完成步驟；<b>AI Automation</b>則可處理較不固定的內容，例如分類電郵、摘要文件或草擬回覆。規則清楚的工作適合傳統自動化；語言和非結構化資料可由 AI 協助，但輸出可能出錯。</p>
+<p><b>AI Business Assistant</b>可讀取獲授權的銷售資料、分類客戶意見、整理會議紀錄、草擬報告或回答內部知識庫問題。它必須有明確權限，不應任意存取員工、客戶或財務資料。</p>
+<p><b>English key idea:</b> Start with the business process, not the AI tool. Use automation for predictable steps and AI for language, classification, summarisation, and pattern discovery.</p>
+<div class="analogy"><b>例子：</b>小店每週整理 200 條客戶意見，AI 可先按產品、價格、服務、送貨分類並摘要；店主再抽查原文及決定改善措施。</div></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>畫出一個客戶查詢流程，標示哪些步驟可用規則自動化、哪些可由 AI 協助、哪些必須由員工批准。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Microsoft Learn — Transform your business with AI；Power Automate；Microsoft Copilot；ChatGPT / Gemini</p></div>
+        <label class="done"><input type="checkbox" data-key="w26-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w26-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>Business Intelligence, KPIs &amp; Return on Investment</b><small>商業智能、關鍵績效指標與投資回報</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Business Intelligence (BI，商業智能)</b>是把營運資料轉成有助決策的資訊。AI 可以協助分析，但 BI 的核心仍是可靠資料、清楚指標及正確解讀。</p>
+<p><b>KPI（Key Performance Indicator，關鍵績效指標）</b>用來衡量目標是否達成，例如銷售額、毛利率、客戶流失率、平均回覆時間。每個 KPI 都要有定義、計算方法、時間範圍和資料來源，否則不同人可能用不同方法計算同一數字。</p>
+<p><b>Revenue（收入）</b>不等於 <b>Profit（利潤）</b>。收入是銷售帶來的金額；利潤要扣除相關成本。若 AI 報告只強調銷售額上升，卻忽略成本增加，便可能誤導管理層。</p>
+<p><b>ROI（Return on Investment，投資回報率）</b>比較投入和收益。簡化概念是：(收益 − 成本) ÷ 成本。AI 專案成本不只包括軟件費，也包括設定、培訓、資料整理、監察及錯誤修正。</p>
+<p><b>English key idea:</b> A useful business dashboard connects metrics to decisions. Define every KPI precisely and evaluate AI by measurable outcomes, total cost, and risk—not by novelty.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>用虛構的每月銷售表，計算總收入、成本、毛利、毛利率及月增長率。請 AI 草擬管理摘要，再逐項核對數字。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Excel / Google Sheets；Power BI；Looker Studio；Microsoft Learn business AI pathway</p></div>
+        <label class="done"><input type="checkbox" data-key="w26-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+    <section class="week" id="week27">
+      <div class="week-head"><div class="week-no">WEEK 27</div><div><h2>AI in Finance</h2><p class="zh">人工智能在金融與投資中的應用</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>學習以資料分析支援投資研究、風險衡量及情境分析，並理解金融 AI 的限制。</p>
+      
+    <details class="lesson" id="w27-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>Financial Data &amp; Investment Research</b><small>金融資料與投資研究助理</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Financial Data（金融資料）</b>包括價格、成交量、財務報表、利率、通脹、公司公告及經濟數據。不同資料有不同頻率和定義：股價可能每日更新，財務報表按季度或年度發布，宏觀數據亦可能修訂。分析前要確認日期、貨幣、單位及資料來源。</p>
+<p><b>Investment Research Assistant（投資研究助理）</b>可協助整理公司公告、摘要財務報表、比較歷史數據、列出投資假設及風險。AI 是研究助理，不是自動交易決策者。模型可能誤讀數字、混淆財政年度，或把推測寫成事實。</p>
+<p><b>Fundamental Analysis（基本因素分析）</b>研究公司的業務、收入、盈利、現金流、負債、競爭優勢及估值。<b>Market Data Analysis（市場資料分析）</b>研究價格、波幅、成交量和市場趨勢。兩者回答不同問題，不應只看單一指標。</p>
+<p><b>Data Provenance（資料來源追蹤）</b>是保留數據來自哪裏、何時擷取、如何計算。金融研究尤其需要可追溯性，避免 AI 生成看似合理但無法核實的數字。</p>
+<p><b>English key idea:</b> An AI investment research assistant should retrieve, organise, calculate, and explain evidence. Every important figure needs a traceable source and a reproducible calculation.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>選一間上市公司，建立研究卡：業務模式、收入與盈利趨勢、現金流、負債、估值指標、三項風險。每個數字附來源和日期；AI 只負責摘要，你負責核對。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>SEC EDGAR APIs；FRED 宏觀經濟資料；公司年報及投資者關係網站；Python pandas</p></div>
+        <label class="done"><input type="checkbox" data-key="w27-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w27-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>Portfolio Risk, Performance &amp; Scenario Analysis</b><small>投資組合風險、表現與情境分析</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Portfolio（投資組合）</b>是你持有的所有資產及其比重。分析組合時，不能只看每項資產的個別回報，也要看集中度、相關性、貨幣、流動性和整體風險。</p>
+<p><b>Exposure（風險敞口）</b>是投資組合對某種資產、行業、地區、貨幣或風險因子的敏感程度。多隻半導體股票表面上是不同公司，但可能同時受晶片周期、利率及科技資本開支影響，形成行業集中風險。</p>
+<p><b>Historical Performance（歷史表現）</b>可了解過去發生過甚麼，但不能保證未來。要區分總回報、價格回報、股息、匯率影響及交易成本；比較不同期間時也要保持口徑一致。</p>
+<p><b>Scenario Analysis（情境分析）</b>是問「如果某些條件發生，組合可能如何變化？」例如科技股下跌 20%、利率上升或匯率變動。情境不是預測，而是壓力測試思考方式。</p>
+<p><b>English key idea:</b> Portfolio analysis is about the combined behaviour of assets. Use exposure, diversification, drawdown, volatility, and scenario analysis to understand risk—not to claim certainty about future returns.</p>
+<div class="analogy"><b>生活比喻：</b>如果所有雨傘都放在同一個房間，房間漏水時便全部受影響。投資分散也要看資產背後是否依賴同一個風險來源。</div></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>建立虛構五項資產組合，計算每項權重及行業集中度；測試全組合下跌 10%、科技板塊下跌 20% 等假設，清楚標示這些是情境假設，不是預測。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Python pandas / NumPy；FRED API；SEC EDGAR；Excel / Google Sheets；TradingView（圖表觀察，須核實數據定義）</p></div>
+        <label class="done"><input type="checkbox" data-key="w27-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+    <section class="week" id="week28">
+      <div class="week-head"><div class="week-no">WEEK 28</div><div><h2>Data Science &amp; Analytics</h2><p class="zh">數據科學與分析</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>由原始資料走到清理、探索、視覺化和解讀，建立以證據支持結論的習慣。</p>
+      
+    <details class="lesson" id="w28-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>Data Cleaning &amp; Exploratory Data Analysis</b><small>資料清理與探索性資料分析</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Data Science（數據科學）</b>結合資料整理、統計、程式、領域知識和溝通，從資料中回答問題。<b>Data Analytics（數據分析）</b>通常更集中於檢視資料、解釋現象和支援決策；兩者有重疊。</p>
+<p><b>Data Cleaning（資料清理）</b>包括處理缺失值、重複紀錄、格式不一致、錯誤輸入及異常值。原始資料有問題，圖表再漂亮也可能得出錯誤結論。</p>
+<p><b>Exploratory Data Analysis (EDA，探索性資料分析)</b>是先了解資料：有多少筆紀錄？欄位代表甚麼？數值範圍如何？有沒有缺失值？欄位之間是否有關係？EDA 幫助提出問題，不等於已證明因果關係。</p>
+<p><b>pandas DataFrame</b>是 Python 常見的表格資料結構，可讀取 CSV／Excel、篩選資料、分組統計、建立新欄位及處理日期。</p>
+<p><b>English key idea:</b> Clean data before analysing it. Exploratory analysis helps you understand distributions, missing values, unusual records, and possible relationships before drawing conclusions.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>建立一份小型 CSV（例如每週閱讀時數）。用 pandas 檢查欄位、缺失值、重複值、平均數、中位數及分組結果，寫下三個觀察和一個不能由資料證明的推論。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>pandas Getting Started；Jupyter Notebook；Google Colab；Kaggle Learn</p></div>
+        <label class="done"><input type="checkbox" data-key="w28-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w28-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>Data Visualisation &amp; Data Storytelling</b><small>數據視覺化與數據敘事</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Data Visualisation（數據視覺化）</b>把數字轉成圖表，幫助人看出比較、趨勢、分布和關係。柱狀圖適合比較類別；折線圖適合看時間變化；散點圖適合觀察兩個數值變項的關係；直方圖可看數值分布。</p>
+<p><b>Correlation（相關）</b>表示兩個變項有一起變動的傾向，但不代表一個造成另一個。第三個因素、樣本偏差或資料收集方式，都可能解釋表面上的關係。</p>
+<p><b>Data Storytelling（數據敘事）</b>把問題、證據、解讀和行動連在一起。好的報告會說明資料範圍、時間、單位、限制及不確定性，而不是只放一張圖便要求讀者猜測。</p>
+<p><b>Dashboard（儀表板）</b>應回答一組固定問題，例如「本月銷售是否達標？哪個產品變化最大？需要採取甚麼行動？」太多圖表反而令重點消失。</p>
+<p><b>English key idea:</b> Choose a chart that matches the question. Explain what the data shows, what it does not show, and what decision the evidence may support.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>用同一份資料製作一張趨勢圖和一張類別比較圖。每張圖寫一句發現、一句限制，以及一項合理的下一步行動。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Matplotlib；Plotly；Power BI；Looker Studio；pandas plotting</p></div>
+        <label class="done"><input type="checkbox" data-key="w28-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+    <section class="week" id="week29">
+      <div class="week-head"><div class="week-no">WEEK 29</div><div><h2>Cloud Computing</h2><p class="zh">雲端運算與 AI 系統部署</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>理解雲端服務模式，知道 AI 應用如何儲存資料、運行程式、管理權限及控制成本。</p>
+      
+    <details class="lesson" id="w29-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>Cloud Concepts: IaaS, PaaS &amp; SaaS</b><small>雲端概念：IaaS、PaaS 與 SaaS</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Cloud Computing（雲端運算）</b>是透過網絡使用遠端運算、儲存、資料庫或軟件服務。你不一定要自己購買和管理實體伺服器，而是按需要使用供應商提供的資源。</p>
+<p><b>IaaS（Infrastructure as a Service，基礎設施即服務）</b>提供虛擬伺服器、網絡及儲存，你仍要管理較多系統設定。<b>PaaS（Platform as a Service，平台即服務）</b>提供較完整的執行平台，讓開發者集中部署程式。<b>SaaS（Software as a Service，軟件即服務）</b>是直接使用已建好的軟件，例如網上電郵或文件協作工具。</p>
+<p><b>Scalability（可擴展性）</b>指系統可按使用量增加或減少資源；<b>Availability（可用性）</b>指服務可被使用的程度。雲端不代表永不故障，也不代表自動安全。</p>
+<p><b>English key idea:</b> Cloud computing provides on-demand access to computing resources. IaaS offers infrastructure, PaaS offers a managed platform, and SaaS delivers ready-to-use software.</p>
+<div class="analogy"><b>生活比喻：</b>IaaS 像租一個空間自己裝修；PaaS 像租一個已有基本設備的工作室；SaaS 像直接使用一間已營運的服務店。</div></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>把日常使用的三個網上服務分類為 SaaS，並想像部署自己的 Python 資料分析工具時，IaaS 和 PaaS 分別替你管理甚麼。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>AWS Cloud Essentials / Cloud Practitioner；Google Cloud Digital Leader；Microsoft Learn Azure fundamentals</p></div>
+        <label class="done"><input type="checkbox" data-key="w29-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w29-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>Deploying Apps: Storage, Security &amp; Cost</b><small>部署應用程式：儲存、安全與成本</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Deployment（部署）</b>是把本機可運行的程式放到網絡環境，讓其他人可以使用。部署前要確認程式能啟動、依賴套件已列明、資料來源可用、錯誤有處理，而且不會意外公開私人資料。</p>
+<p><b>Storage（儲存）</b>可以是檔案儲存、關聯式資料庫或物件儲存。選擇方式要看資料結構、查詢需要、容量、存取速度及備份要求。</p>
+<p><b>Security（安全）</b>包括身份驗證、授權、加密、秘密金鑰管理、更新套件和記錄存取。API key 不應直接寫在公開程式碼或上傳到 GitHub。採用 <b>Least Privilege（最小權限）</b>：每個使用者或程式只取得完成工作所需的最低權限。</p>
+<p><b>Cloud Cost（雲端成本）</b>可能按運算時間、儲存量、網絡流量、API 呼叫或模型 token 收費。要設定預算、監察使用量、刪除閒置資源，並避免把測試程式長期開着。</p>
+<p><b>English key idea:</b> Deployment makes an application available to users. A responsible deployment includes secure secrets, access control, backups, monitoring, and cost management.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>列出部署 AI 問答網頁前的安全清單：API key 放在哪裏、哪些資料可上傳、誰可使用、如何限制成本、如何停用服務。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Streamlit Community Cloud；GitHub；Azure；AWS；Google Cloud；OWASP guidance</p></div>
+        <label class="done"><input type="checkbox" data-key="w29-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+    <section class="week" id="week30">
+      <div class="week-head"><div class="week-no">WEEK 30</div><div><h2>AI Ethics &amp; Governance</h2><p class="zh">AI 倫理、私隱與管治</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>辨認 AI 風險，建立人類監督、資料保護、透明度及持續監察的基本框架。</p>
+      
+    <details class="lesson" id="w30-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>Bias, Privacy, Transparency &amp; Safety</b><small>偏見、私隱、透明度與安全</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>AI Bias（AI 偏見）</b>是系統輸出對某些人或群體產生不公平差異。偏見可能來自訓練資料代表性不足、歷史制度不平等、標籤錯誤、模型設計或使用情境。即使沒有刻意歧視，資料和流程也可能產生不公平結果。</p>
+<p><b>Privacy（私隱）</b>要問：資料是否必要？是否取得適當授權？是否包含可識別個人的資料？保存多久？誰可以存取？不要把學生、客戶、員工或個人財務資料隨意貼到未經批准的 AI 工具。</p>
+<p><b>Transparency（透明度）</b>是讓使用者知道何時正在與 AI 互動、系統用途和限制，以及如何要求人工覆核。<b>Explainability（可解釋性）</b>關乎能否合理說明系統為何產生某個結果。</p>
+<p><b>Safety（安全）</b>包括防止錯誤建議、資料外洩、濫用、提示注入及不當自動化。高影響決策應保留清楚的人類責任和申訴途徑。</p>
+<p><b>English key idea:</b> Responsible AI requires attention to fairness, privacy, transparency, safety, accountability, and human oversight throughout the system lifecycle.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>以「AI 協助學校分配支援資源」為例，列出可能偏見、私隱風險、錯誤後果及人工覆核方法。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>UNESCO AI competency frameworks；NIST AI Risk Management Framework；機構資料政策</p></div>
+        <label class="done"><input type="checkbox" data-key="w30-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w30-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>AI Governance, Risk Assessment &amp; Human Oversight</b><small>AI 管治、風險評估與人類監督</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>AI Governance（AI 管治）</b>是機構如何制定責任、政策、流程和監察方式，確保 AI 在可接受的風險範圍內使用。它不只是技術部門的工作，也涉及管理層、使用者、法律、資料保護及受影響人士。</p>
+<p>NIST AI Risk Management Framework 有四個互相連繫的功能：<b>Govern（管治）</b>建立責任與制度；<b>Map（辨識脈絡）</b>了解用途、使用者及可能影響；<b>Measure（衡量）</b>測試性能和風險；<b>Manage（管理）</b>優先處理、減低及持續監察風險。</p>
+<p><b>Human-in-the-loop（人類參與流程）</b>表示重要步驟由人類檢查、批准或可以介入。真正的監督不是形式上按一下「同意」，而是審核者有足夠資訊、時間、能力和權力推翻 AI 建議。</p>
+<p><b>Risk-based approach（按風險管理）</b>：生成會議摘要通常風險較低；自動決定學生升留級、員工聘用或貸款批核，影響重大，便需要更嚴格的驗證、透明度和人工決策。</p>
+<p><b>English key idea:</b> Governance assigns responsibility and controls. Risk assessment should be proportional to potential impact, and meaningful human oversight must be possible in practice.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>為 AI 專題寫一頁 Risk Register：風險、發生可能性、影響程度、預防措施、監察方法、負責人及停止使用條件。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>NIST AI RMF；NIST AI RMF Playbook；UNESCO Guidance on Generative AI in Education</p></div>
+        <label class="done"><input type="checkbox" data-key="w30-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+    <section class="week" id="week31">
+      <div class="week-head"><div class="week-no">WEEK 31</div><div><h2>AI Application Development</h2><p class="zh">AI 應用程式開發</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>把資料、模型或 AI API 組合成小型可用應用，理解介面、後端、測試和部署。</p>
+      
+    <details class="lesson" id="w31-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>From Idea to Prototype: UI, Logic &amp; APIs</b><small>由構想到原型：介面、邏輯與 API</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Prototype（原型）</b>是用來測試想法的早期版本，不需要一開始就有完整功能。先定義使用者、問題、輸入、輸出及成功標準，再畫出簡單流程。</p>
+<p><b>UI（User Interface，使用者介面）</b>是使用者看見和操作的部分，例如文字框、按鈕、表格和圖表。<b>Logic（程式邏輯）</b>決定資料如何處理。<b>API（Application Programming Interface）</b>讓程式向其他服務請求資料或 AI 能力。</p>
+<p>簡單 AI app 流程：使用者輸入 → 檢查輸入 → 呼叫模型/API → 驗證回覆 → 顯示結果 → 記錄錯誤。不可假設 API 一定成功，也要處理逾時、空白輸入、格式錯誤和超出使用額度等情況。</p>
+<p><b>Streamlit</b>是以 Python 建立資料應用程式和互動式儀表板的框架，適合初學者把 Python 分析變成可操作介面。它可顯示文字、表格、圖表、輸入元件及多頁面流程。</p>
+<p><b>English key idea:</b> A prototype turns a problem into a testable workflow. Separate the user interface, application logic, data access, and AI service so each part can be checked.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>用紙或流程圖設計一個 AI app：使用者輸入甚麼、程式做甚麼、AI 回傳甚麼、如何核實、錯誤時顯示甚麼。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Streamlit Get Started；Gradio；GitHub；Google Colab；ChatGPT / Gemini 作 coding assistant</p></div>
+        <label class="done"><input type="checkbox" data-key="w31-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w31-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>Testing, Evaluation &amp; User Experience</b><small>測試、評估與使用者體驗</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Software Testing（軟件測試）</b>有系統地檢查程式是否按預期運作。<b>Unit Test（單元測試）</b>檢查細小功能；<b>Integration Test（整合測試）</b>檢查不同部分能否合作；<b>User Acceptance Testing（使用者驗收測試）</b>確認實際使用者能否完成目標。</p>
+<p>AI 系統不能只用「有沒有 crash」評估。還要檢查答案準確度、是否有來源、是否遵守格式、是否偏離任務、是否洩露資料，以及在不同輸入下是否穩定。</p>
+<p><b>Evaluation Dataset（評估資料集）</b>是一組預先準備的測試例子，包含輸入及理想答案或評分準則。每次改 prompt、模型或資料來源後，都應重跑測試，觀察結果是否改善或退步。</p>
+<p><b>User Experience (UX，使用者體驗)</b>包括易用程度、清晰度、可及性、速度和使用者信任。要讓使用者知道 AI 可能出錯、如何修改輸入、如何回報問題，以及何時需要找真人。</p>
+<p><b>English key idea:</b> Test both the software and the AI behaviour. Use repeatable test cases, clear success criteria, error handling, and feedback from real users.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>建立至少 10 個測試案例：正常輸入、空白輸入、模糊問題、錯誤資料、超長文字、敏感資料及 AI 不確定的問題。記錄預期結果、實際結果和修正方法。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Python unittest / pytest；Streamlit testing guidance；GitHub Issues；NIST AI RMF</p></div>
+        <label class="done"><input type="checkbox" data-key="w31-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+    <section class="week" id="week32">
+      <div class="week-head"><div class="week-no">WEEK 32</div><div><h2>Final Capstone Project</h2><p class="zh">最終綜合專題：設計、建立與展示 AI 解決方案</p></div></div>
+      <p class="goal"><b>🎯 Learning Goal｜本週目標：</b>整合整個 32 週所學，完成一個範圍合理、可測試、負責任並能清楚解釋的 AI 專題。</p>
+      
+    <details class="lesson" id="w32-l1">
+      <summary><span class="lesson-tag">Lesson 1</span><span><b>Capstone Planning: Problem, Users &amp; Success Criteria</b><small>專題規劃：問題、使用者與成功準則</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p><b>Capstone Project（綜合專題）</b>把多個學習主題整合成一個可展示成果。重點不是程式有多複雜，而是能否清楚界定問題、選擇合適工具、驗證成果並說明限制。</p>
+<p>第一步是 <b>Problem Definition（問題界定）</b>：誰遇到甚麼問題？目前如何處理？痛點在哪裏？AI 是否真的有幫助？有時簡單的搜尋、表格或規則系統比 AI 更可靠、更便宜。</p>
+<p>第二步是 <b>Scope（範圍）</b>：先做 Minimum Viable Product (MVP，最小可行產品)，只保留一個核心流程。例如使用者輸入一段課文，系統產生分層問題和答案參考；先不要同時加入帳戶、語音、分析儀表板和多語言等大量功能。</p>
+<p>第三步是 <b>Success Criteria（成功準則）</b>：定義如何知道專題有效，例如完成任務所需時間、答案正確率、使用者是否理解、人工修正次數及成本。準則要能觀察或量度。</p>
+<p><b>English key idea:</b> A strong capstone starts with a real problem and a realistic scope. Define users, constraints, an MVP, and measurable success criteria before building.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>寫一頁 Project Brief：問題、目標使用者、使用情境、資料來源、核心功能、成功指標、風險及不包括的功能。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Project planning template；GitHub Projects；ChatGPT / Gemini 作需求分析伙伴；Stage 3 RAG / Agent notes</p></div>
+        <label class="done"><input type="checkbox" data-key="w32-l1"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    <details class="lesson" id="w32-l2">
+      <summary><span class="lesson-tag">Lesson 2</span><span><b>Build, Evaluate &amp; Present Your AI Solution</b><small>建立、評估與展示 AI 解決方案</small></span><span class="chev">＋</span></summary>
+      <div class="lesson-body">
+        <div class="concept"><p>把專題拆成小步驟：先準備資料，再完成最基本功能，接着加入 AI，然後測試、改善介面、整理文件。每次只改一個重要部分，才容易知道問題來自資料、程式、提示還是模型。</p>
+<p><b>Evaluation（評估）</b>要包括功能測試、AI 輸出品質、資料保護、偏見／安全風險、使用者體驗及成本。記錄失敗案例，不能只展示最成功的一次回答。</p>
+<p><b>Documentation（文件）</b>應包括專題目的、系統流程圖、資料來源、工具和版本、如何啟動、已知限制、風險控制及未來改善方向。</p>
+<p><b>Presentation（展示）</b>可按「問題 → 解決方案 → 示範 → 測試證據 → 限制 → 下一步」的順序。清楚說明哪些部分由 AI 產生、哪些由你核實，以及人類仍須作甚麼決定。</p>
+<p><b>English key idea:</b> Demonstrate not only what your AI app can do, but also how you tested it, where it fails, how risks are controlled, and what a human must still decide.</p></div>
+        <div class="task"><h4>🧪 Practical Task｜實作任務</h4><p>完成最終展示：3–5 分鐘介紹問題和使用者；示範核心流程；展示測試結果；說明兩個限制、兩個風險控制及下一步改善。</p></div>
+        <div class="resources"><h4>🔗 Suggested Tools｜相關網站及工具</h4><p>Streamlit Community Cloud；GitHub README；Google Slides / PowerPoint；NIST AI RMF</p></div>
+        <label class="done"><input type="checkbox" data-key="w32-l2"> 我已完成這一課 / Mark as completed</label>
+      </div>
+    </details>
+    </section>
+<section class="panel" id="resources"><h2>Learning Resources & Tools｜相關網站及工具總表</h2>
+<p>以下以官方文件及入門學習平台為主。工具名稱是學習資源，不代表必須全部註冊或付費；先選與當週任務最相關的一兩項即可。</p>
+<div class="resource-grid"><a class="resource-card" href="https://www.unesco.org/en/articles/ai-competency-framework-teachers" target="_blank" rel="noopener"><b>UNESCO — AI Competency Framework for Teachers</b><span>教師在 AI 時代所需的知識、技能與價值。</span><em>Education · Open resource ↗</em></a><a class="resource-card" href="https://www.unesco.org/en/articles/ai-competency-framework-students" target="_blank" rel="noopener"><b>UNESCO — AI Competency Framework for Students</b><span>學生 AI 素養、倫理、技術應用及系統設計。</span><em>Education · Open resource ↗</em></a><a class="resource-card" href="https://learn.microsoft.com/en-us/training/paths/introduction-ai-for-business-users/" target="_blank" rel="noopener"><b>Microsoft Learn — Transform your business with AI</b><span>商業 AI 價值、治理及組織採用的入門學習路徑。</span><em>Business · Open resource ↗</em></a><a class="resource-card" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener"><b>SEC EDGAR APIs</b><span>美國上市公司申報及 XBRL 財務資料 API。</span><em>Finance · Open resource ↗</em></a><a class="resource-card" href="https://fred.stlouisfed.org/docs/api/fred/" target="_blank" rel="noopener"><b>FRED API</b><span>宏觀經濟資料 API，適合時間序列分析練習。</span><em>Finance · Open resource ↗</em></a><a class="resource-card" href="https://pandas.pydata.org/docs/getting_started/" target="_blank" rel="noopener"><b>pandas — Getting Started</b><span>官方入門：讀取表格、篩選、清理、統計、合併和繪圖。</span><em>Data · Open resource ↗</em></a><a class="resource-card" href="https://www.kaggle.com/learn" target="_blank" rel="noopener"><b>Kaggle Learn</b><span>Python、Pandas、Data Visualisation、SQL 等短課程。</span><em>Data · Open resource ↗</em></a><a class="resource-card" href="https://aws.amazon.com/training/learn-about/cloud-practitioner/" target="_blank" rel="noopener"><b>AWS Cloud Practitioner</b><span>雲端效益、核心服務、成本及安全的入門課程。</span><em>Cloud · Open resource ↗</em></a><a class="resource-card" href="https://cloud.google.com/learn/training/business" target="_blank" rel="noopener"><b>Google Cloud Digital Leader</b><span>雲端商業概念及核心服務入門學習路徑。</span><em>Cloud · Open resource ↗</em></a><a class="resource-card" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener"><b>NIST AI Risk Management Framework</b><span>以 Govern、Map、Measure、Manage 四個功能思考 AI 風險。</span><em>Governance · Open resource ↗</em></a><a class="resource-card" href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener"><b>Streamlit — Get Started</b><span>用 Python 建立互動式資料應用程式、圖表和儀表板。</span><em>Development · Open resource ↗</em></a><a class="resource-card" href="https://www.gradio.app/guides" target="_blank" rel="noopener"><b>Gradio — Guides</b><span>快速建立 AI 模型互動介面及示範應用。</span><em>Development · Open resource ↗</em></a><a class="resource-card" href="https://skills.github.com/" target="_blank" rel="noopener"><b>GitHub Skills</b><span>練習 GitHub、版本管理、協作和專案文件。</span><em>Development · Open resource ↗</em></a><a class="resource-card" href="https://colab.research.google.com/" target="_blank" rel="noopener"><b>Google Colab</b><span>在瀏覽器中執行 Python Notebook。</span><em>Development · Open resource ↗</em></a></div></section>
+<section class="panel" id="capstone"><h2>Final Capstone｜最終專題建議</h2>
+<p>可從以下三個方向選一個作為整個 Stage Four 的整合練習。目標是完成一個小而完整的原型，而不是打造大型商業產品。</p>
+<div class="grid">
+<div class="mini"><b>1. AI Learning Assistant</b><p>輸入課文或學習主題，生成分層解釋、練習題、答案參考及教師核對清單。</p><p><b>展示證據：</b>不同程度的輸出、答案核實、學生安全及教師監督方案。</p></div>
+<div class="mini"><b>2. AI Business Assistant</b><p>讀取虛構銷售 CSV，計算 KPI、繪製趨勢圖、摘要變化並生成管理報告草稿。</p><p><b>展示證據：</b>數字可重算、圖表標示清楚、報告與原始資料一致。</p></div>
+<div class="mini"><b>3. Investment Research Assistant</b><p>整理公開金融資料，顯示投資組合權重、集中度、歷史表現和假設情境。</p><p><b>展示證據：</b>資料來源及日期、計算公式、情境假設、風險和限制。</p></div>
+</div>
+<h3>Capstone Deliverables｜專題交付成果</h3><ol class="checklist">
+<li>Project Brief：問題、使用者、目標及範圍。</li><li>Data & Sources：資料來源、日期、欄位定義及使用權限。</li><li>Prototype：可操作的核心功能或互動式展示。</li><li>Evaluation：測試案例、成功準則、錯誤及改善記錄。</li><li>Risk Register：私隱、偏見、安全、成本及人工覆核。</li><li>README / Presentation：系統流程、使用方法、限制及下一步。</li>
+</ol></section>
+<section class="panel" id="course-summary"><h2>Stage Four Course Summary｜自學課程總結</h2>
+<h3>1. 八週學習成果｜What you should understand</h3>
+<table><thead><tr><th>Week</th><th>核心能力 Core Competency</th><th>完成後應能做到</th></tr></thead><tbody>
+<tr><td>25</td><td>AI in Education</td><td>設計以學習目標為本的 AI 學習助理，並保留教師監督。</td></tr>
+<tr><td>26</td><td>AI in Business</td><td>分析商業流程、選擇 AI 自動化場景、定義 KPI 和 ROI。</td></tr>
+<tr><td>27</td><td>AI in Finance</td><td>整理金融資料、分析組合風險及建立情境分析；不把 AI 當作預言工具。</td></tr>
+<tr><td>28</td><td>Data Science & Analytics</td><td>清理資料、做 EDA、選擇合適圖表並解釋限制。</td></tr>
+<tr><td>29</td><td>Cloud Computing</td><td>分辨 IaaS、PaaS、SaaS，理解部署、權限、安全及成本。</td></tr>
+<tr><td>30</td><td>AI Ethics & Governance</td><td>辨認偏見、私隱和安全風險，設計人類監督及管治措施。</td></tr>
+<tr><td>31</td><td>AI Application Development</td><td>把 Python、API 和 AI 功能組合成可測試的小型應用。</td></tr>
+<tr><td>32</td><td>Final Capstone</td><td>完成專題原型、測試、風險評估和清楚展示。</td></tr>
+</tbody></table>
+<h3>2. 必須掌握的英文詞彙｜Core Vocabulary</h3>
+<table><thead><tr><th>English</th><th>中文</th><th>簡單理解</th></tr></thead><tbody>
+<tr><td>Personalised Learning</td><td>個人化學習</td><td>按學習者需要調整支援。</td></tr><tr><td>Formative Assessment</td><td>促進學習的評估</td><td>在學習過程中找出理解差距。</td></tr>
+<tr><td>Business Process</td><td>商業流程</td><td>一項工作由開始到完成的步驟。</td></tr><tr><td>KPI</td><td>關鍵績效指標</td><td>衡量目標是否達成的數字。</td></tr>
+<tr><td>ROI</td><td>投資回報率</td><td>比較投入成本與所得收益。</td></tr><tr><td>Exposure</td><td>風險敞口</td><td>組合對某類資產或風險因子的敏感程度。</td></tr>
+<tr><td>Scenario Analysis</td><td>情境分析</td><td>測試假設條件下可能出現的結果。</td></tr><tr><td>Data Cleaning</td><td>資料清理</td><td>處理缺漏、重複、錯誤及不一致資料。</td></tr>
+<tr><td>EDA</td><td>探索性資料分析</td><td>先了解資料的結構、分布和異常。</td></tr><tr><td>Data Visualisation</td><td>數據視覺化</td><td>用圖表表達比較、趨勢和關係。</td></tr>
+<tr><td>IaaS / PaaS / SaaS</td><td>三種雲端服務模式</td><td>基礎設施、平台、軟件即服務。</td></tr><tr><td>Deployment</td><td>部署</td><td>把應用放到可供使用的環境。</td></tr>
+<tr><td>AI Governance</td><td>AI 管治</td><td>分配責任、制定規則和監察風險。</td></tr><tr><td>Human-in-the-loop</td><td>人類參與流程</td><td>重要決定由人檢查、批准或介入。</td></tr>
+<tr><td>Prototype / MVP</td><td>原型／最小可行產品</td><td>先建立最小但可測試的核心功能。</td></tr><tr><td>Evaluation Dataset</td><td>評估資料集</td><td>用來反覆測試 AI 表現的案例集合。</td></tr>
+</tbody></table>
+<h3>3. Stage Four Completion Checklist｜畢業檢核</h3><ul class="checklist">
+<li>我能判斷一個問題是否適合用 AI 解決，而不是為用 AI 而用 AI。</li><li>我能設計教育 AI 工具，並考慮學生程度、學習目標和教師監督。</li>
+<li>我能用流程、KPI 和 ROI 解釋商業 AI 的價值。</li><li>我能整理金融資料、核實來源、計算組合權重及分析假設情境。</li>
+<li>我能使用 pandas 做基本資料清理、統計和視覺化。</li><li>我能解釋 IaaS、PaaS、SaaS，以及部署時的安全和成本考慮。</li>
+<li>我能辨認 AI 偏見、私隱和安全風險，並提出人類覆核方法。</li><li>我能設計、測試和展示一個小型 AI 應用原型。</li>
+<li>我能清楚說明 AI 系統的能力、限制、資料來源和失敗情況。</li></ul>
+<h3>4. 32-Week Journey｜完成整個課程後</h3>
+<p><b>Stage One：</b>建立 Computer Science、數碼科技及運算思維基礎。</p><p><b>Stage Two：</b>學習 Python、Programming Logic、資料、Database、Web、API 和 Software Engineering。</p>
+<p><b>Stage Three：</b>理解 AI Foundations、Machine Learning、Neural Networks、LLMs、Prompt Engineering、RAG、Agents 和 Responsible AI。</p>
+<p><b>Stage Four：</b>把知識應用到教育、商業、金融、數據分析、雲端和應用程式，最後完成 Capstone。</p>
+<div class="analogy"><b>最終定位：</b>你不需要成為 AI Engineer 才算學懂 AI。完成 32 週後，目標是成為具備 Computer Science 基礎、懂得理解 AI 系統、分析資料、選擇工具、設計小型解決方案，並能批判性評估 AI 結果的 <b>AI-literate Problem Solver</b>。</div>
+<h3>5. 建議四週複習安排｜Optional Review Plan</h3><ol>
+<li>第一週：重溫教育及商業案例，練習把需求轉成流程和 KPI。</li><li>第二週：重溫金融及數據分析，練習核對來源、計算和圖表解讀。</li>
+<li>第三週：重溫 Cloud、Governance 和 App Development，檢查部署、安全及測試概念。</li><li>第四週：完成或改善 Capstone，寫一頁反思：我能解決甚麼問題？AI 有甚麼限制？下一步學甚麼？</li>
+</ol></section>
+<div class="footer">STAGE FOUR · APPLIED AI ACROSS INDUSTRIES · WEEKS 25–32<br>Learn concepts · Build carefully · Verify evidence · Keep humans responsible</div>
+</main>
+<a class="toplink" href="#top">↑ Back to top</a>
+<script>
+const boxes=[...document.querySelectorAll('input[type="checkbox"][data-key]')];
+const bar=document.getElementById('progressBar'), label=document.getElementById('progressText');
+function updateProgress(){const n=boxes.filter(x=>x.checked).length;bar.value=n;label.textContent=`${n} / ${boxes.length} lessons`;}
+boxes.forEach(x=>x.addEventListener('change',updateProgress));
+document.getElementById('searchBox').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('.lesson').forEach(el=>{const hit=!q||el.innerText.toLowerCase().includes(q);el.style.display=hit?'':'none';if(q&&hit)el.open=true;});
+});
+</script></body></html>

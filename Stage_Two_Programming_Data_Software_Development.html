@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff2f8">
+<title>Stage Two｜Programming, Data & Software Development</title>
+<style>
+:root{--bg:#fff8fb;--paper:#fff;--pink:#f6dce9;--pink2:#fff0f6;--lav:#eee9ff;--ink:#20243a;--muted:#62677c;--blue:#344b79;--purple:#65509a;--line:#eadde6;--green:#26775b;--shadow:0 8px 28px #5b31500d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#fff8fb,#f8f6ff 60%,#fff9f4);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+a{color:#4b4e9a;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1250px;margin:auto;padding:22px}
+.hero{background:linear-gradient(120deg,#fce7f0,#f0eaff 65%,#e9f2ff);border:1px solid #eaddea;border-radius:28px;padding:32px;box-shadow:var(--shadow);margin:18px 0}.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-size:.78rem;font-weight:800}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin:.3em 0;color:#28243d}.subtitle{font-size:1.08rem;color:#4d5068;max-width:900px}.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:22px}.metric{background:#ffffffc9;border:1px solid #fff;border-radius:15px;padding:12px}.metric b{display:block;font-size:1.3rem;color:var(--blue)}.metric span{font-size:.84rem;color:var(--muted)}
+.tag{display:inline-block;background:#f3edff;color:#5c4b8d;padding:3px 10px;border-radius:999px;font-size:.77rem;font-weight:750;margin:3px 4px 3px 0}.notice{margin:16px 0;padding:15px 18px;border-left:4px solid #9b82c9;background:#f5f0ff;border-radius:10px;color:#39334e}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:22px;align-items:start}.side{position:sticky;top:12px;background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 24px);overflow:auto}.side h3{margin:0 0 9px;color:var(--blue)}.side a{display:block;padding:6px 9px;border-radius:8px;color:#42465c;font-size:.9rem}.side a:hover{background:var(--pink2);text-decoration:none}.side .small{font-size:.76rem;color:var(--muted);margin:12px 0 3px;font-weight:800}
+main{min-width:0}.section{background:#fff;border:1px solid var(--line);border-radius:21px;padding:24px;margin-bottom:19px;box-shadow:var(--shadow);scroll-margin-top:14px}.section h2{margin:0 0 7px;font-size:1.6rem;color:#292743}.section h3{color:var(--blue);margin:19px 0 6px}.lead{color:var(--muted);margin-top:0}
+.lesson{border:1px solid #eadfe8;border-radius:16px;margin:15px 0;overflow:hidden}.lesson-head{padding:15px 18px;background:linear-gradient(90deg,#fff0f6,#f5f1ff);display:flex;gap:11px;align-items:flex-start}.num{flex:0 0 37px;height:37px;border-radius:11px;background:#fff;color:#76548d;display:grid;place-items:center;font-weight:850}.lesson-head h3{margin:0;color:#292743}.lesson-head p{margin:2px 0 0;color:var(--muted);font-size:.88rem}.lesson-body{padding:17px 19px}.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:13px}.lang{background:#fcfbff;border:1px solid #eee8f4;border-radius:12px;padding:13px}.lang h4{margin:0 0 5px;color:#5a4a83}.lang p{margin:0}.concept{background:#f8f7fc;border-radius:11px;padding:12px 14px;margin:11px 0}.concept b{color:#42396c}.vocab{width:100%;border-collapse:collapse;margin:9px 0;font-size:.91rem}.vocab th,.vocab td{border-bottom:1px solid #eee5ec;padding:7px;text-align:left}.vocab th{background:#faf4f8;color:#4a4564}.task{background:#f0f8f4;border:1px solid #d9eee2;border-radius:12px;padding:13px;margin:12px 0}.task b{color:#24644c}.quiz{border-top:1px dashed #ddd0df;padding-top:11px;margin-top:13px}.quiz button,.btn{border:0;background:#66559a;color:white;padding:8px 13px;border-radius:9px;cursor:pointer;font-weight:700}.quiz button:hover,.btn:hover{background:#4c407c}.answer{display:none;padding:9px 11px;margin-top:7px;background:#f1f8f4;border-radius:9px;color:#245b45}.resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource{padding:12px;border:1px solid #e9e1ed;border-radius:11px;background:#fdfcff}.resource b{display:block;color:#35304f}.resource small{color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.mini{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffafd}.mini h4{margin:0 0 4px;color:var(--blue)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#27243b;color:#f7efff;padding:14px;border-radius:11px;font-size:.9rem;overflow-x:auto}.checklist{display:grid;gap:7px}.checklist label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;background:#faf9fc;border-radius:9px}.checklist input{margin-top:6px;accent-color:#8b6bb3}.progressbox{background:#fff;border:1px solid var(--line);padding:16px;border-radius:16px;margin:16px 0}.bar{height:10px;background:#eee9f1;border-radius:20px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#d88eb4,#8878c3);transition:width .2s}.footer{padding:25px 0;color:var(--muted);font-size:.86rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:relative;top:auto;max-height:none}.side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{padding:11px}.hero{padding:22px 17px;border-radius:20px}.section{padding:17px 13px}.bilingual,.two,.resources{grid-template-columns:1fr}.lesson-body{padding:13px}.lesson-head{padding:13px}.side nav{grid-template-columns:1fr 1fr}body{font-size:15px}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="eyebrow">Michelle's learning library · Stage 02</div>
+<header class="hero">
+ <span class="tag">BILINGUAL COURSE</span><span class="tag">8 WEEKS · 16 LESSONS</span><span class="tag">PRACTICAL + PROJECT-BASED</span>
+ <h1>Programming, Data<br>& Software Development</h1>
+ <p class="subtitle">由 Python 程式走向真正的數碼產品：讀取資料、使用資料庫、建立網頁、連接 API，最後學習如何測試、管理及交付一個可靠的小型軟件專案。Learn to understand, build, connect and improve software.</p>
+ <div class="hero-grid">
+  <div class="metric"><b>Weeks 9–16</b><span>32-week programme 的第二階段</span></div>
+  <div class="metric"><b>16 Lessons</b><span>每週兩課，逐步深入</span></div>
+  <div class="metric"><b>3–5 hrs</b><span>建議每週學習時間</span></div>
+  <div class="metric"><b>1 Capstone</b><span>整合式小型應用程式</span></div>
+ </div>
+</header>
+<div class="notice"><b>你的進度定位｜Your current position</b><br>你已到 Stage 2 Week 14。Weeks 9–13 保留作為 Python、資料及資料庫的參考教材；Week 14 是目前的延續位置。建議先確認自己能讀懂 Week 11–13 的基礎，再集中完成 Web Development、APIs 和 Software Engineering。這套教材不要求你由 Week 9 重新開始。</div>
+<div class="layout">
+<aside class="side"><h3>Course Navigation</h3><nav>
+<a href="#map">課程地圖 Overview</a><a href="#tools">工具與環境 Setup</a>
+<a href="#w9">Week 9 Python Fundamentals</a><a href="#w10">Week 10 Programming Logic</a>
+<a href="#w11">Week 11 Libraries & Packages</a><a href="#w12">Week 12 Files & Data</a>
+<a href="#w13">Week 13 Databases & SQL</a><a href="#w14">Week 14 Web Development</a>
+<a href="#w15">Week 15 APIs & Integration</a><a href="#w16">Week 16 Software Engineering</a>
+<a href="#project">Final Project</a><a href="#glossary">中英詞彙表</a><a href="#resources">網站及學習資源</a>
+</nav><div class="small">HOW TO LEARN</div><p style="font-size:.86rem;color:#62677c">先理解概念，再閱讀程式碼；親手修改一小部分，觀察結果，最後用自己的話解釋。</p></aside>
+<main>
+<section class="section" id="map">
+<h2>Stage Two Roadmap｜課程地圖</h2><p class="lead">本階段的核心是建立「程式 → 資料 → 網站 → 系統整合 → 軟件專案」的完整概念鏈。</p>
+<div class="two">
+<div class="mini"><h4>Weeks 9–10 · Programming Core</h4>Python 基礎、資料型態、函數、條件、迴圈、錯誤處理、測試及除錯。</div>
+<div class="mini"><h4>Weeks 11–12 · Libraries & Data</h4>模組、套件、pip、虛擬環境、檔案讀寫、CSV、JSON、資料清理。</div>
+<div class="mini"><h4>Weeks 13–14 · Data & Web</h4>SQL、SQLite、資料庫設計、HTML、CSS、JavaScript、簡單網頁應用。</div>
+<div class="mini"><h4>Weeks 15–16 · Integration & Engineering</h4>HTTP、REST API、JSON、Git、測試、專案結構、部署及安全基本概念。</div>
+</div>
+<h3>CS50P 對照｜How this connects to CS50P</h3>
+<p>CS50P 的課程包含 Functions/Variables、Conditionals、Loops、Exceptions、Libraries、Unit Tests、File I/O、Regular Expressions、OOP 等主題。本 Stage Two 將它們重新編排，並延伸到 SQL、Web、API 及軟件工程；兩者不是逐週完全一對一對應。CS50P 官方課程：<a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">CS50P ↗</a>。</p>
+<div class="notice">學習原則：不需要一次背熟所有 Python 語法。目標是能讀懂程式、理解資料如何流動、知道如何查文件、測試及修正錯誤。</div>
+</section>
+
+<section class="section" id="tools">
+<h2>0. Development Toolkit｜開發工具及環境</h2><p class="lead">先用你現有的 Windows 電腦。以下工具按需要逐步加入，避免一次安裝太多東西。</p>
+<div class="resources">
+<div class="resource"><b>Python 3</b><small>程式語言及直譯器。<a href="https://www.python.org/downloads/" target="_blank" rel="noopener">官方下載 ↗</a></small></div>
+<div class="resource"><b>VS Code</b><small>程式碼編輯器；可安裝 Python extension。<a href="https://code.visualstudio.com/" target="_blank" rel="noopener">官方網站 ↗</a></small></div>
+<div class="resource"><b>CS50.dev</b><small>瀏覽器內的雲端開發環境，適合繼續 CS50P。<a href="https://cs50.dev/" target="_blank" rel="noopener">開啟 ↗</a></small></div>
+<div class="resource"><b>Python Tutor</b><small>逐步視覺化程式執行、變數及資料結構。<a href="https://pythontutor.com/" target="_blank" rel="noopener">開啟 ↗</a></small></div>
+<div class="resource"><b>DB Browser for SQLite</b><small>圖形化查看 SQLite 資料庫、資料表及 SQL 查詢。<a href="https://sqlitebrowser.org/" target="_blank" rel="noopener">官方網站 ↗</a></small></div>
+<div class="resource"><b>SQLite</b><small>輕量級關聯式資料庫，適合入門及本機小型專案。<a href="https://www.sqlite.org/" target="_blank" rel="noopener">官方網站 ↗</a></small></div>
+<div class="resource"><b>Git & GitHub</b><small>版本控制及程式專案託管。<a href="https://git-scm.com/" target="_blank" rel="noopener">Git ↗</a> · <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></small></div>
+<div class="resource"><b>CodePen</b><small>快速試驗 HTML、CSS、JavaScript。<a href="https://codepen.io/" target="_blank" rel="noopener">開啟 ↗</a></small></div>
+<div class="resource"><b>Postman</b><small>測試 API Request / Response。<a href="https://www.postman.com/" target="_blank" rel="noopener">官方網站 ↗</a></small></div>
+<div class="resource"><b>JSON Formatter</b><small>閱讀及檢查 JSON 結構；不要貼入私人資料。<a href="https://jsonformatter.org/" target="_blank" rel="noopener">開啟 ↗</a></small></div>
+</div>
+<div class="task"><b>Setup 任務</b><ol><li>確認 Python 可以執行；在終端機輸入 <code>python --version</code> 或 <code>py --version</code>。</li><li>選擇 VS Code 或 CS50.dev 作主要編輯環境，不需要兩者同時學。</li><li>建立資料夾 <code>Stage-Two/</code>，每週獨立保存練習。</li><li>Week 16 才正式加入 Git，避免初期工具負擔太大。</li></ol></div>
+</section>
+
+<!-- WEEK 9 -->
+<section class="section" id="w9"><h2>Week 9 · Python Fundamentals｜Python 程式基礎</h2><p class="lead">核心問題：如何把一個任務寫成可重用、可理解的 Python 指令？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">9.1</div><div><h3>Variables, Data Types & Expressions｜變數、資料型態與運算式</h3><p>程式如何保存及操作資料</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>變數（Variable）是程式中用來參照資料的名稱。當你寫 <code>age = 43</code>，Python 會讓名稱 age 指向整數物件 43。Data Type（資料型態）描述資料可做甚麼操作：<code>int</code> 是整數、<code>float</code> 是浮點數、<code>str</code> 是文字、<code>bool</code> 是 True/False。運算式（Expression）會計算出一個值，例如 <code>total = price * quantity</code>。</p></div><div class="lang"><h4>English explanation</h4><p>A variable is a name that refers to a value in a program. In Python, <code>age = 43</code> binds the name <code>age</code> to an integer object. A data type describes the kind of value and the operations it supports: <code>int</code> for integers, <code>float</code> for floating-point numbers, <code>str</code> for text and <code>bool</code> for Boolean values. An expression evaluates to a value, such as <code>price * quantity</code>.</p></div></div>
+<div class="concept"><b>常見陷阱：</b><code>"100"</code> 是字串，不是數字 100。兩者看起來相似，但不能直接當作同一種資料運算。需要時用 <code>int()</code> 或 <code>float()</code> 轉換，並處理無法轉換的輸入。</div>
+<pre>name = input("Your name: ")
+age_text = input("Your age: ")
+age = int(age_text)
+next_year = age + 1
+print(f"Hello, {name}. Next year you will be {next_year}.")</pre>
+<table class="vocab"><tr><th>Term</th><th>中文</th><th>例子</th></tr><tr><td>Variable</td><td>變數</td><td><code>score = 90</code></td></tr><tr><td>Data type</td><td>資料型態</td><td><code>str</code>, <code>int</code></td></tr><tr><td>Assignment</td><td>賦值</td><td><code>x = 5</code></td></tr><tr><td>Expression</td><td>運算式</td><td><code>x + 2</code></td></tr><tr><td>Type conversion</td><td>型態轉換</td><td><code>int("5")</code></td></tr></table>
+<div class="task"><b>實習任務</b><ol><li>寫一個程式，輸入商品名稱、單價及數量。</li><li>把單價轉成 float、數量轉成 int。</li><li>計算總價，使用 f-string 輸出清楚句子。</li><li>試輸入「abc」作為數量，觀察錯誤訊息；先不要害怕錯誤。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> <code>input()</code> 預設回傳甚麼型態？<br><button onclick="toggleAnswer('q91')">顯示答案</button><div class="answer" id="q91">str（字串）。即使使用者輸入 25，仍要自行轉成 int 才能進行整數運算。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">9.2</div><div><h3>Functions, Parameters, Return Values & Scope｜函數、參數、回傳值與作用範圍</h3><p>把重複工作包裝成可重用單位</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Function（函數）是一段有名稱、可重複呼叫的程式。它可以接收 Parameters（參數），執行工作，再用 <code>return</code> 把結果交回呼叫者。<code>print()</code> 是顯示內容；<code>return</code> 是把值交回程式，兩者用途不同。Scope（作用範圍）描述名稱在哪個區域可被使用；函數內建立的區域變數通常只在函數內有效。</p></div><div class="lang"><h4>English explanation</h4><p>A function is a named, reusable block of code. It may receive parameters, perform a task and return a result to the caller. <code>print()</code> displays information; <code>return</code> sends a value back to the calling code. Scope describes where a name is accessible. A local variable created inside a function is generally available only within that function.</p></div></div>
+<pre>def calculate_total(price, quantity):
+    total = price * quantity
+    return total
+
+bill = calculate_total(25.5, 3)
+print(f"Total: ${bill:.2f}")</pre>
+<div class="concept"><b>為甚麼要寫函數？</b>減少重複（Reusability）、令程式更容易閱讀（Readability）、更容易測試（Testability），以及把大問題拆成細小任務（Modularity）。</div>
+<div class="task"><b>實習任務</b><ol><li>寫一個 <code>calculate_average(scores)</code> 函數，回傳平均分。</li><li>寫一個 <code>is_pass(score)</code> 函數，回傳 True 或 False。</li><li>用三組不同數據呼叫函數，觀察同一段程式如何重用。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> 函數內 <code>print(result)</code> 與 <code>return result</code> 有何不同？<br><button onclick="toggleAnswer('q92')">顯示答案</button><div class="answer" id="q92">print 只負責顯示；return 把結果交回呼叫位置，讓其他程式碼繼續使用。</div></div>
+</div></article></section>
+
+<!-- WEEK 10 -->
+<section class="section" id="w10"><h2>Week 10 · Programming Logic｜程式邏輯與控制流程</h2><p class="lead">核心問題：程式如何根據條件作決定、重複工作、處理錯誤及驗證結果？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">10.1</div><div><h3>Conditionals, Boolean Logic & Loops｜條件判斷、布林邏輯與迴圈</h3><p>讓程式可以選擇及重複執行</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Conditional（條件判斷）讓程式按條件選擇不同路徑。<code>if</code>、<code>elif</code>、<code>else</code> 配合比較運算子及布林邏輯運作。Loop（迴圈）讓程式重複執行：<code>for</code> 常用於逐項處理序列；<code>while</code> 常用於條件仍成立時持續執行。必須確保 while 條件最終會改變，避免無限迴圈。</p></div><div class="lang"><h4>English explanation</h4><p>Conditionals allow a program to choose a path based on a Boolean condition. Python uses <code>if</code>, <code>elif</code> and <code>else</code>. Loops repeat instructions. A <code>for</code> loop commonly iterates over items in a sequence, while a <code>while</code> loop repeats as long as its condition remains true. A while loop needs a clear stopping condition to avoid running forever.</p></div></div>
+<pre>scores = [72, 88, 49, 91]
+
+for score in scores:
+    if score >= 80:
+        print("Excellent")
+    elif score >= 50:
+        print("Pass")
+    else:
+        print("Needs support")</pre>
+<div class="concept"><b>Boolean operators：</b><code>and</code> 要求兩邊都 True；<code>or</code> 只要其中一邊 True；<code>not</code> 反轉 True/False。用括號清楚表達複雜條件，避免邏輯錯誤。</div>
+<div class="task"><b>實習任務</b><ol><li>建立一個分數 list。</li><li>用 for loop 計算合格人數及不合格人數。</li><li>加上條件：分數低於 50 顯示「需要支援」。</li><li>用 Python Tutor 逐步觀察變數如何改變。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> 如果要逐一處理 list 中所有項目，通常使用甚麼？<br><button onclick="toggleAnswer('q101')">顯示答案</button><div class="answer" id="q101">for loop。它會逐項讀取 iterable 中的項目。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">10.2</div><div><h3>Exceptions, Debugging & Unit Testing｜例外處理、除錯與單元測試</h3><p>程式出錯時，如何有系統地找原因？</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Exception（例外）是程式執行時出現、需要處理的異常情況，例如把文字轉成整數失敗或找不到檔案。<code>try</code>/<code>except</code> 可處理預期中的錯誤，但不應用一個空泛的 <code>except:</code> 把所有問題隱藏。Debugging（除錯）是定位及修正問題；Unit Testing（單元測試）則用小型測試驗證函數在不同輸入下是否產生預期結果。</p></div><div class="lang"><h4>English explanation</h4><p>An exception is an event that interrupts normal program execution, such as invalid input or a missing file. <code>try</code>/<code>except</code> lets a program handle expected errors. Avoid catching every possible exception without a reason, because this can hide bugs. Debugging is the process of locating and fixing defects. Unit tests check whether small units of code behave as expected for selected inputs.</p></div></div>
+<pre>def to_integer(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+def square(number):
+    return number * number
+
+assert square(3) == 9
+assert square(0) == 0</pre>
+<div class="concept"><b>除錯四步：</b>重現問題（Reproduce）→ 閱讀錯誤訊息（Read traceback）→ 找出出錯位置及變數（Inspect）→ 修改後重新測試（Retest）。不要只靠隨機改 code。</div>
+<div class="task"><b>實習任務</b><ol><li>故意把一個字串傳入 int()，觀察 ValueError。</li><li>用 try/except ValueError 提供友善提示。</li><li>為 <code>calculate_total()</code> 寫三個 assert 測試：正常值、零數量、較大數值。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> Unit test 的主要目的是甚麼？<br><button onclick="toggleAnswer('q102')">顯示答案</button><div class="answer" id="q102">檢查一個小型程式單位（例如函數）在指定輸入下是否回傳預期結果。</div></div>
+</div></article></section>
+
+<!-- WEEK 11 -->
+<section class="section" id="w11"><h2>Week 11 · Libraries, Modules & Packages｜程式庫、模組與套件</h2><p class="lead">核心問題：如何使用別人已寫好的程式功能，而不必每件事由零開始？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">11.1</div><div><h3>Modules, Libraries, Packages & import｜模組、程式庫、套件與匯入</h3><p>把程式分拆及重用</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Module（模組）通常是一個 Python 檔案，內含函數、類別或變數；Package（套件）是把多個模組組織起來的結構；Library（程式庫）泛指可重用的程式功能集合。<code>import</code> 讓程式使用其他模組。Python Standard Library 是隨 Python 提供的標準功能，例如 <code>math</code>、<code>random</code>、<code>statistics</code>、<code>datetime</code>、<code>json</code>、<code>csv</code>。</p></div><div class="lang"><h4>English explanation</h4><p>A module is commonly a Python file containing reusable definitions. A package organizes related modules. A library is a broader collection of reusable code. The <code>import</code> statement makes definitions from another module available. Python's standard library ships with Python and includes modules such as <code>math</code>, <code>random</code>, <code>statistics</code>, <code>datetime</code>, <code>json</code> and <code>csv</code>.</p></div></div>
+<pre>import statistics
+
+scores = [72, 85, 91, 68]
+average = statistics.mean(scores)
+print(average)</pre>
+<div class="concept"><b>理解 import：</b>不是把整個網絡上的程式下載進來，而是讓目前程式載入並使用可找到的模組。第三方套件通常需先安裝；標準庫則通常已隨 Python 提供。</div>
+<div class="task"><b>實習任務</b><ol><li>使用 <code>random</code> 產生一個 1–6 的骰子數字。</li><li>使用 <code>statistics.mean()</code> 計算一組分數的平均數。</li><li>查閱 Python 官方文件，找出一個你未用過的標準庫模組。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> <code>statistics</code> 是不是一定要用 pip 安裝？<br><button onclick="toggleAnswer('q111')">顯示答案</button><div class="answer" id="q111">通常不需要，它是 Python Standard Library 的一部分。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">11.2</div><div><h3>pip, Virtual Environments & Documentation｜套件管理、虛擬環境與文件</h3><p>安全及有秩序地管理外部程式碼</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>第三方套件（Third-party package）由 Python 官方標準庫以外的開發者提供。pip 是常見的套件安裝及管理工具；Virtual Environment（虛擬環境）讓不同專案各自擁有套件及版本，避免互相衝突。Documentation（文件）說明套件如何安裝、使用、限制及版本相容性。安裝前要確認套件來源、名稱及可信程度，避免安裝拼寫相似的惡意套件。</p></div><div class="lang"><h4>English explanation</h4><p>Third-party packages are distributed outside Python's standard library. pip is a package installer. A virtual environment isolates dependencies for a project so that one project's package versions do not interfere with another's. Documentation explains installation, usage, compatibility and limitations. Always verify the package name and source before installing it.</p></div></div>
+<pre># Create a virtual environment
+python -m venv .venv
+
+# Activate on Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# Install a package
+python -m pip install requests
+
+# See installed packages
+python -m pip list</pre>
+<div class="concept"><b>為甚麼要用 venv？</b> 專案 A 可能需要套件版本 1，而專案 B 需要版本 2。虛擬環境可把依賴（Dependencies）分開管理，令專案較容易重現。</div>
+<div class="task"><b>實習任務</b><ol><li>建立一個練習用 venv（如你的 CS50.dev 環境不適合，先閱讀指令即可）。</li><li>查看 pip list。</li><li>閱讀 requests 的官方文件，找出如何發送 GET request。</li><li>記錄 package name、version、用途及來源。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> Virtual environment 主要解決甚麼問題？<br><button onclick="toggleAnswer('q112')">顯示答案</button><div class="answer" id="q112">隔離不同專案的套件及版本依賴，減少衝突。</div></div>
+</div></article></section>
+
+<!-- WEEK 12 -->
+<section class="section" id="w12"><h2>Week 12 · Files & Data Formats｜檔案讀寫與資料格式</h2><p class="lead">核心問題：程式如何讀取外部資料、整理資料，再把結果保存下來？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">12.1</div><div><h3>File I/O, Paths, CSV & JSON｜檔案輸入輸出、路徑、CSV 與 JSON</h3><p>讓程式可以跨執行保存資料</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>File I/O（檔案輸入輸出）是程式讀取及寫入檔案。使用 <code>open()</code> 開啟檔案，常見模式包括 <code>"r"</code> 讀取、<code>"w"</code> 寫入（會覆蓋原有內容）、<code>"a"</code> 附加內容。使用 <code>with</code> 可以在完成後自動關閉檔案。CSV 適合表格形式資料；JSON 適合表示巢狀物件、清單及鍵值資料。</p></div><div class="lang"><h4>English explanation</h4><p>File I/O means reading from and writing to files. Python's <code>open()</code> supports modes such as <code>"r"</code> for reading, <code>"w"</code> for writing (which can overwrite existing content) and <code>"a"</code> for appending. A <code>with</code> statement manages the file context and closes it automatically. CSV is useful for tabular data; JSON represents structured data such as objects, arrays and nested key-value structures.</p></div></div>
+<pre># Write text safely
+with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("Learning Python\\n")
+
+# Read text
+with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+print(content)</pre>
+<div class="concept"><b>CSV vs JSON：</b>CSV 像一張表格，每行通常是一筆紀錄；JSON 可以包含物件、清單及巢狀結構，更適合 API 回傳的複雜資料。兩者都只是資料格式，不是資料庫。</div>
+<div class="task"><b>實習任務</b><ol><li>建立一個 CSV，包含 name、subject、score 三欄。</li><li>用 Python <code>csv.DictReader</code> 讀取每一行。</li><li>把一筆字典資料用 <code>json.dump()</code> 儲存，再用 <code>json.load()</code> 讀回。</li><li>測試檔案不存在時的錯誤，並用 FileNotFoundError 處理。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> <code>"w"</code> 模式有甚麼風險？<br><button onclick="toggleAnswer('q121')">顯示答案</button><div class="answer" id="q121">它會建立或覆蓋檔案。若原有內容重要，可能被清除；要先確認路徑及備份。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">12.2</div><div><h3>Data Cleaning, Validation & Transformations｜資料清理、驗證與轉換</h3><p>原始資料通常並不整齊</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>真實資料可能有空白、缺漏、重複、錯誤格式或不合理數值。Data Cleaning（資料清理）是找出及處理這些問題；Validation（資料驗證）是檢查資料是否符合規則，例如年齡必須是合理數字、電郵格式符合要求；Transformation（資料轉換）是把資料整理成所需形式，例如把日期文字轉成日期物件、把分數轉成數字。清理時要保留原始資料或記錄改動，避免不知不覺改變事實。</p></div><div class="lang"><h4>English explanation</h4><p>Real-world data often contains missing values, duplicates, inconsistent formats, extra whitespace or invalid values. Data cleaning identifies and handles these issues. Validation checks whether data meets defined rules. Transformation converts data into a form suitable for analysis or processing. Preserve the original data or document changes so that cleaning decisions remain transparent and reversible.</p></div></div>
+<pre>raw_scores = [" 80", "92", "", "absent", "75 "]
+
+clean_scores = []
+for item in raw_scores:
+    value = item.strip()
+    try:
+        score = int(value)
+        if 0 <= score <= 100:
+            clean_scores.append(score)
+    except ValueError:
+        continue
+
+print(clean_scores)</pre>
+<div class="concept"><b>重要：</b>「缺失」不等於 0；「沒有交功課」亦不一定等於零分。資料處理要理解欄位的意義，不能只為了讓程式不報錯而任意填值。</div>
+<div class="task"><b>實習任務</b><ol><li>建立一組包含空白、重複、文字及不合理分數的測試資料。</li><li>寫出清理規則，例如去除空格、拒絕非數字、檢查 0–100 範圍。</li><li>列出清理前後的紀錄數量，解釋哪些資料被排除及原因。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> 空白分數是否應自動當成 0？<br><button onclick="toggleAnswer('q122')">顯示答案</button><div class="answer" id="q122">不應自動這樣做。要先理解空白代表甚麼，並採用清楚、一致及可追溯的處理規則。</div></div>
+</div></article></section>
+
+<!-- WEEK 13 -->
+<section class="section" id="w13"><h2>Week 13 · Databases & SQL｜資料庫與 SQL</h2><p class="lead">核心問題：如何有系統地保存、查詢及更新大量結構化資料？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">13.1</div><div><h3>Relational Databases, Tables, Keys & Relationships｜關聯式資料庫、資料表、鍵與關係</h3><p>資料庫不只是另一份 Excel</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Relational Database（關聯式資料庫）以資料表（Table）組織資料。每個 Table 有欄（Column）及列（Row）。Primary Key（主鍵）唯一識別一筆紀錄；Foreign Key（外鍵）連接另一資料表的主鍵，建立關係。資料庫設計會考慮避免不必要的重複資料、確保一致性及方便查詢。例如 Students 表保存學生基本資料，Results 表保存每次測驗成績，兩者透過 student_id 連接。</p></div><div class="lang"><h4>English explanation</h4><p>A relational database organizes information into tables consisting of rows and columns. A primary key uniquely identifies each row. A foreign key refers to a key in another table and establishes a relationship. Good database design reduces unnecessary duplication, supports consistency and makes querying easier. For example, a Students table can store student details while a Results table stores assessment records linked by student_id.</p></div></div>
+<div class="two"><div class="mini"><h4>Primary Key</h4>每筆紀錄的唯一識別碼，例如 student_id。</div><div class="mini"><h4>Foreign Key</h4>指向另一資料表紀錄的欄位，建立資料關係。</div></div>
+<div class="concept"><b>Spreadsheet vs Database：</b>試算表適合小型、由人手操作的表格；資料庫適合多表關係、多人同時存取、資料一致性及可重複查詢。SQLite 是輕量級關聯式資料庫，資料可存放在單一檔案。</div>
+<div class="task"><b>實習任務</b><ol><li>設計 Students 表：student_id、name、class。</li><li>設計 Scores 表：score_id、student_id、subject、score。</li><li>圈出 Primary Key 及 Foreign Key。</li><li>解釋為甚麼不應在每一筆成績紀錄重複輸入學生所有個人資料。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> Primary Key 的主要作用是甚麼？<br><button onclick="toggleAnswer('q131')">顯示答案</button><div class="answer" id="q131">唯一識別資料表中的每一筆紀錄。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">13.2</div><div><h3>SQL Basics & Python + SQLite｜SQL 基礎與 Python 連接資料庫</h3><p>建立、讀取、更新及刪除資料（CRUD）</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>SQL（Structured Query Language）是管理及查詢關聯式資料庫的語言。常見 CRUD 操作是 Create（新增）、Read（查詢）、Update（更新）及 Delete（刪除）。<code>SELECT</code> 讀取資料；<code>INSERT</code> 新增；<code>UPDATE</code> 修改；<code>DELETE</code> 刪除。Python 的 <code>sqlite3</code> 模組可連接 SQLite。使用參數化查詢（Parameterized Query）可避免把使用者輸入直接拼接進 SQL，降低 SQL Injection 風險。</p></div><div class="lang"><h4>English explanation</h4><p>SQL (Structured Query Language) is used to define, query and modify relational databases. CRUD stands for Create, Read, Update and Delete. <code>SELECT</code> retrieves rows, <code>INSERT</code> adds rows, <code>UPDATE</code> changes existing rows and <code>DELETE</code> removes rows. Python's built-in <code>sqlite3</code> module can connect to SQLite. Parameterized queries keep user input separate from SQL code and help prevent SQL injection.</p></div></div>
+<pre>import sqlite3
+
+connection = sqlite3.connect("school.db")
+cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    class_name TEXT
+)
+""")
+
+cursor.execute(
+    "INSERT INTO students (name, class_name) VALUES (?, ?)",
+    ("Amy", "P6")
+)
+
+connection.commit()
+rows = cursor.execute("SELECT * FROM students").fetchall()
+print(rows)
+connection.close()</pre>
+<div class="concept"><b>SQL Injection：</b>如果程式把使用者輸入直接拼接到 SQL 字串，惡意輸入可能改變查詢的意思。應使用 <code>?</code> 等參數佔位符，而不是字串拼接。刪除及更新資料前亦應確認條件及備份。</div>
+<div class="task"><b>實習任務</b><ol><li>使用 DB Browser for SQLite 建立一個資料庫。</li><li>建立 students 表，新增三筆虛構學生資料。</li><li>執行 SELECT、WHERE、ORDER BY 查詢。</li><li>用 Python sqlite3 執行一次參數化 INSERT 及 SELECT。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> 為甚麼不應直接把使用者輸入用 f-string 拼入 SQL？<br><button onclick="toggleAnswer('q132')">顯示答案</button><div class="answer" id="q132">可能導致 SQL Injection，讓輸入內容被當作 SQL 指令。使用參數化查詢較安全。</div></div>
+</div></article></section>
+
+<!-- WEEK 14 -->
+<section class="section" id="w14"><h2>Week 14 · Web Development｜網頁開發</h2><p class="lead">你目前的學習位置。核心問題：如何把內容、設計及互動組合成可在瀏覽器使用的網頁？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">14.1</div><div><h3>HTML Structure & CSS Styling｜HTML 結構與 CSS 樣式</h3><p>先建立頁面骨架，再設計視覺呈現</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>HTML（HyperText Markup Language）是標記語言，用元素描述網頁內容的結構及語意，例如標題、段落、清單、圖片、連結及表格。CSS（Cascading Style Sheets）負責外觀，包括顏色、字體、間距、邊框及版面。HTML 不是程式語言的同一類型：它主要描述文件結構；CSS 描述呈現方式。良好的 HTML 應使用有意義的語意元素，例如 <code>header</code>、<code>nav</code>、<code>main</code>、<code>section</code>、<code>footer</code>。</p></div><div class="lang"><h4>English explanation</h4><p>HTML (HyperText Markup Language) structures web content using elements such as headings, paragraphs, lists, images, links and tables. CSS (Cascading Style Sheets) controls presentation, including colour, typography, spacing, borders and layout. HTML describes document structure and meaning; CSS describes how that content should appear. Semantic elements such as <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> and <code>footer</code> make pages easier to understand and maintain.</p></div></div>
+<pre>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My Learning Page&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;My Learning Journey&lt;/h1&gt;
+    &lt;p&gt;I am learning web development.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<div class="concept"><b>CSS Box Model：</b>每個元素可理解為 Content（內容）、Padding（內距）、Border（邊框）、Margin（外距）。理解 Box Model 是控制版面及避免元素互相擠壓的基礎。</div>
+<pre>body {
+  font-family: Arial, sans-serif;
+  background: #fff7fa;
+  color: #20243a;
+  margin: 0;
+}
+main {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 16px;
+}</pre>
+<div class="task"><b>實習任務</b><ol><li>在 VS Code 或 CodePen 建立 index.html 及 style.css。</li><li>加入標題、段落、清單及一個外部連結。</li><li>使用 CSS 改變背景、文字顏色、寬度及間距。</li><li>使用瀏覽器開啟頁面，右鍵 Inspect，查看 HTML 與 CSS。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> 要改網頁的字體、顏色及間距，主要修改 HTML 還是 CSS？<br><button onclick="toggleAnswer('q141')">顯示答案</button><div class="answer" id="q141">CSS。HTML 主要描述內容結構，CSS 控制視覺呈現。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">14.2</div><div><h3>JavaScript, DOM, Events & Responsive Design｜互動、DOM、事件與響應式設計</h3><p>令網頁能回應使用者操作，並適合手機及平板</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>JavaScript 是瀏覽器常用的程式語言，可加入互動及動態行為。DOM（Document Object Model）是瀏覽器把 HTML 文件表示成可由程式存取的物件結構。JavaScript 可選取元素、讀取或修改內容，並監聽 Event（事件），例如 click、input、submit。Responsive Design（響應式設計）令頁面按螢幕大小及裝置特性調整版面，常用彈性寬度、Flexbox、Grid 及 CSS Media Queries。</p></div><div class="lang"><h4>English explanation</h4><p>JavaScript adds behaviour and interactivity to web pages. The DOM (Document Object Model) represents the document as a tree of objects that scripts can access and modify. JavaScript can select elements, change content and respond to events such as clicks, input and form submission. Responsive design adapts a page to different screen sizes and devices using flexible layouts, Flexbox, Grid and media queries.</p></div></div>
+<pre>&lt;button id="helloButton"&gt;Click me&lt;/button&gt;
+&lt;p id="message"&gt;Waiting...&lt;/p&gt;
+
+&lt;script&gt;
+const button = document.querySelector("#helloButton");
+const message = document.querySelector("#message");
+
+button.addEventListener("click", () =&gt; {
+  message.textContent = "Hello! You clicked the button.";
+});
+&lt;/script&gt;</pre>
+<div class="concept"><b>三者分工：</b>HTML = Structure；CSS = Presentation；JavaScript = Behaviour。DOM 是 JavaScript 與頁面內容互動的一種介面。不要把 JavaScript 與 Java 混為一談，它們是不同語言。</div>
+<pre>/* Responsive layout example */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 650px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}</pre>
+<div class="task"><b>實習任務</b><ol><li>加入一個按鈕，按下後更改段落文字。</li><li>建立兩欄版面，再用 Media Query 令手機變成單欄。</li><li>使用 Chrome DevTools 的裝置工具列，測試手機及平板寬度。</li><li>檢查文字大小、按鈕是否容易點擊、內容有沒有橫向溢出。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> DOM 是甚麼？<br><button onclick="toggleAnswer('q142')">顯示答案</button><div class="answer" id="q142">瀏覽器對 HTML 文件建立的物件模型，讓 JavaScript 等程式可以讀取及修改頁面內容。</div></div>
+</div></article>
+<div class="notice"><b>Week 14 的學習成果：</b>你應能建立一個包含標題、文字、連結、按鈕及響應式版面的靜態互動網頁。暫時不必急於學 React、Vue 或大型框架；先掌握 HTML、CSS、JavaScript 基本角色。</div>
+</section>
+
+<!-- WEEK 15 -->
+<section class="section" id="w15"><h2>Week 15 · APIs & Software Integration｜API 與軟件整合</h2><p class="lead">核心問題：你的程式如何向其他系統索取資料，並把資料整合到自己的應用程式？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">15.1</div><div><h3>HTTP, REST APIs, Requests & JSON｜HTTP、REST API、請求與 JSON</h3><p>程式與程式之間如何溝通</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>API（Application Programming Interface）是系統提供給其他程式使用的介面。Web API 常透過 HTTP 傳送請求及回應。REST 是一種常見的 API 設計風格，常以資源（Resources）及 HTTP 方法表達操作：GET 讀取、POST 建立、PUT/PATCH 更新、DELETE 刪除。伺服器回應通常包含 Status Code、Headers 及 Body；Body 常用 JSON 格式。並非所有 API 都是 REST，也不是所有 API 都使用 JSON。</p></div><div class="lang"><h4>English explanation</h4><p>An API is an interface through which software can use another system's data or functionality. Web APIs commonly exchange requests and responses over HTTP. REST is a widely used architectural style that models resources and uses HTTP methods such as GET, POST, PUT/PATCH and DELETE. A response includes a status code, headers and a body, often formatted as JSON. Not every API is RESTful, and not every API uses JSON.</p></div></div>
+<table class="vocab"><tr><th>HTTP Method</th><th>常見用途</th><th>中文</th></tr><tr><td>GET</td><td>Retrieve a resource</td><td>讀取</td></tr><tr><td>POST</td><td>Create / submit data</td><td>建立／提交</td></tr><tr><td>PUT</td><td>Replace a resource</td><td>整體更新</td></tr><tr><td>PATCH</td><td>Partially update</td><td>局部更新</td></tr><tr><td>DELETE</td><td>Remove a resource</td><td>刪除</td></tr></table>
+<div class="concept"><b>Status Codes：</b>200 常表示成功；201 表示已建立；400 表示請求有問題；401 未驗證；403 沒有權限；404 找不到資源；429 請求太頻繁；500 伺服器內部錯誤。要按 API 文件理解具體行為。</div>
+<div class="task"><b>實習任務</b><ol><li>閱讀一個公開 API 的文件，找出 endpoint、HTTP method、參數及回應格式。</li><li>使用 Postman 發送一個 GET request。</li><li>查看 Status Code 及 JSON response。</li><li>解釋 API 與普通網站頁面有何不同。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> GET request 通常用來做甚麼？<br><button onclick="toggleAnswer('q151')">顯示答案</button><div class="answer" id="q151">讀取／取得資源。GET 不應被設計成執行會改變伺服器狀態的操作。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">15.2</div><div><h3>Calling APIs with Python, Authentication & Rate Limits｜Python 呼叫 API、身份驗證與使用限制</h3><p>把外部資料接入自己的 Python 程式</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Python 可使用 <code>requests</code> 等第三方套件發送 HTTP 請求。收到 JSON 回應後，可以轉成 Python dictionary/list 再處理。部分 API 要求 API Key、OAuth 或其他身份驗證方式；Rate Limit（速率限制）限制一定時間內可發送的請求數量。應閱讀 API 文件、尊重使用條款、處理錯誤及逾時，不要把 API Key 寫死在公開程式碼或上傳到 GitHub。</p></div><div class="lang"><h4>English explanation</h4><p>Python can send HTTP requests using libraries such as <code>requests</code>. A JSON response can be decoded into Python dictionaries and lists. Some APIs require an API key, OAuth or another authentication mechanism. Rate limits restrict how many requests can be made within a period. Read the API documentation, respect terms of use, handle errors and timeouts, and never hard-code secrets into public source code or commit them to GitHub.</p></div></div>
+<pre>import requests
+
+url = "https://api.github.com"
+try:
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    data = response.json()
+    print(data.get("current_user_url"))
+except requests.RequestException as error:
+    print("Request failed:", error)</pre>
+<div class="concept"><b>API Key 安全：</b>API Key 像一把電子鑰匙。不要在截圖、公開網頁、GitHub repository 或聊天紀錄公開真正的 key。使用環境變數或安全的 Secret Manager；如果 key 外洩，應盡快撤銷及重新建立。</div>
+<div class="task"><b>實習任務</b><ol><li>安裝並匯入 requests（先在虛擬環境內）。</li><li>對一個公開、無需登入的測試 API 發送 GET request。</li><li>處理 timeout、HTTP error 及 JSON parsing error。</li><li>把回應中兩個欄位整理成清楚輸出。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> API Key 可以直接放在公開 GitHub repository 嗎？<br><button onclick="toggleAnswer('q152')">顯示答案</button><div class="answer" id="q152">不可以。它可能被他人複製及濫用；應保存在環境變數或安全秘密管理工具。</div></div>
+</div></article></section>
+
+<!-- WEEK 16 -->
+<section class="section" id="w16"><h2>Week 16 · Software Engineering｜軟件工程與專案管理</h2><p class="lead">核心問題：如何令程式不只是「在自己電腦上跑到」，而是清晰、可測試、可維護及可交付？</p>
+<article class="lesson"><div class="lesson-head"><div class="num">16.1</div><div><h3>Git, GitHub, Project Structure & Documentation｜版本控制、專案結構與文件</h3><p>記錄程式如何改變，並安全地協作</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Software Engineering 不只是寫出能運作的程式，也包括需求、設計、測試、文件、版本管理及維護。Git 是 Version Control System（版本控制系統），記錄檔案在不同時間的變更。Commit 是一個有描述的版本紀錄；Branch 讓你在獨立分支嘗試改動；Merge 把分支變更整合。GitHub 是託管 Git repository 及協作的平台，不等同 Git 本身。README 說明專案用途、安裝方法及使用方式。</p></div><div class="lang"><h4>English explanation</h4><p>Software engineering covers more than writing code that runs. It includes requirements, design, testing, documentation, version control and maintenance. Git is a version control system that records changes over time. A commit is a recorded snapshot with a message; a branch supports isolated development; a merge integrates changes. GitHub hosts Git repositories and collaboration workflows, but Git and GitHub are not the same thing. A README explains what a project does and how to use it.</p></div></div>
+<pre># Typical Git workflow
+git init
+git status
+git add .
+git commit -m "Add first working version"
+
+# Later, inspect history
+git log --oneline</pre>
+<div class="concept"><b>Good project structure：</b>把程式、資料、測試及文件分開。不要把密碼、API Key、私人資料或大型不必要檔案提交到公開 repository。用 <code>.gitignore</code> 排除不應追蹤的檔案。</div>
+<div class="task"><b>實習任務</b><ol><li>建立一個小型 Python 專案資料夾。</li><li>加入 main.py、README.md 及 tests/ 資料夾。</li><li>使用 Git 記錄第一個 commit。</li><li>修改一個函數，再建立第二個 commit，查看 git log。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> Git 和 GitHub 是否同一樣東西？<br><button onclick="toggleAnswer('q161')">顯示答案</button><div class="answer" id="q161">不是。Git 是版本控制工具；GitHub 是提供 Git repository 託管及協作功能的平台。</div></div>
+</div></article>
+<article class="lesson"><div class="lesson-head"><div class="num">16.2</div><div><h3>Testing, Maintainability, Deployment & Security Basics｜測試、可維護性、部署與安全</h3><p>由個人練習走向可交付的小型產品</p></div></div><div class="lesson-body">
+<div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Maintainability（可維護性）是程式日後能否容易理解、修改及修復。良好命名、短小函數、適當註解、測試及文件都有幫助。Testing 不只測試正常輸入，也要測試邊界情況及錯誤輸入。Deployment（部署）是把應用程式放到目標環境，讓其他人使用；部署前要檢查設定、資料、權限、秘密金鑰及錯誤處理。Security by Design 是從設計初期就考慮安全，而不是最後才補救。</p></div><div class="lang"><h4>English explanation</h4><p>Maintainability describes how easily software can be understood, changed and repaired over time. Clear naming, small focused functions, appropriate comments, tests and documentation all help. Testing should cover normal cases, edge cases and invalid input. Deployment makes an application available in its target environment. Before deployment, check configuration, data handling, permissions, secrets and error handling. Security by design means considering security from the beginning rather than treating it as an afterthought.</p></div></div>
+<div class="two"><div class="mini"><h4>Unit Test</h4>測試單一函數或模組是否按預期工作。</div><div class="mini"><h4>Integration Test</h4>測試不同模組或服務連接後是否正常合作。</div><div class="mini"><h4>Edge Case</h4>邊界情況，例如空清單、零值、極大值。</div><div class="mini"><h4>Deployment</h4>把程式部署到可供使用的環境。</div></div>
+<div class="concept"><b>Definition of Done：</b>程式能執行、主要功能經測試、錯誤有適當處理、README 清楚、沒有公開秘密或私人資料、別人能按說明重現基本步驟。</div>
+<div class="task"><b>實習任務</b><ol><li>為一個 Python 函數寫至少五個測試，包含正常值及邊界情況。</li><li>請 AI 協助檢查程式可讀性，但自己逐項核實建議。</li><li>完成 README：目的、功能、安裝、執行方式、限制。</li><li>檢查 repository 有沒有密碼、API Key 或私人資料。</li></ol></div>
+<div class="quiz"><b>Quick check:</b> 程式在你電腦能運作，是否代表已完成軟件工程工作？<br><button onclick="toggleAnswer('q162')">顯示答案</button><div class="answer" id="q162">不一定。還要考慮測試、錯誤處理、文件、環境設定、安全、維護及部署等。</div></div>
+</div></article></section>
+
+<section class="section" id="project"><h2>Stage Two Capstone｜綜合實習專案</h2><p class="lead">把 Python、資料、資料庫、網頁及 API 串連起來。可用虛構資料，避免使用真實學生、客戶或財務個人資料。</p>
+<div class="task"><b>Project：Personal Learning & Data Dashboard｜個人學習資料儀表板</b>
+<ol><li><b>Python：</b>建立程式讀取一份 CSV，檢查及清理資料。</li><li><b>Data：</b>把清理後的資料轉成 JSON，理解兩種格式的差異。</li><li><b>Database：</b>用 SQLite 儲存紀錄，使用 SQL 查詢及排序。</li><li><b>Web：</b>製作 HTML/CSS 頁面，顯示摘要及資料表。</li><li><b>JavaScript：</b>加入按鈕或篩選互動。</li><li><b>API：</b>選擇一個公開測試 API，讀取資料並顯示一項資訊。</li><li><b>Engineering：</b>用 Git 管理版本，寫 README，測試正常及錯誤情況。</li></ol>
+</div>
+<h3>建議專案方向</h3><div class="two"><div class="mini"><h4>Education</h4>虛構學習紀錄、測驗統計、學習進度追蹤。</div><div class="mini"><h4>Business</h4>虛構銷售紀錄、產品分類、月度摘要。</div><div class="mini"><h4>Finance</h4>使用公開或虛構歷史數據，計算回報及波動；清楚標示資料來源及計算假設。</div><div class="mini"><h4>Personal</h4>閱讀清單、運動紀錄、個人學習目標。</div></div>
+<div class="progressbox"><b>Stage Two competency checklist</b><p id="count">0 / 12 competencies checked</p><div class="bar"><div id="progress"></div></div><div class="checklist" id="skills">
+<label><input class="skill" type="checkbox">我能建立變數、使用資料型態及寫出函數。</label>
+<label><input class="skill" type="checkbox">I can use conditionals, loops and Boolean logic.</label>
+<label><input class="skill" type="checkbox">我能處理常見錯誤並為函數寫測試。</label>
+<label><input class="skill" type="checkbox">I can import modules and explain packages and virtual environments.</label>
+<label><input class="skill" type="checkbox">我能讀寫 TXT、CSV 及 JSON 檔案。</label>
+<label><input class="skill" type="checkbox">I can clean and validate a small dataset.</label>
+<label><input class="skill" type="checkbox">我能解釋 Table、Primary Key、Foreign Key 及關聯。</label>
+<label><input class="skill" type="checkbox">I can write basic SQL SELECT, INSERT and UPDATE statements.</label>
+<label><input class="skill" type="checkbox">我能分辨 HTML、CSS、JavaScript 及 DOM。</label>
+<label><input class="skill" type="checkbox">I can explain HTTP requests, responses and JSON APIs.</label>
+<label><input class="skill" type="checkbox">我能用 Git 記錄版本並寫清楚 README。</label>
+<label><input class="skill" type="checkbox">I can test, explain and safely share a small software project.</label>
+</div><small style="color:#62677c">這是自我檢查，不是正式考試。能用自己的話解釋並完成一個小練習，才算真正掌握。</small></div>
+</section>
+
+<section class="section" id="glossary"><h2>Essential Glossary｜中英核心詞彙表</h2>
+<table class="vocab"><tr><th>English</th><th>繁體中文</th><th>一句話理解</th></tr>
+<tr><td>Variable</td><td>變數</td><td>在程式中用名稱參照資料。</td></tr><tr><td>Data Type</td><td>資料型態</td><td>描述資料種類及可用操作。</td></tr><tr><td>Function</td><td>函數</td><td>可重複呼叫的程式單位。</td></tr><tr><td>Parameter / Argument</td><td>參數／引數</td><td>函數定義接收的名稱／呼叫時提供的值。</td></tr><tr><td>Return Value</td><td>回傳值</td><td>函數交回呼叫者的結果。</td></tr><tr><td>Loop</td><td>迴圈</td><td>重複執行一組指令。</td></tr><tr><td>Exception</td><td>例外</td><td>程式執行時需要處理的異常情況。</td></tr><tr><td>Unit Test</td><td>單元測試</td><td>測試一個小型程式單位。</td></tr><tr><td>Module / Package</td><td>模組／套件</td><td>可重用程式碼的檔案或組織結構。</td></tr><tr><td>Dependency</td><td>依賴套件</td><td>程式執行所需要的外部程式庫。</td></tr><tr><td>File I/O</td><td>檔案輸入輸出</td><td>從檔案讀取或寫入資料。</td></tr><tr><td>CSV / JSON</td><td>資料格式</td><td>常見表格／結構化資料表示方式。</td></tr><tr><td>Data Validation</td><td>資料驗證</td><td>檢查資料是否符合規則。</td></tr><tr><td>Database</td><td>資料庫</td><td>有組織地保存及查詢資料。</td></tr><tr><td>Primary / Foreign Key</td><td>主鍵／外鍵</td><td>唯一識別紀錄／連接資料表。</td></tr><tr><td>SQL</td><td>結構化查詢語言</td><td>管理及查詢關聯式資料庫。</td></tr><tr><td>HTML / CSS / JS</td><td>標記／樣式／程式語言</td><td>網頁結構、外觀及互動。</td></tr><tr><td>DOM</td><td>文件物件模型</td><td>瀏覽器對網頁文件建立的物件結構。</td></tr><tr><td>API</td><td>應用程式介面</td><td>軟件系統交換資料或使用功能的介面。</td></tr><tr><td>HTTP Request / Response</td><td>請求／回應</td><td>用戶端要求資料／伺服器回傳結果。</td></tr><tr><td>Git / Repository</td><td>版本控制／程式庫</td><td>記錄程式變更／專案儲存位置。</td></tr><tr><td>Deployment</td><td>部署</td><td>把程式放到目標環境供人使用。</td></tr></table>
+</section>
+
+<section class="section" id="resources"><h2>Curated Learning Resources｜精選網站及工具</h2><p class="lead">官方文件作為準確參考，互動工具用來練習。部分工具需註冊；第三方套件安裝前先檢查來源。</p>
+<h3>Python & CS50P</h3><div class="resources">
+<div class="resource"><b>CS50P – Official Course</b><small>Python 課程、講義、練習及 Problem Sets。<a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>CS50P – Weeks</b><small>按週查看 Functions、Conditionals、Loops、Exceptions、Libraries、File I/O 等課程。<a href="https://cs50.harvard.edu/python/weeks/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>Python Official Tutorial</b><small>官方語法及概念文件；適合查閱而非一次讀完。<a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>Python Standard Library</b><small>查找 random、statistics、csv、json、sqlite3、datetime 等模組。<a href="https://docs.python.org/3/library/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>Python Tutor</b><small>視覺化變數、list、dictionary 及函數執行。<a href="https://pythontutor.com/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>PyPI</b><small>Python Package Index；搜尋第三方套件及查看說明。<a href="https://pypi.org/" target="_blank" rel="noopener">Open ↗</a></small></div>
+</div>
+<h3>Data & Databases</h3><div class="resources">
+<div class="resource"><b>SQLite Documentation</b><small>SQLite 官方文件及 SQL 語法參考。<a href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>SQLBolt</b><small>互動式 SQL 練習，從 SELECT、WHERE、JOIN 開始。<a href="https://sqlbolt.com/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>DB Browser for SQLite</b><small>以圖形介面建立、查看及查詢 SQLite 資料庫。<a href="https://sqlitebrowser.org/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>JSON Official Overview</b><small>JSON 資料格式的基本概念及語法。<a href="https://www.json.org/json-en.html" target="_blank" rel="noopener">Open ↗</a></small></div>
+</div>
+<h3>Web Development</h3><div class="resources">
+<div class="resource"><b>MDN Learn Web Development</b><small>HTML、CSS、JavaScript、實作練習及網頁最佳實務。<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>MDN HTML</b><small>HTML 元素、語意及表單。<a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>MDN CSS</b><small>CSS 選擇器、Box Model、Flexbox、Grid、Media Queries。<a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>MDN JavaScript</b><small>JavaScript 語法、DOM、Events 及 Web APIs。<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>CodePen</b><small>快速建立及分享 HTML/CSS/JS 小實驗。<a href="https://codepen.io/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>Chrome DevTools</b><small>觀察 HTML、CSS、Console、Network 及手機版面。<a href="https://developer.chrome.com/docs/devtools/" target="_blank" rel="noopener">Open ↗</a></small></div>
+</div>
+<h3>APIs & Software Engineering</h3><div class="resources">
+<div class="resource"><b>Requests Documentation</b><small>Python HTTP library，學習 GET、POST、timeout 及錯誤處理。<a href="https://requests.readthedocs.io/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>Postman Learning Center</b><small>測試 API、建立 request 及檢視 response。<a href="https://learning.postman.com/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>Git Book</b><small>Git 官方免費書籍，學習 commit、branch、merge。<a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>GitHub Skills</b><small>透過互動練習學習 GitHub workflow。<a href="https://skills.github.com/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>GitHub Docs</b><small>Repositories、README、issues、branches 及安全設定。<a href="https://docs.github.com/" target="_blank" rel="noopener">Open ↗</a></small></div>
+<div class="resource"><b>OWASP Top 10</b><small>了解常見 Web Application Security Risks；先掌握概念即可。<a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">Open ↗</a></small></div>
+</div>
+<h3>Recommended order｜建議閱讀次序</h3><ol><li>Python / CS50P：鞏固基本語法及程式邏輯。</li><li>Python 官方文件：學 Libraries、File I/O、venv 及 sqlite3。</li><li>SQLBolt + SQLite：建立資料庫概念。</li><li>MDN：Week 14 的 HTML、CSS、JavaScript。</li><li>Requests + Postman：Week 15 API 練習。</li><li>Git Book + GitHub Skills：Week 16 專案管理。</li></ol>
+</section>
+
+<section class="section"><h2>AI Study Partner Prompt｜AI 自學導師提示詞</h2><p>複製以下提示詞，要求 AI 一次教一個概念，並讓你先嘗試回答及寫程式。</p>
+<pre id="prompt">You are my patient bilingual programming and software development tutor. I am an adult beginner following Stage Two (Weeks 9–16).
+Teach one lesson at a time in Traditional Chinese and clear English.
+For every topic:
+1. Explain the concept in plain Traditional Chinese.
+2. Give a precise English definition and key vocabulary.
+3. Show a small Python, SQL, HTML, CSS or JavaScript example as appropriate.
+4. Explain each important line of code.
+5. Give a practical example related to education, business, finance or everyday life.
+6. Point out common beginner mistakes and how to debug them.
+7. Give me one small exercise, then wait for my attempt before showing the solution.
+8. Ask me to explain the concept in my own words.
+Do not overwhelm me with jargon. Help me understand the reasoning, not merely copy code.
+When discussing APIs, databases or security, remind me not to expose passwords, API keys or real personal data.</pre>
+<button class="btn" onclick="copyPrompt()">Copy AI tutor prompt</button><span id="copied" style="margin-left:9px;color:#26775b;font-size:.9rem"></span>
+</section>
+<div class="footer">Stage Two · Programming, Data & Software Development · Bilingual self-study material. Course structure is a learning roadmap, not a formal certification syllabus. Follow official documentation for version-specific commands and security-sensitive actions.</div>
+</main></div></div>
+<script>
+function toggleAnswer(id){const e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block'}
+function copyPrompt(){const t=document.getElementById('prompt').innerText;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>document.getElementById('copied').textContent='Copied!').catch(()=>fallbackCopy(t))}else{fallbackCopy(t)}}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');document.getElementById('copied').textContent='Copied!'}catch(e){document.getElementById('copied').textContent='Please select and copy the text.'}a.remove()}
+const skills=[...document.querySelectorAll('.skill')];function update(){const n=skills.filter(x=>x.checked).length;document.getElementById('count').textContent=n+' / '+skills.length+' competencies checked';document.getElementById('progress').style.width=(n/skills.length*100)+'%'}skills.forEach(x=>x.addEventListener('change',update));update();
+</script></body></html>

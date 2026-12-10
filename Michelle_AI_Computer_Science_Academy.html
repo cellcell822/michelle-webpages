@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5fa">
+<title>Michelle AI & Computer Science Academy</title>
+<style>
+:root{
+ --bg:#fff7fb;--paper:#ffffff;--ink:#202238;--muted:#62677d;--pink:#e879ad;
+ --pink2:#f8c9df;--purple:#7864b5;--blue:#426b9d;--line:#f0dce8;
+ --soft:#fff0f7;--softblue:#f0f4ff;--shadow:0 10px 30px rgba(91,55,85,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:linear-gradient(180deg,#fff7fb 0%,#fffafd 45%,#f8f8ff 100%);color:var(--ink);font-family:Inter,"Segoe UI","Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.68}
+a{color:#6552a0;text-decoration:none}a:hover{text-decoration:underline}
+header{padding:58px 22px 44px;background:linear-gradient(135deg,#ffe5f1,#f4eaff 55%,#eaf2ff);border-bottom:1px solid var(--line)}
+.hero{max-width:1120px;margin:auto}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:#8b5a86}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;margin:12px 0;color:#302842}
+.subtitle{font-size:1.08rem;color:#514d66;max-width:760px}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.pill{padding:6px 12px;border:1px solid #e8c8dd;border-radius:999px;background:#ffffffa8;font-size:.84rem;font-weight:650}
+nav{position:sticky;top:0;z-index:10;background:#fffdf9ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto}
+.navinner{max-width:1120px;margin:auto;display:flex;gap:6px;padding:10px 16px;white-space:nowrap}
+nav a{padding:7px 11px;border-radius:9px;font-size:.88rem;color:#514965}
+nav a:hover{background:var(--soft);text-decoration:none}
+main{max-width:1120px;margin:32px auto;padding:0 20px 70px}
+section{margin:38px 0;scroll-margin-top:80px}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.25;margin:0 0 14px;color:#352b4b}
+h3{font-size:1.18rem;margin:0 0 8px;color:#49385d}
+h4{margin:0 0 7px;color:#55446a}
+p{margin:8px 0 14px}
+.lead{font-size:1.08rem;color:#4f5065;max-width:900px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}
+.tile.soft{background:var(--soft)}
+.tile.blue{background:var(--softblue)}
+.num{font-size:1.65rem;font-weight:850;color:var(--purple)}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#8c4d79;background:#ffedf6;border-radius:999px;padding:4px 9px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #f0e5ed;vertical-align:top}
+th{background:#fbedf5;color:#49364f;font-size:.9rem}
+td{font-size:.93rem}
+tr:last-child td{border-bottom:0}
+ul,ol{padding-left:1.35rem;margin:8px 0}
+li{margin:5px 0}
+.callout{border-left:4px solid var(--pink);background:#fff0f7;padding:14px 17px;border-radius:0 12px 12px 0;margin:16px 0}
+.stage{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.stage .weeks{font-size:.8rem;font-weight:800;color:#8b4e7c;background:#ffedf6;padding:6px 10px;border-radius:999px}
+.workflow{counter-reset:step;display:grid;gap:10px}
+.workflow div{counter-increment:step;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+.workflow div:before{content:counter(step);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f8ddeb;color:#6e4267;font-weight:800;margin-right:10px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f1e8ee;cursor:pointer}
+.checklist input{margin-top:6px;accent-color:#bd6d9d;transform:scale(1.15)}
+.progress{height:10px;border-radius:99px;background:#f1e7ee;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e78ab8,#8d7bc8);transition:width .2s}
+.small{font-size:.86rem;color:var(--muted)}
+footer{text-align:center;padding:28px 20px;color:#777086;border-top:1px solid var(--line);font-size:.88rem}
+button{border:0;border-radius:10px;background:#765eaa;color:white;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.07)}
+.resource{display:inline-block;margin:4px 10px 4px 0;padding:8px 11px;background:#f7f1fb;border-radius:9px;font-size:.9rem}
+@media(max-width:760px){main{padding:0 14px 48px}.grid,.grid3{grid-template-columns:1fr}.card{padding:17px}header{padding:42px 18px 34px}th,td{padding:9px 8px;font-size:.86rem}.tablewrap{overflow-x:auto}table{min-width:560px}}
+@media print{nav{display:none}body{background:white}.card,.tile{box-shadow:none;break-inside:avoid}header{background:#f8edf4!important}a{color:inherit}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="kicker">Personal Self-Directed Learning Programme · 2026</div>
+  <h1>Michelle AI &<br>Computer Science Academy</h1>
+  <p class="subtitle"><strong>人工智能與電腦科學自學學院</strong><br>A bilingual, project-based programme for understanding modern computing, AI and their applications across education, business and finance.</p>
+  <div class="pills"><span class="pill">32 Weeks · 32 週</span><span class="pill">3–5 Hours / Week · 每週 3–5 小時</span><span class="pill">Traditional Chinese + English</span><span class="pill">Beginner-friendly · 零基礎友善</span></div>
+ </div>
+</header>
+<nav><div class="navinner">
+<a href="#vision">Vision</a><a href="#domains">10 Knowledge Domains</a><a href="#roadmap">32-Week Roadmap</a><a href="#industries">Industry Applications</a><a href="#toolkit">Toolkit</a><a href="#resources">Resources</a><a href="#assessment">Assessment</a><a href="#capstone">Capstone Projects</a><a href="#method">Study Method</a>
+</div></nav>
+<main>
+<section id="vision">
+ <h2>01 · Programme Vision 課程宗旨</h2>
+ <p class="lead">The goal is not to become a professional software engineer in 32 weeks. The goal is to become a technologically literate, AI-powered builder who understands how systems work, can use AI to create useful solutions, and can evaluate whether those solutions are reliable.</p>
+ <div class="callout"><strong>核心目標：</strong>不只是懂得向 AI 提問，而是理解電腦、程式、數據、網絡及 AI 如何互相連接，並能將科技應用於不同領域。</div>
+ <div class="grid3">
+  <div class="tile soft"><div class="num">01</div><h3>Understand</h3><strong>理解原理</strong><p>Understand computers, software, networks, data and AI.</p></div>
+  <div class="tile blue"><div class="num">02</div><h3>Apply</h3><strong>實際應用</strong><p>Use modern technology to solve problems in different sectors.</p></div>
+  <div class="tile soft"><div class="num">03</div><h3>Build & Evaluate</h3><strong>建立及判斷</strong><p>Build with AI, test outputs and exercise independent technical judgement.</p></div>
+ </div>
+ <h3>Five learning principles 五大學習原則</h3>
+ <ol>
+  <li><strong>Understand the system, not just the syntax</strong> — 理解系統原理，而非單純記憶語法。</li>
+  <li><strong>AI-assisted learning and development</strong> — 善用 AI 作為導師、研究助手、程式助手及測試員。</li>
+  <li><strong>Cross-industry application</strong> — 每個重要概念都連結教育、商業、金融或日常生活。</li>
+  <li><strong>Project-based learning</strong> — 每個階段都要產出可展示的成果。</li>
+  <li><strong>Independent technical judgement</strong> — 學會質疑、查證、測試及改善 AI 產生的方案。</li>
+ </ol>
+ <p class="small">Scope note: IT and AI are too broad to master completely in 32 weeks. This programme builds a broad foundation and the ability to continue learning independently.</p>
+</section>
+
+<section id="domains">
+ <h2>02 · The Ten Knowledge Domains 十大知識範疇</h2>
+ <p class="lead">A map of the major disciplines you will encounter in modern computing and AI.</p>
+ <div class="tablewrap"><table><thead><tr><th>Domain</th><th>中文</th><th>What you will understand 學習內容</th></tr></thead><tbody>
+ <tr><td>1. Computer Science</td><td>電腦科學</td><td>Logic, algorithms, abstraction, computation 計算邏輯、演算法、抽象化</td></tr>
+ <tr><td>2. Computer Systems</td><td>電腦系統</td><td>Hardware, operating systems, memory, storage 硬件、作業系統、記憶體、儲存</td></tr>
+ <tr><td>3. Programming</td><td>程式設計</td><td>Python, JavaScript, code logic, debugging 程式語言、邏輯、除錯</td></tr>
+ <tr><td>4. Web & Software</td><td>網頁及軟件工程</td><td>Websites, applications, frontend/backend 網站、應用程式、前後端</td></tr>
+ <tr><td>5. Data & Databases</td><td>數據及資料庫</td><td>SQL, data structures, analytics 資料庫、數據分析</td></tr>
+ <tr><td>6. Networking & Cloud</td><td>網絡及雲端運算</td><td>Internet, APIs, servers, cloud 互聯網、API、伺服器、雲端</td></tr>
+ <tr><td>7. Artificial Intelligence</td><td>人工智能</td><td>Machine learning, deep learning, LLMs 機器學習、深度學習、大型語言模型</td></tr>
+ <tr><td>8. AI Engineering</td><td>AI 應用工程</td><td>RAG, agents, automation, AI applications 檢索增強生成、智能代理、自動化</td></tr>
+ <tr><td>9. Cybersecurity</td><td>網絡安全</td><td>Privacy, encryption, authentication 私隱、加密、身份驗證</td></tr>
+ <tr><td>10. Digital Transformation</td><td>數碼轉型</td><td>Technology adoption across industries 跨行業科技應用及轉型</td></tr>
+ </tbody></table></div>
+</section>
+
+<section id="roadmap">
+ <h2>03 · The 32-Week Curriculum 三十二週課程</h2>
+ <p class="lead">Four stages, moving from foundational understanding to practical AI application.</p>
+
+ <div class="card" id="stage1">
+  <div class="stage"><span class="weeks">WEEKS 1–8</span><h3>Stage 1 — Computer Science & Digital Foundations<br><span class="small">第一階段：電腦科學及數碼基礎</span></h3></div>
+  <p>Goal: Understand the basic architecture of modern computing. 目標：理解現代電腦及網絡的基本架構。</p>
+  <div class="tablewrap"><table><thead><tr><th>Week</th><th>Topic 主題</th><th>Key knowledge 核心知識</th></tr></thead><tbody>
+  <tr><td>1</td><td>Computer Architecture 電腦架構</td><td>CPU, GPU, RAM, ROM, SSD, motherboard, input/output</td></tr>
+  <tr><td>2</td><td>Operating Systems 作業系統</td><td>Windows, Linux, iOS, processes, memory management, file systems</td></tr>
+  <tr><td>3</td><td>Computational Thinking 計算思維</td><td>Algorithms, logic, abstraction, decomposition, binary, Boolean logic</td></tr>
+  <tr><td>4</td><td>Internet & Networking 互聯網及網絡</td><td>IP, DNS, TCP/IP, HTTP, HTTPS, routers, packets</td></tr>
+  <tr><td>5</td><td>Web Fundamentals 網頁基礎</td><td>HTML, CSS, JavaScript, browsers, DOM</td></tr>
+  <tr><td>6</td><td>Software Architecture 軟件架構</td><td>Frontend, backend, full-stack, client/server, application architecture</td></tr>
+  <tr><td>7</td><td>Programming Concepts 程式設計概念</td><td>Variables, data types, functions, conditions, loops, algorithms</td></tr>
+  <tr><td>8</td><td>Cybersecurity & Privacy 網絡安全及私隱</td><td>Encryption, authentication, permissions, malware, data protection</td></tr>
+  </tbody></table></div>
+  <h4>Practical exercises 實作練習</h4><ul><li>Draw a diagram showing how your computer works. 繪畫電腦運作架構圖。</li><li>Explain what happens when you visit a website. 解釋瀏覽網站時背後發生的事情。</li><li>Build a simple HTML webpage. 建立簡單網頁。</li><li>Use JavaScript to create an interactive calculator. 用 JavaScript 製作互動計算機。</li><li>Explain how information travels from a browser to a server. 解釋瀏覽器與伺服器如何傳遞資料。</li></ul>
+  <div class="callout"><strong>Stage 1 assessment：</strong> Can you explain the relationship between hardware, operating systems, programs, networks and websites? 你能否解釋硬件、作業系統、程式、網絡及網站之間的關係？</div>
+ </div>
+
+ <div class="card" id="stage2">
+  <div class="stage"><span class="weeks">WEEKS 9–16</span><h3>Stage 2 — Programming, Data & Software Development<br><span class="small">第二階段：程式設計、數據及軟件開發</span></h3></div>
+  <p>Goal: Understand how software is developed and how computers process information. 目標：理解軟件如何開發，以及電腦如何處理資料。</p>
+  <div class="tablewrap"><table><thead><tr><th>Week</th><th>Topic 主題</th><th>Key knowledge 核心知識</th></tr></thead><tbody>
+  <tr><td>9</td><td>Python Fundamentals Python 基礎</td><td>Syntax, variables, data types, operators</td></tr>
+  <tr><td>10</td><td>Programming Logic 程式邏輯</td><td>Conditions, loops, functions, lists, dictionaries</td></tr>
+  <tr><td>11</td><td>Python Libraries 程式庫</td><td>Modules, imports, pip, standard and third-party packages</td></tr>
+  <tr><td>12</td><td>Files & Data Formats 檔案及數據格式</td><td>CSV, JSON, TXT, file I/O, pathlib</td></tr>
+  <tr><td>13</td><td>Databases 資料庫</td><td>SQL, SQLite, tables, primary keys, queries</td></tr>
+  <tr><td>14</td><td>Web Development 網頁開發</td><td>HTML, CSS, JavaScript, responsive design, DOM</td></tr>
+  <tr><td>15</td><td>APIs & Software Integration 系統整合</td><td>REST APIs, JSON requests, authentication, API keys</td></tr>
+  <tr><td>16</td><td>Software Engineering 軟件工程</td><td>Git, GitHub, debugging, testing, documentation</td></tr>
+  </tbody></table></div>
+  <div class="callout"><strong>Important：</strong> Python is a tool, not the destination. Learn enough Python to read, modify and debug code. Add JavaScript to understand modern interactive web applications. 不必精通所有 Python 語法；重點是能閱讀、修改及除錯，並理解 JavaScript 在網頁中的角色。</div>
+  <h4>Practical projects 實作專案</h4><ol><li>Financial calculator using Python — Python 財務計算機。</li><li>CSV expense analysis — CSV 開支分析。</li><li>Interactive educational webpage — 互動教育網頁。</li><li>Simple database for student learning records — 學習紀錄資料庫。</li><li>API connection to retrieve sample public data — 連接 API 讀取公開示範數據。</li></ol>
+  <div class="callout"><strong>Stage 2 assessment：</strong> Can you explain a simple application's code, data storage and components? 你能否解釋簡單應用程式的程式碼、資料儲存及組件如何協作？</div>
+ </div>
+
+ <div class="card" id="stage3">
+  <div class="stage"><span class="weeks">WEEKS 17–24</span><h3>Stage 3 — Artificial Intelligence & Modern AI Systems<br><span class="small">第三階段：人工智能及現代 AI 系統</span></h3></div>
+  <p>Goal: Understand the differences between traditional programming, machine learning, deep learning, generative AI and AI agents. 目標：理解傳統程式設計、機器學習、深度學習、生成式 AI 及 AI Agent 的分別。</p>
+  <div class="tablewrap"><table><thead><tr><th>Week</th><th>Topic 主題</th><th>Key knowledge 核心知識</th></tr></thead><tbody>
+  <tr><td>17</td><td>Introduction to AI 人工智能概論</td><td>AI, machine learning, deep learning, neural networks</td></tr>
+  <tr><td>18</td><td>Machine Learning 機器學習</td><td>Supervised/unsupervised learning, classification, regression, training data</td></tr>
+  <tr><td>19</td><td>Deep Learning & Neural Networks 深度學習</td><td>Neurons, weights, layers, backpropagation, transformers</td></tr>
+  <tr><td>20</td><td>Large Language Models 大型語言模型</td><td>LLMs, tokens, embeddings, context windows, attention, inference</td></tr>
+  <tr><td>21</td><td>Generative AI 生成式人工智能</td><td>Text, image, audio, video generation, multimodal AI</td></tr>
+  <tr><td>22</td><td>Prompt Engineering & AI Evaluation 提示工程及評估</td><td>System prompts, structured outputs, hallucinations, evaluation, grounding</td></tr>
+  <tr><td>23</td><td>RAG & AI Knowledge Systems 檢索增強生成</td><td>Vector databases, semantic search, retrieval, chunking, embeddings</td></tr>
+  <tr><td>24</td><td>AI Agents & Automation AI 智能代理及自動化</td><td>Tools, function calling, workflows, orchestration, agent evaluation</td></tr>
+  </tbody></table></div>
+  <h4>Essential AI concepts 核心 AI 概念</h4>
+  <div class="grid">
+   <div class="tile soft"><h4>Traditional Programming 傳統程式設計</h4><p>Human writes explicit rules; computer follows them.</p><p><strong>Input + Rules → Output</strong></p><p>人類編寫明確規則，電腦按規則執行。</p></div>
+   <div class="tile blue"><h4>Machine Learning 機器學習</h4><p>Computer learns patterns from data to build a model.</p><p><strong>Data + Training → Model → Prediction</strong></p><p>電腦從資料學習模式，再作出預測。</p></div>
+  </div>
+  <div class="tile"><h4>How an LLM works 大型語言模型如何運作</h4><p>Understand these concepts conceptually; you do not need to build a transformer from scratch.</p><ul><li><strong>Tokenization 詞元化：</strong>Text is divided into tokens for model processing.</li><li><strong>Embeddings 嵌入向量：</strong>Information is represented as numerical vectors.</li><li><strong>Transformer 轉換器架構：</strong>A major architecture used by modern LLMs.</li><li><strong>Attention 注意力機制：</strong>Helps the model weigh relationships between tokens.</li><li><strong>Inference 推論：</strong>Generating output using a trained model.</li><li><strong>Hallucination 幻覺：</strong>Fluent but potentially incorrect generated information.</li></ul></div>
+  <div class="grid">
+   <div class="tile soft"><h4>RAG — Retrieval-Augmented Generation</h4><p>AI retrieves relevant knowledge before generating an answer. 先檢索相關資料，再根據資料生成答案。</p><p><em>Example: Search teaching materials before answering a student's question.</em></p></div>
+   <div class="tile blue"><h4>AI Agents 智能代理</h4><p>AI uses goals, tools and workflows to carry out multi-step tasks. AI 按目標規劃步驟、使用工具並執行任務。</p><p><em>Example: Read financial data, calculate ratios and prepare a report.</em></p></div>
+  </div>
+  <div class="callout"><strong>Stage 3 assessment：</strong> Can you explain how an LLM works conceptually, distinguish machine learning from generative AI, and design a simple AI workflow? 你能否概念性解釋 LLM、分辨機器學習與生成式 AI，並設計簡單 AI 工作流程？</div>
+ </div>
+
+ <div class="card" id="stage4">
+  <div class="stage"><span class="weeks">WEEKS 25–32</span><h3>Stage 4 — Applied AI Across Industries<br><span class="small">第四階段：跨行業 AI 應用</span></h3></div>
+  <p>Goal: Combine the knowledge domains and apply technology to real-world problems. 目標：整合不同知識範疇，解決真實世界問題。</p>
+  <div class="tablewrap"><table><thead><tr><th>Week</th><th>Topic 主題</th><th>Key knowledge 核心知識</th></tr></thead><tbody>
+  <tr><td>25</td><td>AI in Education 教育科技</td><td>Adaptive learning, AI tutors, automated assessment, learning analytics</td></tr>
+  <tr><td>26</td><td>AI in Business 商業科技</td><td>Business intelligence, CRM, workflow automation, customer analytics</td></tr>
+  <tr><td>27</td><td>AI in Finance 金融科技</td><td>Quantitative analysis, financial modelling, risk analysis, algorithmic trading concepts</td></tr>
+  <tr><td>28</td><td>Data Science & Analytics 數據科學</td><td>Statistics, probability, visualisation, predictive analytics</td></tr>
+  <tr><td>29</td><td>Cloud Computing 雲端運算</td><td>Cloud infrastructure, hosting, deployment, SaaS, scalability</td></tr>
+  <tr><td>30</td><td>AI Ethics & Governance AI 倫理及管治</td><td>Bias, explainability, privacy, copyright, accountability</td></tr>
+  <tr><td>31</td><td>AI Application Development AI 應用程式開發</td><td>System design, integration, testing, user experience</td></tr>
+  <tr><td>32</td><td>Final Capstone Project 綜合專案</td><td>Design, build, test, document and present a working AI application</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section id="industries">
+ <h2>04 · Cross-Industry Applications 跨行業應用</h2>
+ <p class="lead">The same technologies can solve different problems in different sectors. The transferable skill is understanding the technology beneath the use case.</p>
+ <div class="grid">
+  <div class="tile soft"><span class="tag">EDUCATION · 教育</span><h3>Education Technology (EdTech)</h3><ul><li>LLMs — Explain difficult concepts 解釋複雜概念</li><li>RAG — Search teaching materials 搜尋教材</li><li>AI Agents — Assist lesson preparation 協助備課</li><li>Data Analytics — Analyse student progress 分析學習進度</li><li>Speech Recognition — Support language learning 支援語言學習</li></ul><strong>Project idea:</strong> AI learning assistant with explanations, quizzes and progress tracking.<p>專案構思：能解釋概念、生成練習及追蹤學習進度的 AI 學習助手。</p></div>
+  <div class="tile blue"><span class="tag">BUSINESS · 商業</span><h3>Business Intelligence 商業智能</h3><ul><li>LLMs — Document analysis 文件分析</li><li>AI Agents — Automate workflows 工作流程自動化</li><li>APIs — Connect business applications 連接商業應用</li><li>Databases — Manage customer information 管理客戶資料</li><li>Predictive ML — Forecast sales and demand 預測銷售及需求</li></ul><strong>Project idea:</strong> Business assistant that analyses sales, finds trends and drafts management reports.<p>專案構思：分析銷售數據、找出趨勢並生成管理報告的商業助手。</p></div>
+  <div class="tile soft"><span class="tag">FINANCE · 金融</span><h3>Financial Technology (FinTech)</h3><ul><li>Python — Financial calculations 財務計算</li><li>Pandas — Process financial data 處理金融數據</li><li>SQL — Manage historical data 管理歷史資料</li><li>Machine Learning — Classification and prediction 分類及預測</li><li>LLMs — Analyse financial documents 分析財務文件</li><li>APIs — Retrieve market data 讀取市場數據</li></ul><strong>Project idea:</strong> Investment research assistant for portfolio exposure, performance and scenario reports.<p>專案構思：分析投資組合配置、表現及情境報告的研究助手。</p><p class="small">AI forecasts are uncertain. Separate verified calculations from generated commentary; never treat predictions as guaranteed performance. AI 預測並非保證回報。</p></div>
+  <div class="tile blue"><span class="tag">TRANSFERABLE KNOWLEDGE · 可轉移知識</span><h3>Same technology, different sectors</h3><ul><li>RAG: teaching materials, company documents, financial reports.</li><li>APIs: school systems, business platforms, market data.</li><li>Databases: student records, customer records, transactions.</li><li>AI agents: administration, business workflows, research.</li></ul><p>Learn the underlying pattern, then adapt it to a new industry.</p></div>
+ </div>
+</section>
+
+<section id="toolkit">
+ <h2>05 · Core Technology Toolkit 核心科技工具</h2>
+ <p class="lead">Start with a small, coherent toolkit. You do not need to learn every language, framework or AI product.</p>
+ <div class="grid">
+  <div class="tile"><h3>AI Assistants AI 助手</h3><ul><li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> — Main tutor, coding assistant and explainer</li><li><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> — Alternative explanations and research comparison</li><li><a href="https://www.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a> — Reasoning and coding comparison</li></ul></div>
+  <div class="tile"><h3>Programming & Development 程式開發</h3><ul><li><a href="https://www.python.org/" target="_blank" rel="noopener">Python</a> — Data, automation, AI applications</li><li><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code</a> — Code editor</li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">HTML/CSS/JavaScript learning</a> — Web interfaces</li><li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> — Version control and portfolio</li></ul></div>
+  <div class="tile"><h3>Data & AI Development 數據及 AI 開發</h3><ul><li>SQLite — Beginner-friendly database</li><li>Pandas — Data analysis</li><li>Matplotlib — Charts and visualisation</li><li>Jupyter Notebook — Interactive experiments</li><li>Streamlit — Simple data applications</li><li>API clients — Connect applications to AI and external services</li><li>Cloud hosting — Publish applications online</li></ul></div>
+ </div>
+ <div class="callout">Learn the fundamentals first. Explore frameworks such as LangChain, LlamaIndex, vector databases and agent orchestration only when you understand the problem they solve. 先理解基礎，再按需要學習進階框架。</div>
+</section>
+
+<section id="resources">
+ <h2>06 · Recommended Learning Resources 推薦學習資源</h2>
+ <div class="tablewrap"><table><thead><tr><th>Subject</th><th>Resource</th><th>How to use it</th></tr></thead><tbody>
+ <tr><td>Computer Science</td><td><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">Harvard CS50x</a></td><td>Broad computer science foundation. Select relevant lessons; completion is not compulsory.</td></tr>
+ <tr><td>Python</td><td><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">Harvard CS50P</a></td><td>Python programming reference and exercises.</td></tr>
+ <tr><td>Web Development</td><td><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a></td><td>HTML, CSS and JavaScript reference.</td></tr>
+ <tr><td>Databases</td><td><a href="https://sqlbolt.com/" target="_blank" rel="noopener">SQLBolt</a></td><td>Interactive SQL practice.</td></tr>
+ <tr><td>Git & GitHub</td><td><a href="https://skills.github.com/" target="_blank" rel="noopener">GitHub Skills</a></td><td>Version control and project workflow.</td></tr>
+ <tr><td>AI Fundamentals</td><td><a href="https://www.deeplearning.ai/" target="_blank" rel="noopener">DeepLearning.AI</a></td><td>Machine learning and AI courses.</td></tr>
+ <tr><td>AI & LLMs</td><td><a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face Learn</a></td><td>LLMs and modern AI technologies.</td></tr>
+ <tr><td>AI Development</td><td><a href="https://platform.openai.com/docs/" target="_blank" rel="noopener">OpenAI API Documentation</a></td><td>Learn how to build applications using AI APIs.</td></tr>
+ </tbody></table></div>
+ <p class="small">These are supporting resources, not a list of courses you must finish. Use them to support the relevant weekly topic.</p>
+</section>
+
+<section id="method">
+ <h2>07 · Weekly Learning Method 每週學習方法</h2>
+ <p class="lead">Suggested standard: four hours per week. Adjust the pace according to energy and other commitments.</p>
+ <div class="grid">
+  <div class="tile soft"><div class="num">60 min</div><h3>Concept Learning 概念學習</h3><p>Understand the core ideas and terminology.</p></div>
+  <div class="tile blue"><div class="num">45 min</div><h3>AI-assisted Learning AI 輔助學習</h3><p>Ask AI to explain, compare, visualise and guide.</p></div>
+  <div class="tile soft"><div class="num">90 min</div><h3>Hands-on Practice 實際操作</h3><p>Experiment, write or modify code, build a small feature.</p></div>
+  <div class="tile blue"><div class="num">45 min</div><h3>Review & Testing 複習及測試</h3><p>Test results, explain concepts and reflect on gaps.</p></div>
+ </div>
+ <h3>Six-step learning cycle 六步學習循環</h3>
+ <div class="workflow">
+  <div><strong>Understand 理解：</strong>Ask AI to explain the concept in simple Traditional Chinese and English.</div>
+  <div><strong>Explore 探索：</strong>Learn technical terminology and real-world applications.</div>
+  <div><strong>Visualise 視覺化：</strong>Draw or request an architecture diagram or workflow.</div>
+  <div><strong>Experiment 實驗：</strong>Perform a practical exercise on your computer.</div>
+  <div><strong>Build 建立：</strong>Create a small application using AI assistance.</div>
+  <div><strong>Evaluate 評估：</strong>Explain the result in your own words and test whether it works.</div>
+ </div>
+ <h3>Reusable AI tutor prompt 可重複使用的 AI 導師指令</h3>
+ <div class="card">
+ <p>You are my personal Computer Science and Artificial Intelligence tutor.</p>
+ <p>I am a beginner studying Computer Science, IT and modern AI technologies. My objective is to understand how technology works and how it can be applied in education, business, finance and everyday life.</p>
+ <p>For each topic, please:</p>
+ <ol><li>Explain the concept in Traditional Chinese and English.</li><li>Introduce important English technical terminology.</li><li>Explain the underlying principles in simple language.</li><li>Use diagrams, analogies and real-world examples.</li><li>Explain how the technology works with AI.</li><li>Demonstrate applications in education, business and finance.</li><li>Provide a beginner-friendly practical exercise.</li><li>Show how AI tools can help implement it.</li><li>Explain common mistakes, limitations, security and privacy risks.</li><li>Give me an assessment to test genuine understanding.</li></ol>
+ <p>Do not assume professional programming knowledge. Do not simply give me code to copy. Explain the architecture, logic, purpose and important components.</p>
+ <button onclick="copyPrompt()">Copy AI tutor prompt</button> <span id="copyStatus" class="small" aria-live="polite"></span>
+ </div>
+</section>
+
+<section id="assessment">
+ <h2>08 · Competency Assessment 能力評估</h2>
+ <p class="lead">Measure what you can explain and demonstrate, not just which lessons you have watched.</p>
+ <div class="grid3">
+  <div class="tile soft"><div class="num">Level 1</div><h3>Understand 理解</h3><p>Explain technical concepts in your own words.</p></div>
+  <div class="tile blue"><div class="num">Level 2</div><h3>Apply 應用</h3><p>Use existing tools and technologies to complete tasks.</p></div>
+  <div class="tile soft"><div class="num">Level 3</div><h3>Build 建立</h3><p>Create applications with AI assistance.</p></div>
+  <div class="tile blue"><div class="num">Level 4</div><h3>Evaluate 評估</h3><p>Test, troubleshoot and judge technical solutions.</p></div>
+ </div>
+ <div class="card checklist">
+  <h3>Graduation competency checklist 畢業能力清單</h3>
+  <p class="small">Tick an outcome only when you can explain or demonstrate it.</p>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p id="progressText" class="small">0 of 13 outcomes achieved</p>
+  <div id="checks">
+   <label><input type="checkbox"> Explain the architecture of modern computers and software. 解釋現代電腦及軟件架構。</label>
+   <label><input type="checkbox"> Understand basic programming in Python and JavaScript. 理解 Python 及 JavaScript 基本程式設計。</label>
+   <label><input type="checkbox"> Understand HTML, CSS and modern web development. 理解網頁開發。</label>
+   <label><input type="checkbox"> Process CSV, JSON and database information. 處理 CSV、JSON 及資料庫資料。</label>
+   <label><input type="checkbox"> Understand SQL, APIs and client/server architecture. 理解 SQL、API 及前後端架構。</label>
+   <label><input type="checkbox"> Explain machine learning, deep learning and LLMs. 解釋機器學習、深度學習及 LLM。</label>
+   <label><input type="checkbox"> Understand RAG, embeddings and AI agents. 理解 RAG、向量嵌入及 AI Agent。</label>
+   <label><input type="checkbox"> Use AI to develop, test and improve applications. 使用 AI 開發、測試及改善應用程式。</label>
+   <label><input type="checkbox"> Understand basic cloud computing and deployment. 理解雲端運算及部署。</label>
+   <label><input type="checkbox"> Apply data analysis to financial and business problems. 將數據分析應用於金融及商業問題。</label>
+   <label><input type="checkbox"> Design AI-supported educational applications. 設計 AI 教育應用。</label>
+   <label><input type="checkbox"> Understand cybersecurity, privacy and AI governance. 理解網絡安全、私隱及 AI 管治。</label>
+   <label><input type="checkbox"> Build and document at least three practical applications. 建立並記錄至少三個實用應用程式。</label>
+  </div>
+  <button onclick="resetChecks()" style="margin-top:14px;background:#8b8298">Reset checklist</button>
+ </div>
+</section>
+
+<section id="capstone">
+ <h2>09 · Three Capstone Projects 三個綜合專案</h2>
+ <p class="lead">Finish with a portfolio of working applications, not just a theoretical examination.</p>
+ <div class="grid">
+  <div class="tile soft"><span class="tag">CAPSTONE 1 · EDUCATION</span><h3>AI Education Assistant<br>AI 教育助手</h3><ul><li>Organise teaching materials 整理教材</li><li>Explain difficult topics 解釋難題</li><li>Generate quizzes and exercises 生成測驗及練習</li><li>Use RAG to search learning resources 用 RAG 搜尋學習資源</li><li>Track learning progress 追蹤學習進度</li></ul><strong>Technologies:</strong> Python, HTML, CSS, JavaScript, LLM API, SQLite, RAG.</div>
+  <div class="tile blue"><span class="tag">CAPSTONE 2 · BUSINESS</span><h3>AI Business Intelligence Assistant<br>AI 商業智能助手</h3><ul><li>Import business data 匯入商業數據</li><li>Analyse sales and expenses 分析銷售及開支</li><li>Identify patterns and unusual records 找出模式及異常資料</li><li>Generate management reports 生成管理報告</li><li>Answer questions using business documents 根據文件回答問題</li></ul><strong>Technologies:</strong> Python, Pandas, SQL, APIs, LLMs, data visualisation.</div>
+  <div class="tile soft"><span class="tag">CAPSTONE 3 · FINANCE</span><h3>AI Investment Research Assistant<br>AI 投資研究助手</h3><ul><li>Import historical market data 匯入歷史市場數據</li><li>Calculate returns and allocations 計算回報及資產配置</li><li>Analyse volatility and drawdowns 分析波幅及回撤</li><li>Compare investment scenarios 比較投資情境</li><li>Summarise financial reports using AI 用 AI 摘要財務報告</li><li>Produce charts and research reports 製作圖表及研究報告</li></ul><strong>Technologies:</strong> Python, Pandas, SQL, financial APIs, statistics, LLMs.<p class="small">Use historical or synthetic data initially. Keep verified calculations separate from AI-generated commentary. 初期使用歷史或虛構數據，並將可核實的計算與 AI 評述分開。</p></div>
+ </div>
+</section>
+
+<section id="longterm">
+ <h2>10 · Lifelong Technology Learning 持續科技學習</h2>
+ <div class="grid">
+  <div class="tile soft"><h3>Permanent Knowledge 基礎知識</h3><ul><li>Computer science principles 電腦科學原理</li><li>Programming logic 程式邏輯</li><li>Data structures 資料結構</li><li>Databases 資料庫</li><li>Networks 網絡</li><li>Software architecture 軟件架構</li><li>Statistics 統計學</li><li>Cybersecurity 網絡安全</li></ul><p class="small">These remain valuable even when tools change.</p></div>
+  <div class="tile blue"><h3>Evolving Knowledge 新興技術</h3><ul><li>LLMs 大型語言模型</li><li>AI agents AI 智能代理</li><li>Multimodal models 多模態模型</li><li>RAG frameworks RAG 框架</li><li>AI automation AI 自動化</li><li>Cloud AI platforms 雲端 AI 平台</li><li>AI governance AI 管治</li><li>New development frameworks 新開發框架</li></ul><p class="small">These require continuous updating.</p></div>
+ </div>
+ <div class="callout"><strong>Long-term objective 長遠目標：</strong> Become someone who can learn new technologies independently because you understand the underlying principles. 建立能夠自主學習新科技的能力，因為你理解其背後的基本原理。</div>
+</section>
+
+<section id="start">
+ <h2>11 · Your Starting Point 現在的起點</h2>
+ <div class="card">
+  <h3>Recommended next steps 建議下一步</h3>
+  <ol><li>Continue CS50P Week 4 selectively: understand modules, libraries, imports and pip.</li><li>Learn basic testing and file handling, but do not force yourself to complete every exercise.</li><li>Begin the redesigned curriculum with a short baseline review of computer systems and web fundamentals.</li><li>Keep a learning log: concept learned, practical task completed, what you can now explain, and what remains unclear.</li></ol>
+  <p><strong>Do not measure success by how many programming languages you know or courses you complete.</strong> Measure it by whether you can understand a technological problem, choose appropriate tools, work with AI to develop a solution, verify its correctness and transfer the approach to another sector.</p>
+ </div>
+</section>
+</main>
+<footer>Michelle AI & Computer Science Academy · Learn the principles. Build with AI. Apply across industries.<br>理解原理 · 善用 AI · 跨界應用</footer>
+<script>
+function updateProgress(){
+ const boxes=[...document.querySelectorAll('#checks input')];
+ const n=boxes.filter(x=>x.checked).length;
+ document.getElementById('progressBar').style.width=(n/boxes.length*100)+'%';
+ document.getElementById('progressText').textContent=n+' of '+boxes.length+' outcomes achieved';
+}
+document.querySelectorAll('#checks input').forEach(x=>x.addEventListener('change',updateProgress));
+function resetChecks(){document.querySelectorAll('#checks input').forEach(x=>x.checked=false);updateProgress();}
+function copyPrompt(){
+ const text=`You are my personal Computer Science and Artificial Intelligence tutor.
+I am a beginner studying Computer Science, IT and modern AI technologies. My objective is to understand how technology works and how it can be applied in education, business, finance and everyday life.
+For each topic: (1) explain in Traditional Chinese and English; (2) introduce important English technical terms; (3) explain principles simply; (4) use diagrams and analogies; (5) connect the technology with AI; (6) give education, business and finance examples; (7) provide a beginner exercise; (8) show AI-assisted implementation; (9) explain mistakes, limitations, security and privacy; (10) assess my understanding.
+Do not assume professional programming knowledge. Do not merely give code to copy. Explain architecture, logic, purpose and key components. Teach me to become an independent, technologically literate AI-powered builder.`;
+ if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>document.getElementById('copyStatus').textContent='Copied! 已複製').catch(()=>document.getElementById('copyStatus').textContent='Please select and copy the text manually.');}
+ else{document.getElementById('copyStatus').textContent='Clipboard unavailable in this browser.';}
+}
+</script>
+</body>
+</html>

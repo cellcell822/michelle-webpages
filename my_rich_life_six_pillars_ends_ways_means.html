@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Rich Life | Ends · Ways · Means</title>
+<style>
+:root{
+ --ink:#243047;--muted:#667085;--paper:#fffdfb;--line:#e7e5e4;
+ --pink:#f7dce6;--pink-dark:#a63d68;--green:#e2f0e3;--green-dark:#36734a;
+ --gold:#fff0d2;--gold-dark:#956316;--blue:#e4ebfb;--blue-dark:#405f9c;
+ --purple:#eee4f8;--purple-dark:#70479a;--shadow:0 12px 32px rgba(37,45,68,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f9f4f6 0,#f7f8fc 42%,#fbfaf5 100%);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:64px 22px 48px;text-align:center;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 28%),linear-gradient(125deg,#f8e3eb,#e9effb 52%,#edf5e9)}
+header .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.76rem;font-weight:800;color:#78566b}
+h1{font-family:Georgia,serif;font-size:clamp(2.7rem,7vw,5rem);line-height:1.04;margin:10px 0;color:#63324e}
+header .subtitle{font-size:clamp(1rem,2.4vw,1.3rem);font-weight:650;color:#42516d;margin:14px auto 8px}
+header .manifesto{max-width:760px;margin:18px auto 0;color:#5d6475}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 70px}
+section{margin:34px 0;scroll-margin-top:20px}
+.section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.num{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;background:#fff;box-shadow:var(--shadow)}
+h2{font-size:1.65rem;line-height:1.2;margin:0 0 5px}
+h3{font-size:1.12rem;margin:0 0 8px}
+.lead{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow)}
+.pillar{position:relative;overflow:hidden}
+.pillar:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--accent)}
+.pillar h3{color:var(--accent-dark);font-size:1.2rem}
+.pillar .icon{font-size:1.65rem;margin-bottom:7px}
+.pink{--accent:#c04c78;--accent-dark:#8c3155;background:linear-gradient(140deg,#fff,#fff7fa)}
+.green{--accent:#54845b;--accent-dark:#32633b;background:linear-gradient(140deg,#fff,#f6fbf5)}
+.gold{--accent:#bd8a35;--accent-dark:#805711;background:linear-gradient(140deg,#fff,#fffbf1)}
+.blue{--accent:#5d78b5;--accent-dark:#3e568c;background:linear-gradient(140deg,#fff,#f6f8ff)}
+.purple{--accent:#9270b5;--accent-dark:#67458b;background:linear-gradient(140deg,#fff,#fbf7ff)}
+ul{padding-left:1.2rem;margin:9px 0 0}
+li{margin:5px 0}
+.small{font-size:.91rem;color:var(--muted)}
+.callout{border-radius:18px;padding:20px 22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.callout strong{color:#63324e}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.flow-card{border-radius:20px;padding:22px;border:1px solid transparent}
+.flow-card h3{font-size:1.35rem}
+.flow-card p{margin:6px 0}
+.flow-card.ends{background:var(--pink);border-color:#edc4d4}
+.flow-card.ways{background:var(--blue);border-color:#cbd7f1}
+.flow-card.means{background:var(--green);border-color:#c9e2cb}
+.flow-card .question{font-weight:750}
+.pillar-table{width:100%;border-collapse:collapse;background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.pillar-table th,.pillar-table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+.pillar-table th{background:#f3f4f8;font-size:.9rem}
+.pillar-table tr:last-child td{border-bottom:0}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.step:before{counter-increment:step;content:counter(step);width:36px;height:36px;border-radius:12px;background:#f1e7ef;color:#814263;display:grid;place-items:center;font-weight:850}
+.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.road{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}
+.road .date{font-weight:850;color:#6b4560}
+.road .tag{display:inline-block;font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:99px;background:#edf1f8;margin:7px 0}
+.check-group{background:white;border:1px solid var(--line);border-radius:18px;padding:18px}
+.check-group h3{margin-bottom:12px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #f0eeee;cursor:pointer}
+.task:first-of-type{border-top:0}
+.task input{width:18px;height:18px;margin-top:4px;accent-color:#47845e;flex:0 0 auto}
+.task input:checked+span{text-decoration:line-through;color:#89909c}
+.progress-shell{height:10px;background:#eceef2;border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#c77b9b,#6c9a78);transition:width .2s}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;margin:8px 0}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.review{padding:16px;border-radius:15px;background:white;border:1px solid var(--line)}
+footer{text-align:center;padding:35px 20px 55px;color:#75465b;background:#f4e8ee;font-family:Georgia,serif;font-size:1.2rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+nav a{font-size:.84rem;text-decoration:none;color:#4e5870;padding:7px 11px;border-radius:99px}
+nav a:hover{background:#f2e7ee;color:#7a3d5d}
+button{border:1px solid #d6d8df;background:#fff;border-radius:10px;padding:8px 12px;color:#46516a;cursor:pointer}
+button:hover{background:#f7f4f7}
+@media(max-width:760px){.grid,.flow,.review-grid{grid-template-columns:1fr}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:20px 14px 50px}.card{padding:18px}.pillar-table{font-size:.9rem}.pillar-table th,.pillar-table td{padding:10px}}
+@media(max-width:430px){.roadmap{grid-template-columns:1fr}nav a{font-size:.78rem;padding:6px 8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A personal life strategy · 2027–2031 and beyond</div>
+ <h1>My Rich Life</h1>
+ <div class="subtitle">Health + Family + Wisdom + Wealth + Freedom + Legacy</div>
+ <p class="manifesto">I don't just want to be wealthy. I want to be healthy, capable, financially secure, happy and free — and to leave a positive legacy for others.</p>
+</header>
+<nav aria-label="Page navigation">
+ <a href="#vision">Vision</a><a href="#ends">1 · Ends</a><a href="#ways">2 · Ways</a><a href="#means">3 · Means</a><a href="#roadmap">Roadmap</a><a href="#90days">90-day plan</a><a href="#review">Reviews</a>
+</nav>
+<main class="wrap">
+<section id="vision">
+ <div class="section-head"><div class="num">★</div><div><h2>The six pillars of my Rich Life</h2><p class="lead">The life I want to create — not merely a financial target, but a whole-life vision.</p></div></div>
+ <div class="grid">
+  <article class="card pillar pink"><div class="icon">♥</div><h3>1. Health &amp; Vitality</h3><p>To stay healthy, beautiful, energetic and positive, enjoying life with a strong body and a happy mind.</p><ul><li>Physical strength, mobility and cardiovascular fitness</li><li>Healthy body composition, nutrition and sleep</li><li>Emotional wellbeing, resilience and a positive outlook</li><li>Healthy ageing and lasting vitality</li></ul></article>
+  <article class="card pillar green"><div class="icon">♡</div><h3>2. Family &amp; Loved Ones</h3><p>To build a loving, secure and joyful life with my husband, daughters and the people closest to me, while nurturing meaningful relationships and a sense of belonging.</p><ul><li>Be emotionally present and create meaningful memories with my husband and daughters</li><li>Support my daughters as they grow, learn and become confident and independent</li><li>Nurture mutual care, trust, affection and honest communication within the family</li><li>Make time for close friends and other loved ones</li><li>Maintain healthy boundaries and relationships that enrich rather than drain life</li></ul></article>
+  <article class="card pillar gold"><div class="icon">▤</div><h3>3. Wisdom &amp; Growth</h3><p>To continuously equip myself with knowledge and new capabilities, remaining curious, intellectually active and open to the world.</p><ul><li>Practical AI, technology and digital capabilities</li><li>English communication through daily practice</li><li>Financial, business and entrepreneurial knowledge</li><li>Critical thinking, judgement and lifelong learning</li><li>Turn learning into projects and useful work</li></ul></article>
+  <article class="card pillar gold"><div class="icon">↗</div><h3>4. Financial Abundance</h3><p>To build sufficient wealth and income to support my desired lifestyle, enjoy experiences and maintain financial security without constant money worries.</p><ul><li>Preserve and grow financial assets</li><li>Build sustainable cash flow and multiple income sources</li><li>Develop investment discipline and financial resilience</li><li>Work towards financial independence</li></ul></article>
+  <article class="card pillar purple"><div class="icon">✈</div><h3>5. Freedom &amp; Autonomy</h3><p>To have the freedom to choose how I spend my time, what I do, where I go and how I live — to be the master of my own life.</p><ul><li>Choose work that is interesting and intellectually stimulating</li><li>Have greater control over time and working arrangements</li><li>Travel, explore and pursue personal interests</li><li>Have personal space and the ability to say no to unsuitable commitments</li></ul></article>
+  <article class="card pillar pink"><div class="icon">♡</div><h3>6. Legacy &amp; Giving · 傳承</h3><p>When my needs are met, express gratitude and help others in different ways.</p><ul><li>Donate to people and causes in need</li><li>Share thoughts, ideas, experience and wisdom</li><li>Pass knowledge and values to the next generation and my daughters</li><li>Mentor, encourage and help others grow</li><li>Contribute positively to society and leave a meaningful legacy</li></ul></article>
+ </div>
+</section>
+
+<section id="framework">
+ <div class="section-head"><div class="num">↳</div><div><h2>The Ends → Ways → Means framework</h2><p class="lead">Start with the destination, choose the strategy, then identify the resources and actions.</p></div></div>
+ <div class="flow">
+  <div class="flow-card ends"><h3>1. ENDS</h3><p class="question">What do I want to achieve?</p><p>Define desired outcomes and what success looks like across all five pillars.</p></div>
+  <div class="flow-card ways"><h3>2. WAYS</h3><p class="question">How will I get there?</p><p>Choose strategies, approaches and courses of action that can produce those outcomes.</p></div>
+  <div class="flow-card means"><h3>3. MEANS</h3><p class="question">What resources do I need?</p><p>Identify capital, skills, knowledge, time, tools, relationships and practical actions.</p></div>
+ </div>
+ <div class="callout" style="margin-top:14px"><strong>Keep the distinction clear:</strong> Getting a job, learning Python or earning a particular salary can be means or milestones. They are not necessarily the ultimate end. The end is the life those things help make possible.</div>
+</section>
+
+<section id="ends">
+ <div class="section-head"><div class="num">1</div><div><h2>ENDS — Define the outcomes</h2><p class="lead">What would make each area of life feel genuinely successful?</p></div></div>
+ <div class="steps">
+  <div class="step"><div><h3>Health &amp; Vitality</h3><p>Maintain a strong, healthy body, good energy, emotional balance and a positive relationship with ageing.</p><p class="small"><b>Possible indicators:</b> consistent exercise, strength and fitness progress, sustainable nutrition, adequate sleep and regular health reviews.</p></div></div>
+  <div class="step"><div><h3>Family &amp; Loved Ones</h3><p>Build warm, trusting and supportive relationships with my husband, daughters and close loved ones. Be present for important moments while encouraging my daughters' growth and independence.</p><p class="small"><b>Possible indicators:</b> regular quality time, meaningful conversations, shared experiences, mutual support and a healthy balance between family connection and personal space.</p></div></div>
+  <div class="step"><div><h3>Wisdom &amp; Growth</h3><p>Become more knowledgeable and capable, able to understand new fields, communicate confidently and turn ideas into practical results.</p><p class="small"><b>Possible indicators:</b> completed projects, practical AI skills, confident everyday English, useful business knowledge and documented learning.</p></div></div>
+  <div class="step"><div><h3>Financial Abundance</h3><p>Have sufficient assets and reliable income to support the desired lifestyle with an appropriate margin of safety.</p><p class="small"><b>Possible indicators:</b> sustainable spending coverage, a defined financial safety threshold, diversified income and disciplined investment reviews.</p></div></div>
+  <div class="step"><div><h3>Freedom &amp; Autonomy</h3><p>Have meaningful choice over work, schedule, location, travel and personal priorities.</p><p class="small"><b>Possible indicators:</b> greater control over the calendar, flexible work, ability to decline unsuitable work and time for interests.</p></div></div>
+  <div class="step"><div><h3>Legacy &amp; Giving</h3><p>Use accumulated resources and wisdom to help others, support the next generation and make a positive contribution.</p><p class="small"><b>Possible indicators:</b> regular giving within means, useful knowledge shared, mentoring and resources created for others.</p></div></div>
+ </div>
+</section>
+
+<section id="ways">
+ <div class="section-head"><div class="num">2</div><div><h2>WAYS — Choose the strategies</h2><p class="lead">The approaches that connect the outcomes to practical execution across all six pillars.</p></div></div>
+ <div class="grid">
+  <article class="card"><h3>Health strategy</h3><ul><li>Make movement and strength training consistent</li><li>Support fitness with sustainable food and sleep habits</li><li>Use preventive healthcare and sensible check-ups</li><li>Protect emotional wellbeing and recovery time</li></ul></article>
+  <article class="card"><h3>Family &amp; loved ones strategy</h3><ul><li>Protect regular, distraction-free quality time with my husband and daughters</li><li>Create shared family rituals, outings and experiences that everyone can enjoy</li><li>Listen attentively and communicate with warmth, honesty and respect</li><li>Support my daughters' learning, confidence and independence without taking over their growth</li><li>Stay connected with close friends and loved ones while maintaining healthy boundaries</li></ul></article>
+  <article class="card"><h3>Wisdom strategy</h3><ul><li>Follow a structured AI and technology learning path</li><li>Practise English daily through thinking, speaking, writing and listening</li><li>Study finance, business and entrepreneurship</li><li>Learn by building projects, explaining ideas and solving problems</li></ul></article>
+  <article class="card"><h3>Wealth strategy</h3><ul><li>Maintain a clear household budget and financial safety threshold</li><li>Manage investments with a written allocation and risk framework</li><li>Explore employment, independent work and business income</li><li>Test opportunities at small scale before committing substantial capital</li></ul></article>
+  <article class="card"><h3>Freedom strategy</h3><ul><li>Explore a second career beyond frontline teaching</li><li>Prioritise research, analysis, technology, business or content-related work</li><li>Investigate flexible, project-based or self-directed work</li><li>Build financial resilience that supports more choice</li></ul></article>
+  <article class="card"><h3>Legacy strategy</h3><ul><li>Give in ways that are meaningful and financially sustainable</li><li>Share ideas and lessons through writing, conversation or educational resources</li><li>Pass on financial literacy, critical thinking and values to the next generation</li><li>Mentor or support people where your experience can help</li></ul></article>
+ </div>
+ <div class="callout" style="margin-top:14px"><strong>Three strategic levels:</strong> (A) Protect what already matters — health, family relationships, financial capital and emotional wellbeing. (B) Build capabilities and opportunities — skills, projects, income and career options. (C) Expand freedom and contribution — autonomy, experiences, giving and legacy.</div>
+</section>
+
+<section id="means">
+ <div class="section-head"><div class="num">3</div><div><h2>MEANS — Identify the resources and actions</h2><p class="lead">What can I use, develop or obtain to make the strategies executable?</p></div></div>
+ <div class="grid">
+  <article class="card"><h3>Financial capital</h3><p>Savings, investments, cash flow, emergency reserves and carefully limited experimental capital.</p></article>
+  <article class="card"><h3>Human capital</h3><p>Professional experience, teaching and communication skills, project coordination, management and interpersonal strengths.</p></article>
+  <article class="card"><h3>Intellectual capital</h3><p>AI and technology skills, finance and business knowledge, language ability, critical thinking and judgement.</p></article>
+  <article class="card"><h3>Social capital</h3><p>My husband, daughters, loved ones, close friends, professional connections, mentors, communities and people with complementary skills. Invest in trust, reciprocity, belonging and meaningful connection.</p></article>
+  <article class="card"><h3>Time capital</h3><p>Available hours, flexible scheduling, focused learning time and protected time for health and family.</p></article>
+  <article class="card"><h3>Emotional capital</h3><p>Curiosity, motivation, resilience, confidence, gratitude and willingness to experiment and adapt.</p></article>
+ </div>
+ <h3 style="margin-top:22px">Turn resources into practical systems</h3>
+ <table class="pillar-table">
+  <thead><tr><th>Pillar</th><th>Practical means</th></tr></thead>
+  <tbody>
+   <tr><td>Health</td><td>Weekly exercise calendar, sustainable nutrition, sleep routine and health reviews.</td></tr>
+    <tr><td>Family &amp; loved ones</td><td>Protected family time, shared experiences, thoughtful conversations, family rituals, attentive listening and supportive relationships.</td></tr>
+   <tr><td>Wisdom</td><td>Courses, books, AI tools, English practice, notes and practical learning projects.</td></tr>
+   <tr><td>Wealth</td><td>Budget and portfolio tracking, written investment rules, career research and small business experiments.</td></tr>
+   <tr><td>Freedom</td><td>Career exploration, networking, flexible-work research, time planning and financial modelling.</td></tr>
+   <tr><td>Legacy</td><td>Giving budget, wisdom journal, writing or teaching resources, mentoring and family conversations.</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<section id="english">
+ <div class="section-head"><div class="num">EN</div><div><h2>Daily English practice — a living habit</h2><p class="lead">The goal is to think, communicate and express ideas confidently, not to spend time editing videos.</p></div></div>
+ <div class="grid">
+  <article class="card"><h3>Think in English</h3><p>Reflect on a daily event, form an opinion, explain a decision or consider a question in English.</p></article>
+  <article class="card"><h3>Speak in English</h3><p>Talk to yourself, explain ideas aloud, practise conversations and summarise what you have learned.</p></article>
+  <article class="card"><h3>Write in English</h3><p>Write a short journal entry, opinion, message or paragraph. Focus on expressing meaning clearly.</p></article>
+  <article class="card"><h3>Listen in English</h3><p>Listen to podcasts, interviews, talks and discussions. Summarise the main points in your own words.</p></article>
+ </div>
+ <div class="callout" style="margin-top:14px"><strong>Simple daily rhythm:</strong> Think about one idea → say it aloud → write a few sentences → listen to related English. Use corrections to improve, but do not let grammar anxiety stop you from communicating.</div>
+</section>
+
+<section id="roadmap">
+ <div class="section-head"><div class="num">↗</div><div><h2>Five-year roadmap · 2027–2031</h2><p class="lead">A flexible sequence of development, not a rigid deadline or a promise of specific financial results.</p></div></div>
+ <div class="roadmap">
+  <article class="road"><div class="date">Foundation</div><div class="tag">Now – early 2027</div><p>Clarify goals and baselines, build routines, practise English daily, continue AI learning and explore opportunities.</p></article>
+  <article class="road"><div class="date">2027 · Exploration</div><div class="tag">Test and learn</div><p>Develop marketable skills, complete practical projects, investigate a second career and test small income ideas.</p></article>
+  <article class="road"><div class="date">2028–2029 · Growth</div><div class="tag">Build and strengthen</div><p>Develop sustainable income, strengthen financial resilience, increase professional capability and expand lifestyle flexibility.</p></article>
+  <article class="road"><div class="date">2030–2031 · Consolidation</div><div class="tag">Enjoy and contribute</div><p>Review financial independence, protect health, enjoy greater autonomy and deepen meaningful contributions to others.</p></article>
+ </div>
+</section>
+
+<section id="90days">
+ <div class="section-head"><div class="num">90</div><div><h2>First 90-day action plan</h2><p class="lead">Start small. Select a manageable set of actions across all six pillars, review progress and adjust. Tick items as you complete them; progress is saved in this browser.</p></div></div>
+ <div class="card">
+  <div class="progress-meta"><span id="progressText">0 of 18 actions completed</span><button id="reset">Reset checklist</button></div>
+  <div class="progress-shell"><div class="progress-bar" id="progressBar"></div></div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <div class="check-group"><h3>♥ Health &amp; Vitality</h3>
+   <label class="task"><input type="checkbox" data-task="health1"><span>Establish a consistent weekly exercise routine.</span></label>
+   <label class="task"><input type="checkbox" data-task="health2"><span>Maintain strength and cardiovascular training.</span></label>
+   <label class="task"><input type="checkbox" data-task="health3"><span>Support sleep, nutrition and emotional wellbeing.</span></label>
+  </div>
+  <div class="check-group"><h3>♡ Family &amp; Loved Ones</h3>
+   <label class="task"><input type="checkbox" data-task="family1"><span>Plan and enjoy one meaningful, distraction-free family activity each week.</span></label>
+   <label class="task"><input type="checkbox" data-task="family2"><span>Have regular one-to-one conversations with each daughter and listen to what matters to her.</span></label>
+   <label class="task"><input type="checkbox" data-task="family3"><span>Create intentional time to connect with my husband, close friends or loved ones.</span></label>
+  </div>
+  <div class="check-group"><h3>▤ Wisdom &amp; Growth</h3>
+   <label class="task"><input type="checkbox" data-task="wisdom1"><span>Practise ideas and thoughts in English every day through thinking, speaking, writing and listening.</span></label>
+   <label class="task"><input type="checkbox" data-task="wisdom2"><span>Continue the current AI/CS learning roadmap.</span></label>
+   <label class="task"><input type="checkbox" data-task="wisdom3"><span>Complete one practical AI project.</span></label>
+  </div>
+  <div class="check-group"><h3>↗ Financial Abundance</h3>
+   <label class="task"><input type="checkbox" data-task="wealth1"><span>Calculate monthly living expenses and cash-flow needs.</span></label>
+   <label class="task"><input type="checkbox" data-task="wealth2"><span>Define a minimum financial safety threshold.</span></label>
+   <label class="task"><input type="checkbox" data-task="wealth3"><span>Research three realistic income opportunities.</span></label>
+  </div>
+  <div class="check-group"><h3>✈ Freedom &amp; Autonomy</h3>
+   <label class="task"><input type="checkbox" data-task="freedom1"><span>Research five possible second-career directions.</span></label>
+   <label class="task"><input type="checkbox" data-task="freedom2"><span>Explore one low-capital business idea.</span></label>
+   <label class="task"><input type="checkbox" data-task="freedom3"><span>Design an ideal weekly timetable.</span></label>
+  </div>
+  <div class="check-group"><h3>♡ Legacy &amp; Giving</h3>
+   <label class="task"><input type="checkbox" data-task="legacy1"><span>Start a personal wisdom journal.</span></label>
+   <label class="task"><input type="checkbox" data-task="legacy2"><span>Share one useful idea or lesson each week.</span></label>
+   <label class="task"><input type="checkbox" data-task="legacy3"><span>Identify one meaningful way to help others.</span></label>
+  </div>
+ </div>
+</section>
+
+<section id="review">
+ <div class="section-head"><div class="num">✓</div><div><h2>Review and course-correct</h2><p class="lead">Measure whether life is moving in the right direction, not just whether the calendar is full.</p></div></div>
+ <div class="review-grid">
+  <div class="review"><h3>Weekly</h3><p>What actions did I complete? What did I learn? What needs attention next week?</p></div>
+  <div class="review"><h3>Monthly</h3><p>Am I making progress across all six pillars? Is my routine sustainable?</p></div>
+  <div class="review"><h3>Quarterly</h3><p>Are my strategies producing the outcomes I want across all six pillars? What should I stop, start or change?</p></div>
+  <div class="review"><h3>Annually</h3><p>Do my Ends still reflect the life I truly want? What progress can I celebrate, and what is the next chapter?</p></div>
+ </div>
+ <div class="callout" style="margin-top:16px"><strong>Six monthly questions:</strong><ol><li>Am I healthier and happier?</li><li>Are my family relationships receiving enough time, attention and care?</li><li>Are my family relationships receiving enough time, attention and care?</li><li>What have I learned, understood or created?</li><li>Is my financial position sustainable and improving?</li><li>Do I have more control over my time and decisions?</li><li>Have I made a positive contribution to someone?</li></ol></div>
+</section>
+
+<section>
+ <div class="callout" style="text-align:center;padding:28px">
+  <h2 style="font-family:Georgia,serif;color:#75405b">The Rich Life principle</h2>
+  <p style="font-size:1.35rem;font-weight:800;color:#75405b">Live. Learn. Grow. Earn. Give.</p>
+  <p>I want my career, investments, learning and projects to serve my life — not the other way around.</p>
+  <p class="small">ENDS define the destination. WAYS define the strategy. MEANS make action possible.</p>
+ </div>
+</section>
+</main>
+<footer>Live fully. Learn continuously. Give generously. Leave a positive legacy. ♡</footer>
+<script>
+(function(){
+ const boxes=[...document.querySelectorAll('input[data-task]')];
+ const key='myRichLife90DayChecklistV2';
+ function update(){
+   const count=boxes.filter(b=>b.checked).length;
+   document.getElementById('progressText').textContent=count+' of '+boxes.length+' actions completed';
+   document.getElementById('progressBar').style.width=(count/boxes.length*100)+'%';
+   const state={}; boxes.forEach(b=>state[b.dataset.task]=b.checked);
+   try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+ }
+ try{
+   const saved=JSON.parse(localStorage.getItem(key)||'{}');
+   boxes.forEach(b=>b.checked=!!saved[b.dataset.task]);
+ }catch(e){}
+ boxes.forEach(b=>b.addEventListener('change',update));
+ document.getElementById('reset').addEventListener('click',()=>{
+   boxes.forEach(b=>b.checked=false);
+   try{localStorage.removeItem(key);}catch(e){}
+   update();
+ });
+ update();
+})();
+</script>
+</body>
+</html>

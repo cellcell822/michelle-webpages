@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Health | Protect, Restore & Thrive</title>
+<style>
+:root{
+  --bg:#fff8fc;--paper:#ffffff;--ink:#202033;--muted:#666579;--pink:#e85c9a;
+  --pink2:#f8d6e7;--violet:#7656b5;--blue:#4e83b8;--green:#32856b;
+  --line:#f0dce8;--shadow:0 12px 34px rgba(91,48,83,.09);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fff7fb 0%,#f8f6ff 48%,#f8fbff 100%);
+ color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#a32e70} .wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{padding:62px 0 38px;background:radial-gradient(circle at 85% 15%,#f5c9e1 0,transparent 28%),radial-gradient(circle at 10% 10%,#ded5ff 0,transparent 30%)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;color:#a13b79}
+h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.045em;margin:14px 0}
+.lead{font-size:1.15rem;max-width:780px;color:#4c4a60}
+.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:center}
+.hero-art{background:linear-gradient(145deg,#f8d7e9,#e5ddff 65%,#d9edfa);border:1px solid #fff;border-radius:28px;padding:28px;box-shadow:var(--shadow);text-align:center}
+.brain{font-size:6.5rem;line-height:1.2;filter:drop-shadow(0 8px 8px #9c6c9a33)}
+.hero-art p{font-weight:700;color:#514369;margin:4px 0}
+nav{position:sticky;top:0;z-index:10;background:#fffdf9eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;gap:8px;overflow:auto;padding:10px 0;white-space:nowrap}
+.nav a{text-decoration:none;color:#51445c;font-size:.87rem;font-weight:700;padding:8px 12px;border-radius:30px}
+.nav a:hover{background:#f8e5ef}
+section{padding:54px 0;scroll-margin-top:70px}
+.section-head{max-width:800px;margin-bottom:25px}
+.kicker{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.12;letter-spacing:-.03em;margin:8px 0 12px}
+h3{font-size:1.16rem;margin:0 0 8px}
+p{margin:8px 0 12px}.muted{color:var(--muted)}.small{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}
+.card .icon{font-size:1.65rem;margin-bottom:8px}
+.tag{display:inline-block;background:#fce8f2;color:#933d70;border-radius:30px;padding:3px 9px;font-size:.76rem;font-weight:800;margin:4px 4px 0 0}
+.zh{color:#815b83;font-weight:600}
+.callout{border-left:4px solid var(--pink);background:#fff0f7;padding:16px 18px;border-radius:0 14px 14px 0;margin:18px 0}
+.callout.blue{border-color:var(--blue);background:#eef6ff}
+.callout.green{border-color:var(--green);background:#edf8f3}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pillar{border-radius:18px;padding:22px;background:#fff;border:1px solid var(--line)}
+.pillar strong{display:block;font-size:1.1rem;margin:5px 0}
+.pillar:nth-child(1){border-top:5px solid var(--pink)}.pillar:nth-child(2){border-top:5px solid var(--blue)}.pillar:nth-child(3){border-top:5px solid var(--green)}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}
+.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f7dce9;color:#8d3167;font-weight:900;margin-bottom:9px}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid #f1e7ed;vertical-align:top}
+th{background:#fff0f7;color:#60334e;font-size:.88rem}
+tr:last-child td{border-bottom:0}
+.routine{display:grid;grid-template-columns:125px 1fr;gap:15px;padding:16px 0;border-bottom:1px solid var(--line)}
+.routine:last-child{border:0}.time{font-weight:850;color:#9b3d76}
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:12px;border-radius:12px}
+.check input{accent-color:#d64d91;width:18px;height:18px;margin-top:3px}
+.progress{height:10px;background:#f1e5ed;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#e85c9a,#7656b5);transition:width .2s}
+.scoreline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:15px 0 8px;font-weight:800}
+footer{padding:36px 0 55px;background:#f1eaf7;color:#55516a}
+.disclaimer{font-size:.86rem;color:#666579;max-width:900px}
+@media(max-width:800px){.hero-grid,.grid,.grid.two,.pillars{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.hero-grid,.grid,.grid.two,.pillars,.steps,.checklist{grid-template-columns:1fr}.routine{grid-template-columns:1fr;gap:2px}.hero-art{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">A lifelong guide to cognitive wellbeing</div>
+   <h1>Brain Health<br><span style="color:#d34d91">Protect. Restore. Thrive.</span></h1>
+   <p class="lead">A healthy brain is not simply a brain that can work harder. It is a brain that can think clearly, learn, adapt, regulate emotions, recover from effort and remain capable throughout life.</p>
+   <p class="zh">大腦健康的目標，不是無止境地消耗腦力，而是長期保持健康、靈活、能學習，也懂得恢復。</p>
+  </div>
+  <div class="hero-art"><div class="brain">🧠</div><p>Healthy brain • Strong function • Sustainable energy</p><span class="tag">Protect</span><span class="tag">Minimize risk</span><span class="tag">Maximize function</span></div>
+ </div>
+</header>
+<nav><div class="wrap nav">
+ <a href="#framework">Framework</a><a href="#protect">Protect the brain</a><a href="#restore">Rest & sleep</a><a href="#function">Maximize function</a><a href="#rhythm">Daily rhythm</a><a href="#warning">Warning signs</a><a href="#check">Self-check</a>
+</div></nav>
+<main class="wrap">
+<section id="framework">
+ <div class="section-head"><div class="kicker">The big picture</div><h2>Three connected goals</h2><p>Brain health is shaped by the interaction of protection, recovery and purposeful use. None works as well in isolation.</p></div>
+ <div class="pillars">
+  <div class="pillar"><div class="icon">🛡️</div><strong>1. Protect</strong><p>Reduce avoidable damage and manage conditions that raise the risk of stroke, cognitive decline and dementia.</p><p class="zh">減少可避免的損害，管理長期健康風險。</p></div>
+  <div class="pillar"><div class="icon">🌙</div><strong>2. Restore</strong><p>Use adequate sleep, breaks, relaxation and recovery to sustain attention, memory and emotional balance.</p><p class="zh">透過睡眠、休息及放鬆，讓大腦恢復。</p></div>
+  <div class="pillar"><div class="icon">✨</div><strong>3. Develop</strong><p>Challenge the brain through learning, reasoning, creativity, movement and social connection.</p><p class="zh">透過學習、思考、運動及社交，發揮腦力。</p></div>
+ </div>
+ <div class="callout"><strong>Core principle:</strong> More stimulation is not always better. The aim is the right challenge, followed by enough recovery, repeated consistently over time.</div>
+</section>
+
+<section id="protect">
+ <div class="section-head"><div class="kicker">Pillar 1</div><h2>Protect the brain & minimize risk</h2><p>Many important brain risks overlap with cardiovascular and general health risks. Protecting blood vessels, sleep, hearing and mental wellbeing also supports the brain.</p></div>
+ <div class="grid">
+  <article class="card"><div class="icon">❤️</div><h3>Cardiovascular & metabolic health</h3><p>Monitor and manage blood pressure, blood glucose, cholesterol and weight with a healthcare professional. Stay physically active and avoid smoking.</p><p class="zh">血管健康是腦部健康的重要基礎。</p></article>
+  <article class="card"><div class="icon">🚶</div><h3>Regular physical activity</h3><p>Aim for at least 150 minutes of moderate aerobic activity each week, plus strength training on 2 or more days. Start at a suitable level and build gradually.</p><p class="zh">循序漸進，避免突然過量。</p></article>
+  <article class="card"><div class="icon">🥗</div><h3>Brain-supportive nutrition</h3><p>Choose a varied, balanced pattern: vegetables, fruit, legumes, whole grains, nuts, fish and unsaturated fats. Get adequate protein and hydration.</p><p class="zh">以整體飲食模式為重，不依賴單一「補腦」食物。</p></article>
+  <article class="card"><div class="icon">👂</div><h3>Protect hearing & vision</h3><p>Address hearing or vision difficulties, use hearing protection around loud noise and arrange appropriate checks. Sensory loss can make daily thinking and social engagement harder.</p></article>
+  <article class="card"><div class="icon">🪖</div><h3>Prevent head injury</h3><p>Use helmets where appropriate, reduce fall hazards, wear seatbelts and follow safety guidance during sport and travel.</p></article>
+  <article class="card"><div class="icon">🌿</div><h3>Reduce harmful exposures</h3><p>Avoid tobacco, limit or avoid alcohol, reduce exposure to air pollution where practical and follow safety guidance for chemicals and medications.</p></article>
+  <article class="card"><div class="icon">🧘</div><h3>Manage chronic stress</h3><p>Build regular opportunities for relaxation, mindfulness, enjoyable activities and boundaries around demanding work. Seek support when stress becomes persistent or overwhelming.</p><p class="zh">長期壓力可能影響睡眠、情緒及認知表現。</p></article>
+  <article class="card"><div class="icon">🤝</div><h3>Stay socially connected</h3><p>Maintain meaningful relationships and participate in conversations, shared activities and community life. Social interaction engages language, memory and emotional skills.</p></article>
+  <article class="card"><div class="icon">🩺</div><h3>Review health & medications</h3><p>Attend recommended health checks. Discuss sleep problems, mood changes, medication side effects and persistent cognitive concerns with a clinician. Do not stop prescribed medication on your own.</p></article>
+ </div>
+ <div class="callout blue"><strong>Important:</strong> No lifestyle plan can guarantee that dementia or another neurological condition will be prevented. The goal is to reduce modifiable risks and support the best possible brain health.</div>
+</section>
+
+<section id="restore">
+ <div class="section-head"><div class="kicker">Pillar 2</div><h2>Rest & sleep: the brain's recovery system</h2><p>Rest is not wasted time. It helps preserve the quality of thinking across the day. Sleep supports memory consolidation, emotional regulation and normal brain maintenance processes.</p></div>
+ <div class="grid two">
+  <article class="card"><div class="icon">🌙</div><h3>Prioritize sufficient sleep</h3><ul><li>Most adults need around 7–9 hours each night.</li><li>Keep a fairly consistent sleep and wake time.</li><li>Make the bedroom dark, quiet and comfortably cool.</li><li>Reduce late caffeine and avoid relying on alcohol to fall asleep.</li><li>Seek advice for persistent insomnia, loud snoring or suspected sleep apnoea.</li></ul></article>
+  <article class="card"><div class="icon">☁️</div><h3>Use restorative breaks</h3><ul><li>Take short breaks between demanding tasks.</li><li>Stand, stretch, walk or look away from screens.</li><li>Use quiet time when mentally overloaded.</li><li>Take a brief nap if helpful, but avoid long or late naps if they disrupt night sleep.</li><li>Allow lighter periods after unusually demanding days.</li></ul></article>
+ </div>
+ <div class="callout green"><strong>Recovery rule:</strong> Stop or pause when concentration, comprehension or accuracy noticeably deteriorates. Return after recovery rather than forcing low-quality effort.</div>
+ <h3 style="margin-top:28px">A sustainable learning cycle</h3>
+ <div class="steps">
+  <div class="step"><strong>Challenge</strong><p class="small">Focus on one meaningful task.</p></div>
+  <div class="step"><strong>Notice fatigue</strong><p class="small">Watch for drifting attention, errors or reduced understanding.</p></div>
+  <div class="step"><strong>Recover</strong><p class="small">Take a break, move gently or rest. Protect night sleep.</p></div>
+  <div class="step"><strong>Consolidate</strong><p class="small">Review later, retrieve from memory and apply the idea.</p></div>
+ </div>
+ <p class="zh">大腦疲勞不代表神經連接一定正在增強。疲勞是調節負荷的訊號，不是學習成效的指標。</p>
+</section>
+
+<section id="function">
+ <div class="section-head"><div class="kicker">Pillar 3</div><h2>Maximize brain function</h2><p>Brain performance is multidimensional. Build a broad set of abilities rather than training only one skill or chasing constant productivity.</p></div>
+ <div class="grid">
+  <article class="card"><div class="icon">🧠</div><h3>Memory</h3><p>Use active recall, spaced repetition, meaningful associations and adequate sleep to help retain what you learn.</p><span class="tag">Active recall</span><span class="tag">Spaced repetition</span></article>
+  <article class="card"><div class="icon">🎯</div><h3>Attention</h3><p>Work on one task at a time, reduce notifications, define a clear goal and take planned breaks.</p><span class="tag">Single-tasking</span><span class="tag">Focus</span></article>
+  <article class="card"><div class="icon">🗂️</div><h3>Executive function</h3><p>Practise planning, prioritising, delaying impulses, monitoring progress and adjusting strategies.</p><span class="tag">Planning</span><span class="tag">Self-regulation</span></article>
+  <article class="card"><div class="icon">🔍</div><h3>Reasoning & problem-solving</h3><p>Compare explanations, test assumptions, evaluate evidence and work through unfamiliar problems.</p><span class="tag">Critical thinking</span><span class="tag">Logic</span></article>
+  <article class="card"><div class="icon">🎨</div><h3>Creativity</h3><p>Combine ideas from different fields, ask open questions, experiment and make space for unstructured thinking.</p><span class="tag">Idea generation</span><span class="tag">Connection</span></article>
+  <article class="card"><div class="icon">🔄</div><h3>Cognitive flexibility</h3><p>Consider alternative viewpoints, learn unfamiliar skills and adapt when new evidence changes your understanding.</p><span class="tag">Adaptability</span><span class="tag">Perspective</span></article>
+ </div>
+ <div class="callout"><strong>Neuroplasticity（神經可塑性）</strong> is the brain's ability to change its connections and function in response to learning and experience. Practice can strengthen skills, but improvement is specific: getting better at one task does not automatically improve every other cognitive ability.</div>
+ <h3 style="margin-top:28px">Choose learning that stretches you</h3>
+ <div class="table-wrap"><table>
+  <thead><tr><th>Activity</th><th>Skills it can engage</th><th>How to make it active</th></tr></thead>
+  <tbody>
+   <tr><td>Learning a language</td><td>Language, memory, attention</td><td>Speak, write, retrieve vocabulary without looking.</td></tr>
+   <tr><td>Programming or AI concepts</td><td>Logic, abstraction, problem-solving</td><td>Build a small project and explain how it works.</td></tr>
+   <tr><td>Music</td><td>Auditory processing, timing, memory</td><td>Practise a piece, listen analytically or learn a new technique.</td></tr>
+   <tr><td>Reading and research</td><td>Comprehension, reasoning, knowledge</td><td>Summarize, question the evidence and compare sources.</td></tr>
+   <tr><td>Teaching or discussion</td><td>Retrieval, communication, perspective-taking</td><td>Explain an idea clearly and respond to questions.</td></tr>
+   <tr><td>Movement and dance</td><td>Coordination, balance, attention</td><td>Learn a sequence and gradually increase its complexity.</td></tr>
+  </tbody>
+ </table></div>
+ <h3 style="margin-top:28px">Learn deeply, not just for longer</h3>
+ <div class="grid two">
+  <div class="card"><h3>1. Active recall</h3><p>Close the material and retrieve the key ideas from memory.</p></div>
+  <div class="card"><h3>2. Spaced practice</h3><p>Review over several days or weeks rather than cramming once.</p></div>
+  <div class="card"><h3>3. Interleaving</h3><p>Mix related topics or problem types to practise choosing the right approach.</p></div>
+  <div class="card"><h3>4. Explain and apply</h3><p>Teach the concept in your own words and use it in a real situation.</p></div>
+ </div>
+</section>
+
+<section id="rhythm">
+ <div class="section-head"><div class="kicker">Put it into practice</div><h2>A balanced daily brain-health rhythm</h2><p>This is a flexible example, not a rigid timetable. Adjust it to your health, responsibilities, energy and sleep needs.</p></div>
+ <div class="card">
+  <div class="routine"><div class="time">Morning</div><div><strong>Wake consistently, get daylight and move.</strong><p class="small">Take a walk or do suitable exercise. Eat a balanced meal and plan the day's priorities.</p></div></div>
+  <div class="routine"><div class="time">Focused block</div><div><strong>Do one challenging learning task.</strong><p class="small">Choose a clear objective. Take a short break before fatigue becomes overwhelming.</p></div></div>
+  <div class="routine"><div class="time">Midday</div><div><strong>Eat, move and reset.</strong><p class="small">Step away from screens, hydrate and allow a genuine mental pause.</p></div></div>
+  <div class="routine"><div class="time">Afternoon</div><div><strong>Practise, create or connect ideas.</strong><p class="small">Use active recall, a practical project, reading or discussion. Include strength training on selected days.</p></div></div>
+  <div class="routine"><div class="time">Evening</div><div><strong>Connect and unwind.</strong><p class="small">Spend time with family or friends, enjoy relaxing activities and reduce demanding work as bedtime approaches.</p></div></div>
+  <div class="routine"><div class="time">Night</div><div><strong>Protect 7–9 hours for sleep.</strong><p class="small">Keep a calming routine and a reasonably consistent sleep schedule.</p></div></div>
+ </div>
+</section>
+
+<section id="warning">
+ <div class="section-head"><div class="kicker">When to seek help</div><h2>Know the difference between ordinary fatigue and warning signs</h2></div>
+ <div class="grid two">
+  <div class="card"><h3>Common, temporary experiences</h3><ul><li>Feeling mentally tired after demanding work.</li><li>Occasionally forgetting a name or where an item was placed.</li><li>Needing a break after sustained concentration.</li><li>Thinking less clearly after poor sleep.</li></ul><p class="small">These experiences can have many causes and do not by themselves diagnose a brain disorder.</p></div>
+  <div class="card"><h3>Arrange a medical assessment</h3><ul><li>Memory or thinking problems that persist or progressively worsen.</li><li>Difficulty managing familiar everyday tasks.</li><li>Repeatedly getting lost in familiar places.</li><li>Noticeable changes in language, judgement or personality.</li></ul><p class="small">Sudden facial drooping, one-sided weakness, speech difficulty, severe sudden headache or sudden confusion may be an emergency. Seek emergency medical help immediately.</p></div>
+ </div>
+</section>
+
+<section id="check">
+ <div class="section-head"><div class="kicker">Personal reflection</div><h2>My brain-health habits</h2><p>Tick the habits you currently practise regularly. This is a reflection tool, not a medical score or a measure of dementia risk.</p></div>
+ <div class="card">
+  <div class="scoreline"><span>Habits in place</span><span id="score">0 / 12</span></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="checklist" style="margin-top:18px" id="checks">
+   <label class="check"><input type="checkbox"><span><strong>Consistent, sufficient sleep</strong><br><span class="small">Aim for around 7–9 hours.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Rest and recovery breaks</strong><br><span class="small">Pause before mental fatigue becomes excessive.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Regular aerobic movement</strong><br><span class="small">Build towards 150 minutes weekly.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Strength and balance activity</strong><br><span class="small">Include appropriate resistance and balance work.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Balanced nutrition and hydration</strong><br><span class="small">Eat a varied, nutrient-rich diet.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Monitor key health risks</strong><br><span class="small">Blood pressure, glucose and cholesterol.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Learn something challenging</strong><br><span class="small">Keep curiosity alive.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Practise deep thinking</strong><br><span class="small">Question, explain, retrieve and apply.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Maintain social connection</strong><br><span class="small">Make time for meaningful relationships.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Manage stress</strong><br><span class="small">Use boundaries and restorative activities.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Protect hearing and head</strong><br><span class="small">Reduce avoidable injury and noise exposure.</span></span></label>
+   <label class="check"><input type="checkbox"><span><strong>Avoid smoking and harmful alcohol use</strong><br><span class="small">Reduce avoidable exposures.</span></span></label>
+  </div>
+  <p class="small" id="feedback" aria-live="polite" style="margin-top:16px">Start with one or two realistic habits. Consistency matters more than perfection.</p>
+ </div>
+</section>
+
+<section>
+ <div class="section-head"><div class="kicker">Long-term perspective</div><h2>The Super-Ager mindset</h2><p>A strong brain is not one that is constantly switched on. It is one that can engage deeply, recover well, remain curious and adapt over time.</p></div>
+ <div class="grid two">
+  <div class="card"><h3>Resilience</h3><p>Recover from stress and setbacks without expecting yourself to perform at maximum capacity every day.</p></div>
+  <div class="card"><h3>Curiosity</h3><p>Keep learning because the world remains interesting, not because every moment must be productive.</p></div>
+  <div class="card"><h3>Flexibility</h3><p>Stay willing to change your mind, learn new skills and consider other perspectives.</p></div>
+  <div class="card"><h3>Emotional balance</h3><p>Protect joy, relationships, purpose and calm as part of a healthy life.</p></div>
+ </div>
+ <div class="callout"><strong>The ultimate goal:</strong> A brain that can think clearly, learn continuously, make sound decisions, connect with others and enjoy life — while having enough rest to do it sustainably.</div>
+</section>
+</main>
+<footer><div class="wrap">
+ <h3>Evidence-informed, not a substitute for medical care</h3>
+ <p class="disclaimer">This webpage provides general educational information, not personal medical advice. Individual needs differ. Discuss health risks, sleep disorders, persistent cognitive symptoms, supplements and medication questions with a qualified healthcare professional. Lifestyle measures can reduce some modifiable risks but cannot guarantee prevention of dementia or other neurological disease.</p>
+ <p class="small">Key evidence sources to explore: World Health Organization guidance on risk reduction of cognitive decline and dementia; The Lancet Commission on dementia prevention, intervention and care (2024); National Institute on Aging resources on brain health and healthy ageing.</p>
+</div></footer>
+<script>
+const inputs=[...document.querySelectorAll('#checks input')];
+function update(){
+ const n=inputs.filter(x=>x.checked).length;
+ document.getElementById('score').textContent=`${n} / ${inputs.length}`;
+ document.getElementById('bar').style.width=(n/inputs.length*100)+'%';
+ const f=document.getElementById('feedback');
+ f.textContent=n===inputs.length?'You have checked every habit. Keep the routine realistic and sustainable.':n>=8?'Good foundation. Keep protecting recovery and consistency.':n>=4?'You are building a foundation. Choose one next habit to strengthen.':'Start small: choose one or two habits that feel achievable this week.';
+}
+inputs.forEach(x=>x.addEventListener('change',update));
+</script>
+</body>
+</html>

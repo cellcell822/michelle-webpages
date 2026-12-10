@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f7">
+<title>Stage One｜IT Foundation 自學學院</title>
+<style>
+:root{--bg:#fff7fa;--paper:#fff;--pink:#f7dce9;--pink2:#fceaf2;--lav:#eee8ff;--ink:#20243a;--muted:#62677c;--blue:#344b79;--purple:#65509a;--line:#eadde6;--green:#26775b;--shadow:0 8px 28px #5b31500d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#fff8fb,#f8f6ff 60%,#fff9f4);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+a{color:#4b4e9a;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1240px;margin:auto;padding:24px}
+header{padding:34px 0 22px}.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-size:.78rem;font-weight:800}.hero{background:linear-gradient(120deg,#fce7f0,#f0eaff 65%,#e9f2ff);border:1px solid #eaddea;border-radius:28px;padding:34px;box-shadow:var(--shadow)}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;margin:.35em 0;color:#28243d}.subtitle{font-size:1.1rem;color:#4d5068;max-width:850px}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.metric{background:#ffffffb8;border:1px solid #fff;border-radius:16px;padding:14px}.metric b{display:block;font-size:1.35rem;color:var(--blue)}.metric span{font-size:.86rem;color:var(--muted)}
+.notice{margin:18px 0;padding:15px 18px;border-left:4px solid #9b82c9;background:#f5f0ff;border-radius:10px;color:#39334e}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}.side{position:sticky;top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 28px);overflow:auto}.side h3{margin:0 0 10px;color:var(--blue)}.side a{display:block;padding:7px 10px;border-radius:9px;color:#42465c;font-size:.92rem}.side a:hover{background:var(--pink2);text-decoration:none}.side .small{font-size:.78rem;color:var(--muted);margin:12px 0 4px;font-weight:800}
+main{min-width:0}.section{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:16px}.section h2{margin:0 0 8px;font-size:1.65rem;color:#292743}.section h3{color:var(--blue);margin:20px 0 6px}.lead{color:var(--muted);margin-top:0}.tag{display:inline-block;background:#f3edff;color:#5c4b8d;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:750;margin:3px 4px 3px 0}
+.lesson{border:1px solid #eadfe8;border-radius:17px;margin:16px 0;overflow:hidden}.lesson-head{padding:17px 19px;background:linear-gradient(90deg,#fff0f6,#f5f1ff);display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 38px;height:38px;border-radius:12px;background:#fff;color:#76548d;display:grid;place-items:center;font-weight:850}.lesson-head h3{margin:0;color:#292743}.lesson-head p{margin:2px 0 0;color:var(--muted);font-size:.9rem}.lesson-body{padding:18px 20px}.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lang{background:#fcfbff;border:1px solid #eee8f4;border-radius:13px;padding:14px}.lang h4{margin:0 0 6px;color:#5a4a83}.lang p{margin:0}.concept{background:#f8f7fc;border-radius:12px;padding:13px 15px;margin:12px 0}.concept b{color:#42396c}.steps li{margin:6px 0}.vocab{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}.vocab th,.vocab td{border-bottom:1px solid #eee5ec;padding:8px;text-align:left}.vocab th{background:#faf4f8;color:#4a4564}.task{background:#f0f8f4;border:1px solid #d9eee2;border-radius:13px;padding:14px;margin:13px 0}.task b{color:#24644c}.checklist{display:grid;gap:8px}.checklist label{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;background:#faf9fc;border-radius:9px}.checklist input{margin-top:6px;accent-color:#8b6bb3}.quiz{border-top:1px dashed #ddd0df;padding-top:12px;margin-top:14px}.quiz button,.btn{border:0;background:#66559a;color:white;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700}.quiz button:hover,.btn:hover{background:#4c407c}.answer{display:none;padding:10px 12px;margin-top:8px;background:#f1f8f4;border-radius:10px;color:#245b45}.resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.resource{padding:13px;border:1px solid #e9e1ed;border-radius:12px;background:#fdfcff}.resource b{display:block;color:#35304f}.resource small{color:var(--muted)}.progressbox{background:#fff;border:1px solid var(--line);padding:18px;border-radius:18px;margin:20px 0}.bar{height:11px;background:#eee9f1;border-radius:20px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#d88eb4,#8878c3);transition:width .2s}.footer{padding:30px 0;color:var(--muted);font-size:.88rem}.pillrow{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fffafd}.mini h4{margin:0 0 5px;color:var(--blue)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:relative;top:auto;max-height:none}.side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{padding:12px}.hero{padding:23px 18px;border-radius:20px}.hero-grid{grid-template-columns:1fr 1fr}.section{padding:18px 14px}.bilingual,.two,.resources{grid-template-columns:1fr}.lesson-body{padding:14px}.lesson-head{padding:14px}.side nav{grid-template-columns:1fr 1fr}body{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eyebrow">Michelle's learning library · Stage 01</div>
+ <div class="hero">
+  <span class="tag">BEGINNER FRIENDLY</span><span class="tag">中英雙語教材</span><span class="tag">8 WEEKS · 16 LESSONS</span>
+  <h1>IT Foundation<br>資訊科技基礎學院</h1>
+  <p class="subtitle">Understand the machine before learning to build with it. 先理解電腦如何運作，再學習如何運用程式、資料及 AI。這是一套可獨立閱讀的自學教材，不需要你重新開始整個 32-week programme。</p>
+  <div class="hero-grid">
+   <div class="metric"><b>8 Weeks</b><span>每週一個主題</span></div>
+   <div class="metric"><b>16 Lessons</b><span>每週兩課，逐步建立概念</span></div>
+   <div class="metric"><b>3–4 hrs</b><span>建議每週學習時間</span></div>
+  </div>
+ </div>
+ <div class="notice"><b>你的進度提示｜Your learning status</b><br>你已進入 Stage 2 Week 14。Stage One 在此作為 Foundation Reference（基礎參考教材）。如果某個概念已經掌握，可以直接跳過練習；不需要為了完成網頁而重做所有內容。</div>
+</header>
+
+<div class="layout">
+<aside class="side">
+ <h3>Course Navigation</h3>
+ <nav>
+  <a href="#overview">課程地圖 Overview</a>
+  <a href="#setup">學習工具 Setup</a>
+  <a href="#w1">Week 1 電腦架構</a>
+  <a href="#w2">Week 2 作業系統</a>
+  <a href="#w3">Week 3 計算思維</a>
+  <a href="#w4">Week 4 二進制與資料</a>
+  <a href="#w5">Week 5 網絡基礎</a>
+  <a href="#w6">Week 6 Web 如何運作</a>
+  <a href="#w7">Week 7 軟件與雲端</a>
+  <a href="#w8">Week 8 網絡安全</a>
+  <a href="#capstone">總結實習 Project</a>
+  <a href="#glossary">中英詞彙表</a>
+  <a href="#resources">全部學習資源</a>
+ </nav>
+ <div class="small">LEARNING PRINCIPLE</div>
+ <p style="font-size:.88rem;color:#62677c">理解 → 用自己的話解釋 → 動手觀察 → 檢查理解。不要只背名詞。</p>
+</aside>
+
+<main>
+<section class="section" id="overview">
+ <h2>Course Map｜課程地圖</h2>
+ <p class="lead">完成 Stage One 後，你應能用自己的話解釋：電腦由甚麼組成、OS 做甚麼、資料如何表示、互聯網如何傳送資訊、網站如何載入，以及如何保護數碼身份。</p>
+ <div class="two">
+  <div class="mini"><h4>Stage A · The Machine</h4>Week 1–2：Hardware、CPU、RAM、Storage、Operating System、Files。</div>
+  <div class="mini"><h4>Stage B · The Logic</h4>Week 3–4：Computational Thinking、Algorithms、Binary、Data Representation。</div>
+  <div class="mini"><h4>Stage C · The Connection</h4>Week 5–6：Networks、Internet、DNS、HTTP、Browser、Client–Server。</div>
+  <div class="mini"><h4>Stage D · The Digital World</h4>Week 7–8：Software、Cloud、Databases、Identity、Cybersecurity、Privacy。</div>
+ </div>
+ <h3>建議每週學習流程</h3>
+ <ol class="steps"><li>閱讀兩課中英講解（約 60–90 分鐘）。</li><li>觀看一段外部教材或閱讀官方文件（30–45 分鐘）。</li><li>完成觀察／實習活動（30–60 分鐘）。</li><li>不用看筆記，向 AI 或自己口述解釋重點（10 分鐘）。</li></ol>
+</section>
+
+<section class="section" id="setup">
+ <h2>0. Learning Toolkit｜學習工具</h2>
+ <p class="lead">初期不需要安裝大量軟件。先用現有 Windows 電腦、瀏覽器及手機觀察系統。</p>
+ <div class="resources">
+  <div class="resource"><b>Windows Settings / Task Manager</b><small>觀察 CPU、Memory、Disk、Apps。按 Ctrl + Shift + Esc 開啟工作管理員。</small></div>
+  <div class="resource"><b>File Explorer</b><small>練習資料夾、檔案路徑、副檔名、複製及備份。</small></div>
+  <div class="resource"><b>Browser Developer Tools</b><small>Chrome 按 F12，觀察網頁 Elements、Console、Network；初期只觀察，不必修改。</small></div>
+  <div class="resource"><b>draw.io / diagrams.net</b><small><a href="https://www.diagrams.net/" target="_blank" rel="noopener">開啟 diagrams.net ↗</a> 畫流程圖、網絡圖及系統圖。</small></div>
+  <div class="resource"><b>CyberChef</b><small><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">開啟 CyberChef ↗</a> 觀察文字、編碼、資料轉換；不要放入私人資料。</small></div>
+  <div class="resource"><b>Wireshark（選修）</b><small><a href="https://www.wireshark.org/" target="_blank" rel="noopener">官方網站 ↗</a> 網絡封包分析工具。初學只看教學示範，不要截取他人網絡流量。</small></div>
+ </div>
+ <div class="notice">安全原則：不要為了學習而下載來歷不明的工具、關閉防毒軟件、掃描不屬於自己的網絡，或把密碼／身份證資料貼到 AI 或線上工具。</div>
+</section>
+
+<!-- WEEK 1 -->
+<section class="section" id="w1">
+ <h2>Week 1 · Computer Architecture｜電腦硬件架構</h2>
+ <p class="lead">核心問題：一部電腦如何接收資料、處理資料、暫存資料，再輸出結果？</p>
+ <div class="pillrow"><span class="tag">Hardware</span><span class="tag">CPU</span><span class="tag">RAM</span><span class="tag">Storage</span><span class="tag">Input / Output</span></div>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">1.1</div><div><h3>What is a Computer?｜甚麼是電腦？</h3><p>Input → Processing → Output → Storage</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual">
+    <div class="lang"><h4>中文深入講解</h4><p>電腦本質上是一部按照指令處理資料的機器。它不會像人一樣自行理解世界，而是接收輸入、依照程式規則運算，再產生輸出。以你在瀏覽器搜尋「天氣」為例：鍵盤輸入文字（Input），電腦及網絡系統處理請求（Processing），畫面顯示結果（Output），而相關資料可能暫存在記憶體或儲存裝置（Storage）。</p></div>
+    <div class="lang"><h4>English explanation</h4><p>A computer is an electronic system that follows instructions to process data. A useful model is Input, Processing, Output and Storage. A keyboard provides input; the CPU processes instructions; the screen presents output; and an SSD stores files for later use. Computers do not automatically understand meaning the way humans do—they execute instructions and manipulate representations of data.</p></div>
+   </div>
+   <div class="concept"><b>重要觀念｜Key idea:</b> Hardware 是看得見或摸得到的實體設備；Software 是指示硬件如何工作的程式及資料。硬件沒有軟件指令，通常不能完成有用任務；軟件亦需要硬件執行。</div>
+   <h4>例子 Example</h4><p>視像會議：鏡頭及咪高峰輸入影像聲音；CPU/GPU 處理；網絡傳送；螢幕及喇叭輸出；錄影檔可儲存在 SSD 或雲端。</p>
+   <table class="vocab"><tr><th>English</th><th>中文</th><th>簡單理解</th></tr><tr><td>Hardware</td><td>硬件</td><td>電腦的實體部件</td></tr><tr><td>Software</td><td>軟件</td><td>讓硬件執行工作的指令</td></tr><tr><td>Input</td><td>輸入</td><td>送進系統的資料</td></tr><tr><td>Processing</td><td>處理</td><td>依指令運算或轉換資料</td></tr><tr><td>Output</td><td>輸出</td><td>系統產生的結果</td></tr></table>
+   <div class="task"><b>實習任務｜Hands-on</b><ol><li>找出你電腦的輸入設備、輸出設備、儲存設備。</li><li>以「開啟一張相片」為例，寫出 Input、Processing、Output、Storage 各是甚麼。</li><li>用 diagrams.net 畫一張四步流程圖。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> RAM 和 SSD 是否一樣？<br><button onclick="toggleAnswer('a11')">顯示答案 Show answer</button><div class="answer" id="a11">不一樣。RAM 是工作時使用的暫存記憶體，通常斷電後內容消失；SSD 是長期儲存裝置，關機後檔案仍保留。 / RAM is volatile working memory; an SSD is persistent storage.</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">1.2</div><div><h3>Inside the Computer｜CPU、RAM、Storage、GPU</h3><p>理解四個重要硬件角色</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>CPU（中央處理器）負責執行大部分一般指令及協調工作；RAM（記憶體）暫時放置正在使用的程式和資料，讓 CPU 快速取用；SSD/HDD 負責長期保存檔案及程式；GPU（圖像處理器）擅長大量平行運算，常用於圖像、影片及 AI 工作。主機板（Motherboard）則提供部件連接及溝通的通道。</p></div><div class="lang"><h4>English explanation</h4><p>The CPU executes instructions and coordinates general-purpose processing. RAM holds data and programs currently in use so the CPU can access them quickly. Storage devices such as SSDs keep files when power is off. A GPU handles graphics and many parallel computations. The motherboard connects components and allows them to communicate.</p></div></div>
+   <div class="concept"><b>比喻｜Analogy:</b> CPU = 廚師；RAM = 廚房工作枱；SSD = 食材倉庫；GPU = 一組擅長同時處理大量相似工作的助手。工作枱太小，廚師便要不斷回倉庫取東西，效率下降。</div>
+   <table class="vocab"><tr><th>部件</th><th>主要工作</th><th>不要混淆</th></tr><tr><td>CPU</td><td>執行指令、控制運算</td><td>不是長期儲存空間</td></tr><tr><td>RAM</td><td>暫存正在使用的資料</td><td>不是 SSD 容量</td></tr><tr><td>SSD / HDD</td><td>長期儲存</td><td>速度與 RAM 不同</td></tr><tr><td>GPU</td><td>圖像及平行運算</td><td>不是所有工作都由 GPU 負責</td></tr></table>
+   <div class="task"><b>實習任務</b><ol><li>Windows：Settings → System → About，查看處理器及 RAM。</li><li>開啟 Task Manager → Performance，觀察 CPU、Memory、Disk、GPU（如有）。</li><li>記錄：電腦有多少 GB RAM？儲存空間有多少？兩者有何分別？</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 同時開很多個大型程式時，哪個部件的使用量可能明顯上升？<br><button onclick="toggleAnswer('a12')">顯示答案</button><div class="answer" id="a12">RAM（Memory）通常會增加；CPU 使用率亦可能因運算而增加。答案視乎工作負載。 / RAM usage often rises, and CPU usage may also rise depending on the workload.</div></div>
+  </div>
+ </article>
+</section>
+
+<!-- WEEK 2 -->
+<section class="section" id="w2">
+ <h2>Week 2 · Operating Systems & File Systems｜作業系統與檔案系統</h2>
+ <p class="lead">核心問題：硬件、程式及使用者之間，誰負責協調？</p>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">2.1</div><div><h3>What is an Operating System?｜甚麼是作業系統？</h3><p>Windows、macOS、Linux、Android、iOS</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>作業系統（OS）是管理電腦資源的核心軟件。它管理 CPU 時間、記憶體、檔案、設備及使用者權限，並提供介面讓其他應用程式運作。當你同時開啟瀏覽器、音樂播放器及文件，OS 會安排各程式使用 CPU 和 RAM，並處理它們與鍵盤、螢幕、網絡等設備的互動。</p></div><div class="lang"><h4>English explanation</h4><p>An operating system (OS) manages the computer's resources and provides services to applications. It schedules processes, manages memory, organizes files, controls devices through drivers, and enforces permissions. Windows, macOS, Linux, Android and iOS are examples of operating systems.</p></div></div>
+   <div class="concept"><b>OS 不是 Word 或 Chrome。</b> Windows 是作業系統；Microsoft Word 和 Google Chrome 是應用程式（Applications），它們依靠 OS 提供的服務執行。</div>
+   <h4>四個重要工作｜Four responsibilities</h4><ol><li>Process management：安排程式執行。</li><li>Memory management：分配及管理 RAM。</li><li>File management：建立、讀取、修改及刪除檔案。</li><li>Device management：透過驅動程式協調硬件。</li></ol>
+   <div class="task"><b>實習任務</b><ol><li>在 Windows 開啟 Task Manager，找出正在執行的 Apps / Processes。</li><li>關閉一個你認識、沒有正在工作的應用程式（不要結束不認識的系統程序）。</li><li>比較 OS 與 Application 的角色。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> Chrome 是 OS 嗎？<br><button onclick="toggleAnswer('a21')">顯示答案</button><div class="answer" id="a21">不是。Chrome 是應用程式／網頁瀏覽器；Windows、macOS、Android 等才是 OS。</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">2.2</div><div><h3>Files, Folders & Paths｜檔案、資料夾與路徑</h3><p>理解檔案如何被組織及定位</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>檔案（File）是有名稱及內容的資料單位；資料夾（Folder/Directory）用來組織檔案；路徑（Path）描述檔案在系統中的位置。副檔名（File extension）例如 .pdf、.jpg、.py，通常提示檔案格式及相關應用程式，但單靠改副檔名並不會真正轉換檔案格式。</p></div><div class="lang"><h4>English explanation</h4><p>A file is a named collection of data. A folder (or directory) organizes files and other folders. A path identifies where an item is located. File extensions such as .pdf, .jpg and .py indicate a file type, although changing the extension alone does not convert the underlying format.</p></div></div>
+   <div class="concept"><b>例子｜Example:</b> <code>C:\\Users\\Michelle\\Documents\\study-notes.pdf</code> 是一條 Windows 路徑。C: 是磁碟位置；其後是逐層資料夾；最後是檔案名稱。</div>
+   <h4>檔案管理好習慣｜Good practices</h4><ul><li>使用清楚檔名，例如 <code>stage-one-week-01-notes.pdf</code>。</li><li>用資料夾按專案及日期分類。</li><li>重要資料保留第二份備份。</li><li>刪除前先確認檔案位置及內容。</li></ul>
+   <div class="task"><b>實習任務</b><ol><li>建立資料夾：<code>Learning/Stage-One/Week-01</code>。</li><li>建立一個文字檔，寫下本週學到的五個詞彙。</li><li>查看檔案 Properties，找出檔案類型、大小及位置。</li><li>複製一份到另一個資料夾，理解 Copy 與 Move 的分別。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 將 report.pdf 改名為 report.docx，是否就變成 Word 文件？<br><button onclick="toggleAnswer('a22')">顯示答案</button><div class="answer" id="a22">不是。改名只改了檔名後綴，沒有把 PDF 內部資料轉換成 Word 格式。</div></div>
+  </div>
+ </article>
+</section>
+
+<!-- WEEK 3 -->
+<section class="section" id="w3">
+ <h2>Week 3 · Computational Thinking｜計算思維</h2>
+ <p class="lead">核心問題：如何把模糊的大問題，拆成清晰、可執行及可檢查的步驟？</p>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">3.1</div><div><h3>Decomposition, Patterns & Abstraction｜拆解、模式與抽象化</h3><p>Computer Science 不只是寫程式，也是一種解難方法。</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>計算思維（Computational Thinking）是把問題整理成可以系統化處理的方式。Decomposition 是把大問題拆成小任務；Pattern Recognition 是找出重複或相似的地方；Abstraction 是保留解決問題必需的資訊，暫時忽略無關細節。這些能力可用於教學設計、家庭時間安排、財務整理及軟件開發。</p></div><div class="lang"><h4>English explanation</h4><p>Computational thinking is a structured approach to problem-solving. Decomposition breaks a complex problem into smaller parts. Pattern recognition identifies similarities or repetition. Abstraction focuses on the information relevant to the task while leaving out unnecessary detail. These ideas are useful far beyond programming.</p></div></div>
+   <div class="concept"><b>生活例子｜Planning a family trip:</b> 大問題「安排旅行」可拆成交通、住宿、預算、行程、文件及緊急安排。再找出每次旅行重複的工作，建立可重用清單。對今次旅行不重要的細節先不處理。</div>
+   <table class="vocab"><tr><th>Concept</th><th>中文</th><th>問題提示</th></tr><tr><td>Decomposition</td><td>問題拆解</td><td>可以分成哪幾個小任務？</td></tr><tr><td>Pattern Recognition</td><td>模式識別</td><td>哪些地方重複出現？</td></tr><tr><td>Abstraction</td><td>抽象化</td><td>哪些資訊真正重要？</td></tr><tr><td>Algorithm</td><td>演算法</td><td>步驟應如何排列？</td></tr></table>
+   <div class="task"><b>實習任務</b><p>選擇「整理一個學習週計劃」或「準備一堂課」，寫出：大問題、至少五個子任務、兩個重複模式，以及哪些細節可以暫時忽略。</p></div>
+   <div class="quiz"><b>Quick check:</b> 把「整理整個家」拆成廚房、客廳、衣物等工作，屬於甚麼概念？<br><button onclick="toggleAnswer('a31')">顯示答案</button><div class="answer" id="a31">Decomposition（問題拆解）。</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">3.2</div><div><h3>Algorithms, Flowcharts & Pseudocode｜演算法、流程圖與偽代碼</h3><p>由「想法」變成清楚的程序</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>演算法（Algorithm）是一套有次序、可執行並能產生結果的步驟。流程圖（Flowchart）用圖形表示流程；偽代碼（Pseudocode）用接近人類語言的方式描述程式邏輯，不受特定程式語言語法限制。常見控制結構有 Sequence（順序）、Selection（選擇／條件）及 Iteration（重複／迴圈）。</p></div><div class="lang"><h4>English explanation</h4><p>An algorithm is a finite, ordered set of steps for solving a problem. A flowchart visualizes the logic with symbols and arrows. Pseudocode describes the steps in plain, structured language without requiring exact programming syntax. Three basic control structures are sequence, selection and iteration.</p></div></div>
+   <div class="concept"><b>例子｜Decide whether to bring an umbrella</b><br>1. Check the weather forecast. 2. If rain is likely, bring an umbrella. 3. Otherwise, leave it at home. 這是 Selection。若每朝都做一次，則包含 Iteration。</div>
+   <h4>偽代碼範例｜Pseudocode</h4><pre style="white-space:pre-wrap;background:#27243b;color:#f7efff;padding:15px;border-radius:12px">START
+  READ rain_probability
+  IF rain_probability >= 50
+      DISPLAY "Bring an umbrella"
+  ELSE
+      DISPLAY "No umbrella needed"
+  END IF
+END</pre>
+   <div class="task"><b>實習任務</b><ol><li>用紙筆或 diagrams.net 畫出「登入網站」流程：輸入帳號密碼 → 檢查 → 成功或失敗。</li><li>在流程中圈出條件判斷（IF/ELSE）。</li><li>寫出五至八行偽代碼。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 「只要未完成所有題目，就繼續做下一題」主要是哪種控制結構？<br><button onclick="toggleAnswer('a32')">顯示答案</button><div class="answer" id="a32">Iteration（重複／迴圈），因為要重複執行，直到條件改變。</div></div>
+  </div>
+ </article>
+</section>
+
+<!-- WEEK 4 -->
+<section class="section" id="w4">
+ <h2>Week 4 · Binary & Data Representation｜二進制與資料表示</h2>
+ <p class="lead">核心問題：電腦如何用 0 和 1 表示文字、數字、圖片及聲音？</p>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">4.1</div><div><h3>Bits, Bytes & Binary｜位元、位元組與二進制</h3><p>電腦底層的數碼表示方法</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>電腦的電子電路可用不同狀態表示資訊，數碼系統常以 0 和 1 作為基本符號。Bit（位元）是最小的二進制資料單位；8 bits 通常組成 1 byte（位元組）。多個 bits 可表示更多組合：1 bit 有 2 種可能；2 bits 有 4 種；8 bits 有 256 種。數字 13 的二進制表示是 1101，因為 8+4+0+1=13。</p></div><div class="lang"><h4>English explanation</h4><p>Digital systems represent information using binary digits: 0 and 1. A bit is a single binary digit. A byte is commonly made up of 8 bits. With n bits, there are 2ⁿ possible combinations. For example, decimal 13 is binary 1101 because 1×8 + 1×4 + 0×2 + 1×1 = 13.</p></div></div>
+   <div class="concept"><b>位值｜Place value:</b> 二進制每一位由右至左代表 1、2、4、8、16……；十進制則是 1、10、100……。二進制不是「另一種神秘語言」，只是使用兩個數字符號的位值系統。</div>
+   <table class="vocab"><tr><th>Unit</th><th>中文</th><th>說明</th></tr><tr><td>Bit (b)</td><td>位元</td><td>0 或 1</td></tr><tr><td>Byte (B)</td><td>位元組</td><td>8 bits</td></tr><tr><td>KB / MB / GB</td><td>容量單位</td><td>常見檔案及儲存容量單位；實際換算需留意十進制／二進制定義</td></tr></table>
+   <div class="task"><b>實習任務</b><ol><li>把十進制 5、10、13 寫成二進制：可用 8、4、2、1 的位值表。</li><li>用 CyberChef 的 From Decimal / To Binary 功能作交叉檢查。</li><li>解釋為甚麼 8 bits 有 256 種不同組合。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 1 byte 有多少 bits？<br><button onclick="toggleAnswer('a41')">顯示答案</button><div class="answer" id="a41">8 bits。2⁸ = 256 種可能組合。</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">4.2</div><div><h3>How Computers Represent Text, Images & Sound｜文字、圖像與聲音</h3><p>資料需要編碼，電腦才可以儲存及處理</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>電腦不會直接儲存人類眼中的「字」或耳中的「聲音」，而是儲存數碼表示。文字透過 Character Encoding（字元編碼）把字元對應到數值，例如 Unicode 提供多種語言文字的編碼標準；UTF-8 是常見的 Unicode 編碼方式。點陣圖（Raster Image）由像素（Pixels）組成；聲音可透過取樣（Sampling）把連續聲波轉成數碼數值。檔案格式則規定資料如何組織及解讀。</p></div><div class="lang"><h4>English explanation</h4><p>Computers store digital representations rather than human experiences directly. Character encoding maps characters to numbers; Unicode supports characters from many writing systems, and UTF-8 is a widely used encoding. Raster images are made of pixels. Digital audio is created by sampling a sound wave at intervals and storing numerical values. File formats define how the data is structured and interpreted.</p></div></div>
+   <div class="two"><div class="mini"><h4>Image｜圖像</h4>Resolution = pixel dimensions. Colour depth affects how many colours each pixel can represent. Compression reduces file size.</div><div class="mini"><h4>Audio｜聲音</h4>Sample rate = samples per second. Bit depth = precision of each sample. Compression may reduce quality or use lossless methods.</div></div>
+   <p><b>常見格式：</b> JPG/JPEG（常用相片、有損壓縮）、PNG（支援透明背景、常用圖像）、SVG（向量圖）、MP3/AAC（音訊壓縮）、WAV（常見未壓縮音訊容器／格式）。不同格式各有用途，不能只用副檔名判斷品質。</p>
+   <div class="task"><b>實習任務</b><ol><li>比較同一張圖片的 JPG 與 PNG 檔案大小。</li><li>放大圖片，觀察 Pixel；再比較 SVG 放大後的邊緣。</li><li>用一句中文及一句英文解釋「壓縮」為何有用。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 點陣圖放大很多倍時，為甚麼可能變得模糊？<br><button onclick="toggleAnswer('a42')">顯示答案</button><div class="answer" id="a42">因為點陣圖由固定數量的像素組成，放大時需要把像素放大或插值，細節不會憑空增加。 / A raster image has a finite pixel grid.</div></div>
+  </div>
+ </article>
+</section>
+
+<!-- WEEK 5 -->
+<section class="section" id="w5">
+ <h2>Week 5 · Networking & The Internet｜網絡與互聯網</h2>
+ <p class="lead">核心問題：手機如何找到網站？資料如何由你的裝置到達遠方伺服器？</p>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">5.1</div><div><h3>Networks, Routers, IP & Packets｜網絡、路由器、IP 與封包</h3><p>裝置之間如何互相溝通</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>網絡（Network）是互相連接、可以交換資料的裝置集合。家中手機、平板及電腦透過 Wi-Fi 連接路由器（Router）；路由器負責在不同網絡之間轉送資料。IP Address 是網絡上的邏輯位址，用來識別網絡介面及協助資料送往目的地。資料通常會分成 Packets（封包）傳送，每個封包帶有傳送所需的控制資訊，接收端再按協定處理。</p></div><div class="lang"><h4>English explanation</h4><p>A network is a group of connected devices that can exchange data. A home router connects local devices and forwards traffic between networks. An IP address is a logical address used to identify an interface on an IP network. Data is commonly divided into packets, which carry addressing and control information and are handled according to networking protocols.</p></div></div>
+   <div class="concept"><b>Router vs Modem:</b> Router 負責路由及連接本地網絡；Modem（數據機）負責把訊號轉換成服務供應商網絡可使用的形式。家用設備可能把兩種功能整合在同一部機內。</div>
+   <h4>簡化旅程｜A simplified journey</h4><ol><li>手機連上 Wi-Fi。</li><li>裝置透過網絡協定建立連線及取得目的地資訊。</li><li>資料分成封包，經路由器及網絡節點傳送。</li><li>目的地伺服器接收並回應。</li><li>你的裝置接收回應並顯示內容。</li></ol>
+   <div class="task"><b>實習任務</b><ol><li>在 Windows Settings 查看目前 Wi-Fi 網絡名稱。</li><li>在 Command Prompt 輸入 <code>ipconfig</code>，找出 IPv4 Address 及 Default Gateway（不要公開分享畫面）。</li><li>畫一幅「手機 → Wi-Fi Router → Internet → Website Server」示意圖。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> Router 的主要角色是甚麼？<br><button onclick="toggleAnswer('a51')">顯示答案</button><div class="answer" id="a51">在網絡之間轉送資料，並連接本地網絡與其他網絡。 / It forwards traffic between networks.</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">5.2</div><div><h3>DNS, Protocols, Wi-Fi & VPN｜域名系統、協定、無線網絡與 VPN</h3><p>人類名稱如何對應網絡位址？</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>DNS（Domain Name System）可理解為互聯網的名稱查詢系統：它協助把人容易記住的網域名稱，例如 example.com，查詢成網絡可使用的 IP 位址。Protocol（協定）是裝置溝通時遵守的規則，例如 TCP/IP、HTTP、HTTPS。Wi-Fi 是無線區域網絡技術；VPN（Virtual Private Network）會建立加密通道，把裝置與 VPN 服務端或企業網絡連接，但不代表使用者在網上完全匿名或免受所有風險。</p></div><div class="lang"><h4>English explanation</h4><p>DNS is a naming system that helps translate human-readable domain names into IP addresses. Protocols are agreed rules for communication; examples include TCP/IP, HTTP and HTTPS. Wi-Fi provides wireless local networking. A VPN creates an encrypted tunnel between a device and a VPN endpoint or private network, but it does not make a person completely anonymous or eliminate every security risk.</p></div></div>
+   <div class="concept"><b>DNS 比喻：</b>你記得朋友的名字，但電話系統需要號碼。DNS 類似查詢服務，幫你由網域名稱找到對應的網絡位址。它不是網站內容本身。</div>
+   <table class="vocab"><tr><th>Term</th><th>意思</th><th>作用</th></tr><tr><td>DNS</td><td>域名系統</td><td>名稱查詢</td></tr><tr><td>IP address</td><td>IP 位址</td><td>網絡定位及傳送</td></tr><tr><td>TCP</td><td>傳輸控制協定</td><td>可靠、有序傳輸等服務</td></tr><tr><td>HTTP / HTTPS</td><td>網頁傳輸協定</td><td>瀏覽器與網站交換資料</td></tr><tr><td>VPN</td><td>虛擬私人網絡</td><td>建立加密連線通道</td></tr></table>
+   <div class="task"><b>實習任務</b><ol><li>比較網址中的 domain name 與 IP address。</li><li>查看瀏覽器網址列的 HTTPS 鎖頭／網站連線資訊（介面可能因瀏覽器版本不同）。</li><li>用自己的話解釋：VPN 保障甚麼？又不能保證甚麼？</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> DNS 主要是加密網頁內容嗎？<br><button onclick="toggleAnswer('a52')">顯示答案</button><div class="answer" id="a52">不是。DNS 主要負責名稱查詢；HTTPS/TLS 才負責保護網頁連線中的資料。DNS 本身亦有不同安全擴充方式。</div></div>
+  </div>
+ </article>
+</section>
+
+<!-- WEEK 6 -->
+<section class="section" id="w6">
+ <h2>Week 6 · How the Web Works｜網站如何運作</h2>
+ <p class="lead">核心問題：輸入網址後，瀏覽器如何把資料變成你看到的網頁？</p>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">6.1</div><div><h3>Browser, Client, Server & HTTP｜瀏覽器、用戶端、伺服器與 HTTP</h3><p>理解網頁背後的請求與回應</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Browser（瀏覽器）是用來要求、接收及呈現網頁內容的應用程式。Client（用戶端）是提出請求的一方；Server（伺服器）是提供資料或服務的一方。你輸入網址後，瀏覽器會解析網址、查詢 DNS、連接伺服器，並透過 HTTP 或 HTTPS 發送 Request（請求）。伺服器回傳 Response（回應），內容可能包括 HTML、CSS、JavaScript、圖片及資料。瀏覽器再把它們組合成頁面。</p></div><div class="lang"><h4>English explanation</h4><p>A browser is an application that requests, receives and renders web content. A client initiates a request; a server provides data or services. After you enter a URL, the browser resolves the domain, connects to a server and sends an HTTP or HTTPS request. The server returns a response, which may include HTML, CSS, JavaScript, images and data. The browser processes these resources and renders the page.</p></div></div>
+   <div class="concept"><b>記住：</b>Browser ≠ Search Engine ≠ Website。Chrome 是瀏覽器；Google Search 是搜尋引擎；某個新聞網站是 Website。你可以用 Chrome 開啟不同搜尋引擎及網站。</div>
+   <h4>URL 的基本部分</h4><p><code>https://www.example.com/articles?id=5</code></p><ul><li><b>https</b>：scheme / protocol</li><li><b>www.example.com</b>：domain / host</li><li><b>/articles</b>：path</li><li><b>?id=5</b>：query string</li></ul>
+   <div class="task"><b>實習任務</b><ol><li>打開一個常用網站，按 F12 → Network。</li><li>重新載入頁面，觀察瀏覽器載入了哪些資源（HTML、CSS、JS、圖片）。</li><li>點選其中一項，觀察 Request URL、Status Code 及 Response Headers。不要修改任何設定。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 你的瀏覽器向網站索取資料，這個動作叫甚麼？<br><button onclick="toggleAnswer('a61')">顯示答案</button><div class="answer" id="a61">Request（請求）；網站回傳資料則是 Response（回應）。</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">6.2</div><div><h3>HTML, CSS, JavaScript & APIs｜網頁的三個基本角色</h3><p>由網頁使用者走向網頁創作者</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>HTML 定義網頁內容及結構，例如標題、段落、圖片及連結；CSS 控制外觀，例如顏色、字體、間距及排版；JavaScript 加入互動及程式邏輯，例如按鈕點擊、表單檢查及動態更新。API（Application Programming Interface）則是軟件之間交換資料或使用功能的介面。網頁可透過 API 向其他服務取得資料，但需要遵守權限、安全及使用條款。</p></div><div class="lang"><h4>English explanation</h4><p>HTML defines the structure and meaning of web content. CSS controls presentation, including layout, colours and typography. JavaScript adds behaviour and interactivity. An API is an interface that allows software systems to exchange data or request functionality. A website may call an API to retrieve information from another service, subject to authentication, permissions and usage rules.</p></div></div>
+   <div class="two"><div class="mini"><h4>HTML = Structure</h4>What is on the page? 標題、段落、清單、圖片。</div><div class="mini"><h4>CSS = Appearance</h4>How does it look? 顏色、字型、版面、手機適配。</div><div class="mini"><h4>JavaScript = Behaviour</h4>What happens? 點擊、計算、互動、更新內容。</div><div class="mini"><h4>API = Communication</h4>How do systems talk? 系統之間交換資料及功能。</div></div>
+   <div class="task"><b>實習任務</b><ol><li>在瀏覽器按右鍵 → Inspect，找出頁面的 HTML 元素及 CSS 樣式。</li><li>使用 MDN 的 HTML 入門教材，閱讀 heading、paragraph、link 三種元素。</li><li>嘗試解釋：為甚麼只懂 HTML 未必足以製作完整互動網站？</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 想改網頁背景顏色，通常主要使用哪一種技術？<br><button onclick="toggleAnswer('a62')">顯示答案</button><div class="answer" id="a62">CSS。它負責網頁的視覺呈現。</div></div>
+  </div>
+ </article>
+</section>
+
+<!-- WEEK 7 -->
+<section class="section" id="w7">
+ <h2>Week 7 · Software, Cloud & Data Systems｜軟件、雲端與資料系統</h2>
+ <p class="lead">核心問題：我們使用的 App、雲端服務及資料庫，如何組合成一個系統？</p>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">7.1</div><div><h3>Applications, Updates, Open Source & Software Lifecycle｜應用程式與軟件生命週期</h3><p>軟件不是一個單一檔案，而是一套持續維護的系統</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>應用程式（Application）是為使用者完成特定任務的軟件，例如文書處理、相片編輯或網上銀行。大型應用程式可能由多個模組、程式庫、資料庫及外部服務組成。軟件生命週期（Software Development Lifecycle, SDLC）常包括需求分析、設計、開發、測試、部署及維護。更新（Update）可能修正錯誤、改善功能或修補安全漏洞。Open-source software（開源軟件）公開其原始碼，使用及修改仍須遵守相應授權條款。</p></div><div class="lang"><h4>English explanation</h4><p>An application is software designed to help users perform tasks. A modern application may contain many modules, libraries, databases and external services. A software development lifecycle commonly includes requirements, design, development, testing, deployment and maintenance. Updates may add features, fix bugs or patch security vulnerabilities. Open-source software makes source code available under a licence that defines how it may be used, modified and redistributed.</p></div></div>
+   <div class="concept"><b>Bug vs Feature:</b> Bug 是程式未按預期運作的問題；Feature 是軟件提供的功能。Debugging 是找出及修正錯誤的過程。</div>
+   <div class="task"><b>實習任務</b><ol><li>選一個常用 App，寫出它解決甚麼使用者需要。</li><li>推測它可能需要哪些模組：登入、搜尋、付款、通知、資料儲存等。</li><li>查看 Windows Update 或手機系統更新紀錄，了解更新的重要性。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 為甚麼軟件推出後仍需要維護？<br><button onclick="toggleAnswer('a71')">顯示答案</button><div class="answer" id="a71">因為可能出現錯誤、安全漏洞、相容性問題或新需求；軟件需要持續修正及更新。</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">7.2</div><div><h3>Cloud Computing, Servers & Databases｜雲端運算、伺服器與資料庫</h3><p>資料不一定儲存在你的裝置裡</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Cloud Computing（雲端運算）是透過網絡使用遠端運算資源，例如伺服器、儲存空間、資料庫及軟件服務。你在手機使用雲端相簿時，照片可能同步到遠端資料中心，而不只存在手機。Server 是提供服務的運算系統；Database 是有組織地儲存及查詢資料的系統。雲端方便擴充及跨裝置使用，但仍要考慮帳戶安全、私隱、服務中斷、成本及備份。</p></div><div class="lang"><h4>English explanation</h4><p>Cloud computing provides computing resources—such as servers, storage, databases and software—over a network. A cloud photo service may store synchronized copies in remote data centres rather than only on your phone. A server provides a service; a database organizes data so it can be stored, queried and updated. Cloud services offer flexibility and scalability, but users must still consider account security, privacy, outages, cost and backups.</p></div></div>
+   <div class="two"><div class="mini"><h4>Local storage</h4>資料主要保存在自己的裝置，例如本機 SSD。</div><div class="mini"><h4>Cloud storage</h4>資料保存在遠端服務商管理的基礎設施，經網絡存取。</div></div>
+   <p><b>Database vs Spreadsheet：</b>試算表適合個人整理及分析小型資料；資料庫通常更適合大量、結構化、多使用者及需要一致性控制的資料。兩者並非互相取代，應按用途選擇。</p>
+   <div class="concept"><b>Backup ≠ Sync:</b> 同步（Sync）讓多個裝置保持資料一致；如果錯誤刪除被同步，其他裝置也可能跟著刪除。備份（Backup）應保留可還原的歷史版本或獨立副本。</div>
+   <div class="task"><b>實習任務</b><ol><li>列出一個你使用的雲端服務及它可能儲存的資料種類。</li><li>畫出「手機 → Internet → Cloud Server → Database / Storage」概念圖。</li><li>檢查重要文件是否有第二份備份；不要把唯一副本只放在單一帳戶。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 同步是否一定等於備份？<br><button onclick="toggleAnswer('a72')">顯示答案</button><div class="answer" id="a72">不是。同步主要保持多處資料一致；備份重點是能在資料遺失或損壞時還原。</div></div>
+  </div>
+ </article>
+</section>
+
+<!-- WEEK 8 -->
+<section class="section" id="w8">
+ <h2>Week 8 · Cybersecurity, Identity & Privacy｜網絡安全、身份與私隱</h2>
+ <p class="lead">核心問題：如何保護裝置、帳戶、資料及個人數碼身份？</p>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">8.1</div><div><h3>Authentication, Authorization & Encryption｜身份驗證、授權與加密</h3><p>登入成功，不代表可以存取所有資料</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Authentication（身份驗證）是確認「你是誰」，例如密碼、指紋或一次性驗證碼。Authorization（授權）是決定「你可以做甚麼」，例如學生可以閱讀教材，但只有教師可修改成績。Encryption（加密）把資料轉換成未持有適當金鑰便難以理解的形式，用來保護儲存或傳輸中的資料。HTTPS 使用 TLS 保護瀏覽器與網站之間的連線，但不代表網站本身一定可信。</p></div><div class="lang"><h4>English explanation</h4><p>Authentication verifies who you are, for example through a password, biometric factor or one-time code. Authorization determines what an authenticated user is allowed to do. Encryption transforms information so that it cannot be readily understood without the appropriate key. HTTPS uses TLS to protect data in transit between a browser and a website, but it does not prove that the website itself is honest or safe.</p></div></div>
+   <div class="concept"><b>最重要分別：</b>Authentication = Who are you?；Authorization = What are you allowed to do? 兩者經常一起出現，但不是同一件事。</div>
+   <h4>多重身份驗證｜MFA</h4><p>MFA（Multi-Factor Authentication）使用不同類型的證明，例如你知道的東西（密碼）、你擁有的東西（安全金鑰／認證器）及你本身的特徵（生物辨識）。兩個相同類型的密碼不一定構成真正的多重因素。</p>
+   <div class="task"><b>實習任務</b><ol><li>檢查重要帳戶是否啟用 MFA。</li><li>為不同網站使用不同密碼，考慮使用可信密碼管理器。</li><li>理解登入後的使用者權限：普通用戶、管理員、唯讀用戶有何分別？</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 系統確認你是 Michelle，屬於 Authentication 還是 Authorization？<br><button onclick="toggleAnswer('a81')">顯示答案</button><div class="answer" id="a81">Authentication（身份驗證）。決定你可否修改某份檔案則是 Authorization（授權）。</div></div>
+  </div>
+ </article>
+ <article class="lesson">
+  <div class="lesson-head"><div class="num">8.2</div><div><h3>Threats, Phishing, Privacy & Backups｜威脅、釣魚、私隱與備份</h3><p>建立日常數碼安全習慣</p></div></div>
+  <div class="lesson-body">
+   <div class="bilingual"><div class="lang"><h4>中文深入講解</h4><p>Cybersecurity 不只是安裝防毒軟件，而是保護系統及資料免受未經授權的存取、破壞或中斷。Phishing（網絡釣魚）透過假冒電郵、訊息或網站誘使用戶交出密碼或付款。Malware（惡意軟件）包括病毒、木馬及勒索軟件等。Privacy（私隱）涉及個人資料如何被收集、使用、保存及分享。基本防護包括更新系統、啟用 MFA、使用獨立強密碼、核實連結及付款要求、定期備份。</p></div><div class="lang"><h4>English explanation</h4><p>Cybersecurity protects systems and information from unauthorized access, damage or disruption. Phishing uses deceptive messages or websites to trick people into revealing credentials or sending money. Malware is malicious software, including ransomware and trojans. Privacy concerns how personal information is collected, used, stored and shared. Practical safeguards include timely updates, MFA, unique passwords, careful link verification and regular backups.</p></div></div>
+   <h4>看到可疑訊息時｜A simple safety routine</h4><ol><li>Pause：不要因為「立即處理」的語氣而慌張。</li><li>Verify：用官方 App 或自己輸入的官方網址查證，不要按訊息內連結。</li><li>Inspect：檢查寄件人、網址拼寫、附件及要求是否合理。</li><li>Protect：不提供密碼、驗證碼或遠端控制權。</li><li>Report：向相關平台或機構報告，並刪除可疑訊息。</li></ol>
+   <div class="concept"><b>三個安全目標｜CIA Triad:</b> Confidentiality（機密性）：只有獲授權者可看；Integrity（完整性）：資料沒有被未授權改動；Availability（可用性）：需要時能使用系統及資料。</div>
+   <div class="task"><b>實習任務</b><ol><li>檢查作業系統及瀏覽器更新。</li><li>選一個重要帳戶，檢查 MFA、登入活動及復原方法。</li><li>為一份非敏感測試文件做第二份備份，並確認可以開啟。</li><li>閱讀 CISA 或香港警務處防騙資訊，列出三個釣魚訊息警號。</li></ol></div>
+   <div class="quiz"><b>Quick check:</b> 收到「帳戶即將被封鎖，立即點擊連結輸入驗證碼」應怎樣做？<br><button onclick="toggleAnswer('a82')">顯示答案</button><div class="answer" id="a82">不要按連結或提供驗證碼。自行透過官方 App／網站查證，必要時聯絡官方客服。</div></div>
+  </div>
+ </article>
+</section>
+
+<section class="section" id="capstone">
+ <h2>Final Project｜Stage One 綜合實習</h2>
+ <p class="lead">用一個真實生活情境，把八週知識連接起來。</p>
+ <div class="task">
+  <b>Project：Explain How a Website Works Safely｜安全地解釋網站如何運作</b>
+  <ol>
+   <li>選一個公開網站（不要使用需要登入的私人頁面）。</li>
+   <li>畫出使用者裝置、Router、Internet、DNS、Web Server 之間的關係。</li>
+   <li>解釋 CPU、RAM、Storage 及 OS 在使用者裝置上的角色。</li>
+   <li>解釋 Browser 如何發送 Request，Server 如何回傳 Response。</li>
+   <li>指出 HTTPS、MFA、更新及備份各自保護甚麼。</li>
+   <li>用中英雙語寫一頁說明，並錄一段 2–3 分鐘口頭講解。</li>
+  </ol>
+ </div>
+ <h3>自我評估｜Can you explain these?</h3>
+ <div class="checklist" id="skills">
+  <label><input type="checkbox" class="skill">我能分辨 CPU、RAM、SSD 及 GPU。</label>
+  <label><input type="checkbox" class="skill">I can explain the role of an operating system.</label>
+  <label><input type="checkbox" class="skill">我能解釋檔案、資料夾、路徑及副檔名。</label>
+  <label><input type="checkbox" class="skill">I can describe decomposition, algorithms and flowcharts.</label>
+  <label><input type="checkbox" class="skill">我能解釋 bit、byte、binary 及資料編碼。</label>
+  <label><input type="checkbox" class="skill">I can explain IP addresses, routers, DNS and packets.</label>
+  <label><input type="checkbox" class="skill">我能分辨 Browser、Search Engine、Website、Client 及 Server。</label>
+  <label><input type="checkbox" class="skill">I can distinguish HTML, CSS, JavaScript and APIs.</label>
+  <label><input type="checkbox" class="skill">我能解釋 Cloud、Server、Database、Sync 及 Backup。</label>
+  <label><input type="checkbox" class="skill">I can distinguish authentication, authorization and encryption.</label>
+ </div>
+ <div class="progressbox"><b>Foundation mastery｜自我掌握程度</b><p id="count">0 / 10 skills checked</p><div class="bar"><div id="progress"></div></div><small style="color:#62677c">這是自我檢查，不是正式考試。若只認得名詞但未能用自己的話解釋，請先不要勾選。</small></div>
+</section>
+
+<section class="section" id="glossary">
+ <h2>Essential Glossary｜中英核心詞彙表</h2>
+ <table class="vocab"><tr><th>English</th><th>繁體中文</th><th>一句話理解</th></tr>
+ <tr><td>Computer Architecture</td><td>電腦架構</td><td>電腦部件如何組合及協作。</td></tr>
+ <tr><td>CPU</td><td>中央處理器</td><td>執行指令及一般運算。</td></tr>
+ <tr><td>RAM</td><td>隨機存取記憶體</td><td>暫存目前工作所需資料。</td></tr>
+ <tr><td>Storage</td><td>儲存裝置</td><td>長期保存檔案及程式。</td></tr>
+ <tr><td>Operating System</td><td>作業系統</td><td>管理硬件資源及應用程式。</td></tr>
+ <tr><td>File System</td><td>檔案系統</td><td>管理檔案如何命名、儲存及定位。</td></tr>
+ <tr><td>Algorithm</td><td>演算法</td><td>解決問題的一系列步驟。</td></tr>
+ <tr><td>Binary</td><td>二進制</td><td>只使用 0 和 1 的位值系統。</td></tr>
+ <tr><td>Encoding</td><td>編碼</td><td>把資料轉成約定的表示方式。</td></tr>
+ <tr><td>Network</td><td>網絡</td><td>互相連接並交換資料的裝置。</td></tr>
+ <tr><td>Router</td><td>路由器</td><td>在不同網絡之間轉送資料。</td></tr>
+ <tr><td>DNS</td><td>域名系統</td><td>協助查詢網域名稱對應的位址。</td></tr>
+ <tr><td>Protocol</td><td>協定</td><td>裝置溝通時遵守的規則。</td></tr>
+ <tr><td>Client / Server</td><td>用戶端／伺服器</td><td>提出請求的一方／提供服務的一方。</td></tr>
+ <tr><td>API</td><td>應用程式介面</td><td>軟件系統互相使用功能或交換資料的介面。</td></tr>
+ <tr><td>Cloud Computing</td><td>雲端運算</td><td>透過網絡使用遠端運算資源。</td></tr>
+ <tr><td>Database</td><td>資料庫</td><td>有組織地儲存及查詢資料。</td></tr>
+ <tr><td>Authentication</td><td>身份驗證</td><td>確認你是誰。</td></tr>
+ <tr><td>Authorization</td><td>授權</td><td>決定你可以做甚麼。</td></tr>
+ <tr><td>Encryption</td><td>加密</td><td>保護資料不被未授權者理解。</td></tr>
+ <tr><td>Phishing</td><td>網絡釣魚</td><td>以欺騙方式誘使你交出資料或金錢。</td></tr>
+ </table>
+</section>
+
+<section class="section" id="resources">
+ <h2>Curated Learning Resources｜精選學習網站</h2>
+ <p class="lead">以官方及可信教育資源為主。大部分內容可免費閱讀；個別平台可能要求註冊。網站內容及介面可能更新。</p>
+ <div class="resources">
+  <div class="resource"><b>Microsoft Learn – Exploring Basic Computer Concepts</b><small>適合 Week 1–2：電腦部件、CPU、RAM、儲存、網絡及安全基礎。<br><a href="https://learn.microsoft.com/en-us/training/paths/explore-basic-computer-concepts/" target="_blank" rel="noopener">Open learning path ↗</a></small></div>
+  <div class="resource"><b>Microsoft Learn – Explore Computers</b><small>逐項認識處理器、記憶體、儲存及網絡。<br><a href="https://learn.microsoft.com/en-us/training/modules/explore-computers/" target="_blank" rel="noopener">Open module ↗</a></small></div>
+  <div class="resource"><b>MDN – Getting Started / Environment Setup</b><small>適合 Week 2、6：檔案系統、瀏覽器、命令列、程式編輯器及 Web 基礎。<br><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup" target="_blank" rel="noopener">Open MDN ↗</a></small></div>
+  <div class="resource"><b>Cisco Networking Academy</b><small>適合 Week 5、8：Networking Basics、Introduction to Cybersecurity 等初學課程。<br><a href="https://www.cisco.com/site/us/en/learn/training-certifications/training/netacad/index.html" target="_blank" rel="noopener">Open Cisco Academy ↗</a></small></div>
+  <div class="resource"><b>Cisco – Using Computer and Mobile Devices</b><small>數碼素養、裝置、檔案、網絡、安全；適合補充基礎。<br><a href="https://www.netacad.com/courses/computer-mobile-devices" target="_blank" rel="noopener">Open course ↗</a></small></div>
+  <div class="resource"><b>CS50 – Introduction to Computer Science</b><small>適合希望延伸理解計算機科學的人；難度較高，可選看，不必在 Stage One 完成。<br><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">Open CS50 ↗</a></small></div>
+  <div class="resource"><b>GCFGlobal – Computer Basics</b><small>用淺白方式溫習電腦及數碼技能。<br><a href="https://edu.gcfglobal.org/en/computerbasics/" target="_blank" rel="noopener">Open Computer Basics ↗</a></small></div>
+  <div class="resource"><b>Cloudflare Learning Center</b><small>適合 Week 5–6：DNS、HTTP、HTTPS、CDN、網絡安全等概念。<br><a href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener">Open Learning Center ↗</a></small></div>
+  <div class="resource"><b>CISA – Secure Our World</b><small>適合 Week 8：強密碼、MFA、軟件更新及釣魚防範。<br><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener">Open CISA ↗</a></small></div>
+  <div class="resource"><b>CyberChef</b><small>資料編碼及轉換實驗工具；只使用非敏感測試資料。<br><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">Open CyberChef ↗</a></small></div>
+  <div class="resource"><b>diagrams.net</b><small>製作流程圖、網絡圖、系統架構圖。<br><a href="https://www.diagrams.net/" target="_blank" rel="noopener">Open diagrams.net ↗</a></small></div>
+  <div class="resource"><b>Wireshark</b><small>進階網絡封包觀察工具；只在自己擁有或獲授權的網絡中使用。<br><a href="https://www.wireshark.org/" target="_blank" rel="noopener">Open Wireshark ↗</a></small></div>
+ </div>
+ <h3>建議閱讀次序｜Recommended route</h3>
+ <ol><li>先用本網頁理解概念。</li><li>Microsoft Learn 補足電腦及 OS 基礎。</li><li>MDN 了解瀏覽器及 Web 技術。</li><li>Cisco / Cloudflare 補足網絡知識。</li><li>CISA 學習實用網絡安全習慣。</li><li>最後再用 CS50 的課程內容深化 Computer Science 思維。</li></ol>
+</section>
+
+<section class="section">
+ <h2>AI Study Partner Prompt｜AI 自學導師提示詞</h2>
+ <p>你可以把以下提示詞複製到 ChatGPT，要求它逐課教學，而不是一次過給你大量術語。</p>
+ <pre id="prompt" style="white-space:pre-wrap;background:#27243b;color:#f7efff;padding:16px;border-radius:13px">You are my patient bilingual IT foundation tutor. I am an adult beginner studying Stage One: IT Foundation.
+Teach me one lesson at a time in Traditional Chinese and clear English.
+For each concept:
+1. Explain it in plain Traditional Chinese first.
+2. Give the accurate English definition and key vocabulary.
+3. Use a practical everyday analogy.
+4. Give one real-world example involving computers, education, business or finance.
+5. Explain what the concept is NOT, and distinguish similar terms.
+6. Give me one safe hands-on task using Windows or a browser.
+7. Ask me three questions, one at a time. Do not reveal the answer until I try.
+8. Correct misunderstandings kindly and explain why.
+Do not assume I know technical jargon. Prioritize understanding over memorization.</pre>
+ <button class="btn" onclick="copyPrompt()">Copy AI tutor prompt</button><span id="copied" style="margin-left:10px;color:#26775b;font-size:.9rem"></span>
+</section>
+<div class="footer">Stage One · IT Foundation · Bilingual self-study material. Use this as a learning companion, not as a certification syllabus. Verify security-sensitive instructions against official sources before acting.</div>
+</main>
+</div>
+</div>
+<script>
+function toggleAnswer(id){const e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block'}
+function copyPrompt(){const t=document.getElementById('prompt').innerText;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>document.getElementById('copied').textContent='Copied!').catch(()=>fallbackCopy(t))}else{fallbackCopy(t)}}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');document.getElementById('copied').textContent='Copied!'}catch(e){document.getElementById('copied').textContent='Please select and copy the text.'}a.remove()}
+const skills=[...document.querySelectorAll('.skill')];function update(){const n=skills.filter(x=>x.checked).length;document.getElementById('count').textContent=n+' / '+skills.length+' skills checked';document.getElementById('progress').style.width=(n/skills.length*100)+'%'}skills.forEach(x=>x.addEventListener('change',update));update();
+</script>
+</body>
+</html>
