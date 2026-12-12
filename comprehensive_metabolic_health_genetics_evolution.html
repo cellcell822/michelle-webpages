@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Metabolic Health — Genes, Evolution, Body Phenotypes & Modern Life</title>
+<style>
+:root{--ink:#203047;--muted:#607187;--bg:#f3f6fa;--card:#fff;--line:#e1e8f0;--navy:#254765;--blue:#477da8;--teal:#287d76;--gold:#a8752b;--rose:#a85666;--softblue:#edf4fa;--softteal:#eaf5f2;--softgold:#fff5e7;--softrose:#fff0f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{background:linear-gradient(130deg,#172f49,#315d79 60%,#477f88);color:white;padding:76px 24px 64px}.hero-in,.wrap{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:.75rem;font-weight:800;color:#c5dce9}.hero h1{font-size:clamp(2.25rem,5.5vw,4.2rem);line-height:1.08;max-width:980px;margin:17px 0}.hero p{max-width:880px;color:#e3edf3;font-size:1.1rem}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chips span{border:1px solid #ffffff50;border-radius:30px;padding:5px 12px;font-size:.82rem}
+.wrap{padding:30px 20px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:26px}nav{align-self:start;position:sticky;top:14px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;max-height:calc(100vh - 28px);overflow:auto;box-shadow:0 8px 28px #2030470b}nav b{display:block;margin-bottom:9px}nav a{display:block;text-decoration:none;color:var(--muted);font-size:.87rem;padding:5px 0}nav a:hover{color:var(--blue)}main{min-width:0}section{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:clamp(22px,4vw,38px);margin-bottom:22px;box-shadow:0 8px 28px #20304709;scroll-margin-top:16px}
+.kicker{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);font-weight:850}h2{font-size:1.72rem;line-height:1.25;margin:5px 0 15px}h3{font-size:1.12rem;line-height:1.35;margin:21px 0 7px}p{margin:10px 0}.lead{font-size:1.08rem;color:#42566e}.muted,.note{color:var(--muted)}.note{font-size:.87rem}
+.g2,.g3,.g4{display:grid;gap:13px;margin:17px 0}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.tile h3{margin:0 0 7px}.tile p{margin:0;color:var(--muted);font-size:.93rem}.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:20px;margin-bottom:8px}.b{background:var(--softblue);color:var(--blue)}.t{background:var(--softteal);color:var(--teal)}.g{background:var(--softgold);color:var(--gold)}.r{background:var(--softrose);color:var(--rose)}
+.call{padding:15px 18px;border-left:4px solid var(--teal);background:var(--softteal);border-radius:0 12px 12px 0;margin:18px 0}.warn{border-color:var(--gold);background:var(--softgold)}.rosebox{border-color:var(--rose);background:var(--softrose)}
+ul,ol{padding-left:1.3rem}li{margin:6px 0}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:#f0f4f8;color:#354b62}.metric{font-size:1.55rem;font-weight:850;line-height:1.2;color:var(--navy)}.mlabel{font-size:.79rem;color:var(--muted)}.flow{counter-reset:n}.flowitem{position:relative;padding:0 0 17px 48px;margin-left:14px;border-left:2px solid #dce5ed}.flowitem:last-child{border:0}.flowitem:before{counter-increment:n;content:counter(n);position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white;font-weight:800}.equation{background:#f3f7fa;border:1px solid var(--line);border-radius:13px;padding:16px;text-align:center;font-weight:750;color:#31506d;margin:16px 0}.source{font-size:.91rem;margin:10px 0}.source a{color:#2c6e9a;overflow-wrap:anywhere}.two-col{columns:2;column-gap:28px}.two-col li{break-inside:avoid}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:.85rem}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}nav b{grid-column:1/-1}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero{padding:52px 20px}.wrap{padding:18px 11px}.g2,.g3,.g4{grid-template-columns:1fr}section{padding:21px 17px}nav{grid-template-columns:1fr 1fr}.two-col{columns:1}table{font-size:.83rem}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+<div class="eyebrow">A comprehensive learning guide · Biology × Evolution × Lifestyle</div>
+<h1>Human Metabolic Health</h1>
+<p><strong>Genes, evolution, body phenotypes and the modern environment</strong> — understanding why people differ, how the body manages energy, why being thin is not the same as being metabolically healthy, and what supports health across a lifetime.</p>
+<div class="chips"><span>Genetics & epigenetics</span><span>Evolutionary biology</span><span>Insulin & metabolism</span><span>TOFI / FOFI & body types</span><span>Evidence-informed lifestyle</span></div>
+</div></header>
+<div class="wrap">
+<nav><b>Explore the guide</b>
+<a href="#map">1. Big picture</a><a href="#metabolism">2. What is metabolism?</a><a href="#energy">3. Energy balance</a><a href="#genes">4. Genes & inheritance</a><a href="#gene-examples">5. Important genes</a><a href="#evolution">6. Evolution theories</a><a href="#environment">7. Modern mismatch</a><a href="#phenotypes">8. Body phenotypes</a><a href="#tofi">9. TOFI / FOFI</a><a href="#insulin">10. Insulin & metabolic syndrome</a><a href="#assessment">11. How health is assessed</a><a href="#wk">12. WK framework</a><a href="#profile">13. Your profile</a><a href="#lifelong">14. Lifelong health strategy</a><a href="#scientists">15. Key thinkers</a><a href="#references">16. References</a>
+</nav>
+<main>
+<section id="map"><div class="kicker">01 · The big picture</div><h2>Metabolic health is a system, not a body shape</h2>
+<p class="lead">Metabolic health describes how effectively the body obtains, stores, releases and uses energy while maintaining stable internal conditions. It involves far more than body weight or the number on a bathroom scale.</p>
+<div class="equation">Genes + Development + Environment + Behaviour + Time → Metabolic phenotype</div>
+<div class="g3">
+<div class="tile"><span class="tag b">Inherited biology</span><h3>Genes & family traits</h3><p>Appetite, satiety, fat distribution, muscle biology, insulin action and energy expenditure have genetic influences.</p></div>
+<div class="tile"><span class="tag t">Life-course biology</span><h3>Growth & adaptation</h3><p>Early development, ageing, hormones, illness and changes in body composition shape metabolic function.</p></div>
+<div class="tile"><span class="tag g">Daily context</span><h3>Environment & behaviour</h3><p>Food systems, movement, sleep, stress, work, social conditions and technology influence health.</p></div>
+</div>
+<div class="call"><strong>Central principle:</strong> A person's body type is the visible outcome of many interacting systems. “Thin Gene” and “Fat Gene” are oversimplified coaching labels, not two official human genetic categories.</div>
+</section>
+
+<section id="metabolism"><div class="kicker">02 · Core biology</div><h2>What exactly is metabolism?（新陳代謝）</h2>
+<p>Metabolism is the collection of chemical reactions that keep the body alive. It includes breaking down nutrients to release energy and using energy and raw materials to build, repair and maintain tissues.</p>
+<div class="g2">
+<div class="tile"><span class="tag t">Catabolism（分解代謝）</span><h3>Break down</h3><p>Food molecules and stored fuels are broken down. Energy is captured in forms cells can use, especially ATP.</p></div>
+<div class="tile"><span class="tag b">Anabolism（合成代謝）</span><h3>Build and repair</h3><p>The body uses energy to build proteins, muscle, cell membranes, hormones and other structures.</p></div>
+</div>
+<h3>Major organs involved</h3>
+<table><tr><th>Organ / tissue</th><th>Metabolic role</th></tr>
+<tr><td>Brain（大腦）</td><td>Regulates hunger, satiety, reward, temperature, movement and endocrine signals.</td></tr>
+<tr><td>Liver（肝臟）</td><td>Processes nutrients, stores and releases glucose, handles fats and produces important blood proteins.</td></tr>
+<tr><td>Muscle（肌肉）</td><td>Uses glucose and fatty acids; acts as a major site for insulin-stimulated glucose uptake and supports physical function.</td></tr>
+<tr><td>Pancreas（胰臟）</td><td>Releases insulin and glucagon to help regulate blood glucose.</td></tr>
+<tr><td>Adipose tissue（脂肪組織）</td><td>Stores energy and releases signalling molecules; it is an active endocrine organ, not merely passive storage.</td></tr>
+<tr><td>Gut & microbiome（腸道及微生態）</td><td>Digests and absorbs nutrients; gut-derived signals and microbes can influence metabolic processes.</td></tr>
+<tr><td>Thyroid（甲狀腺）</td><td>Thyroid hormones influence metabolic rate, heat production and many tissue functions.</td></tr></table>
+<h3>Four useful dimensions of metabolic health</h3>
+<div class="g4">
+<div class="tile"><h3>Appetite</h3><p>Hunger, fullness, cravings and food reward.</p></div><div class="tile"><h3>Composition</h3><p>Muscle, subcutaneous fat, visceral and ectopic fat.</p></div><div class="tile"><h3>Regulation</h3><p>Glucose, insulin, blood lipids and blood pressure.</p></div><div class="tile"><h3>Energy use</h3><p>Resting needs, movement, exercise and thermogenesis.</p></div>
+</div>
+</section>
+
+<section id="energy"><div class="kicker">03 · Energy physiology</div><h2>How does the body manage energy?</h2>
+<p>The body uses energy continuously. Food energy is not simply “burned” or “stored”; it is allocated among organs, movement, heat production, tissue repair and reserves.</p>
+<div class="equation">Energy balance over time = Energy intake − Energy expenditure</div>
+<p>This equation describes changes in stored energy, but it does not mean body weight is controlled by conscious willpower alone. Appetite, hormones, the nervous system, sleep, food environment and adaptive responses all influence both sides of the equation.</p>
+<div class="g2">
+<div class="tile"><h3>Energy intake</h3><p>Food and drinks, portion size, energy density, eating patterns, appetite, reward and access to food.</p></div>
+<div class="tile"><h3>Energy expenditure</h3><p>Resting metabolic rate, thermic effect of food, planned exercise and non-exercise activity (NEAT).</p></div>
+</div>
+<h3>Components of daily energy expenditure</h3>
+<ul><li><strong>Resting energy expenditure (REE/RMR):</strong> energy needed for basic functions at rest.</li><li><strong>Thermic effect of food (食物熱效應):</strong> energy used to digest, absorb and process nutrients.</li><li><strong>Exercise activity:</strong> planned workouts such as brisk walking, running or resistance training.</li><li><strong>NEAT:</strong> everyday movement such as standing, walking around the home, chores and fidgeting.</li></ul>
+<h3>Why weight-loss plateaus happen</h3>
+<p>As body weight changes, energy needs can change too. Appetite may rise, spontaneous movement may fall, and the body may become more energy-efficient. This adaptive response is often called <strong>adaptive thermogenesis（適應性產熱調節）</strong>. It is one reason that a simple calorie formula cannot perfectly predict an individual's long-term weight trajectory.</p>
+<div class="call warn"><strong>Remember:</strong> metabolism is not a single speed setting. It is a regulated network responding to energy availability, body size, muscle, hormones, temperature, activity and health.</div>
+</section>
+
+<section id="genes"><div class="kicker">04 · Genetics</div><h2>Genes, inheritance and why people differ</h2>
+<p class="lead">Body weight and metabolic traits are generally complex, polygenic traits（多基因性狀）. Many genetic variants contribute, often with small individual effects, while some rare variants have much larger effects.</p>
+<div class="g3"><div class="tile"><h3>Monogenic</h3><p>A rare variant in one gene can have a large effect, often involving severe early-onset appetite or weight regulation disorders.</p></div><div class="tile"><h3>Oligogenic</h3><p>A small number of genes or variants combine to influence a trait.</p></div><div class="tile"><h3>Polygenic</h3><p>Many variants each contribute a small amount to an individual's inherited tendency.</p></div></div>
+<h3>Heritability（遺傳率）: what it does and does not mean</h3>
+<p>Heritability is a population statistic estimating how much variation in a trait, within a particular population and environment, is associated with genetic differences. It does <strong>not</strong> tell you what percentage of one person's weight is “caused by genes”, and it does not mean a trait is fixed or unchangeable.</p>
+<h3>Gene–environment interaction（基因與環境交互作用）</h3>
+<p>The same genetic tendency can lead to different outcomes in different environments. Food availability, sleep, stress, physical activity, childhood development and social conditions can modify how genetic predispositions are expressed.</p>
+<div class="call"><strong>Better mental model:</strong> genes influence probabilities and biological tendencies; they are not a personal destiny or a simple label.</div>
+<h3>Epigenetics（表觀遺傳學）</h3>
+<p>Epigenetic mechanisms influence how genes are switched on or off without changing the DNA sequence itself. Nutrition, stress, development and environmental exposures can influence epigenetic regulation. This is one route through which life experiences can affect biological function, although not every exposure produces a lasting or inherited epigenetic change.</p>
+</section>
+
+<section id="gene-examples"><div class="kicker">05 · Gene examples</div><h2>Important genes and biological pathways</h2>
+<p>These examples illustrate different parts of energy regulation. None can be used alone to diagnose a person's body type.</p>
+<table><tr><th>Gene / pathway</th><th>What it does</th><th>Why it matters</th></tr>
+<tr><td><strong>FTO</strong></td><td>Associated with body-weight variation in large population studies; may influence appetite-related behaviours and energy intake.</td><td>Common variants have modest average effects. They do not determine an individual's weight.</td></tr>
+<tr><td><strong>MC4R</strong></td><td>Part of the hypothalamic melanocortin pathway involved in appetite and energy balance.</td><td>Rare disruptive variants can cause severe early-onset obesity; this is a classic example of a major-effect pathway.</td></tr>
+<tr><td><strong>LEP / LEPR</strong></td><td>Leptin is a hormone produced mainly by fat tissue; LEPR encodes its receptor.</td><td>Signals energy reserves to the brain. Rare defects can cause profound appetite dysregulation.</td></tr>
+<tr><td><strong>POMC</strong></td><td>Encodes a precursor protein processed into signalling molecules including those acting in appetite pathways.</td><td>Rare variants can cause severe early-onset obesity and other endocrine features.</td></tr>
+<tr><td><strong>ALK</strong></td><td>Studied as a candidate pathway in human thinness research.</td><td>Interesting research, but not a routine clinical “thin gene” test and not proof of a universal thinness gene.</td></tr>
+<tr><td><strong>PPARG</strong></td><td>Regulates adipocyte development and lipid metabolism.</td><td>Illustrates how fat-cell biology can affect insulin sensitivity and fat storage.</td></tr>
+</table>
+<div class="call warn"><strong>Do not over-interpret consumer DNA reports.</strong> A common variant such as an FTO marker does not tell you whether you will become obese, whether you are TOFI, or which diet is best for you. Genetic effects are probabilistic and context-dependent.</div>
+</section>
+
+<section id="evolution"><div class="kicker">06 · Evolutionary biology</div><h2>Why might human metabolism be adapted to a different world?</h2>
+<p>Human physiology evolved over a very long period in environments where food supply, physical demands, infection, temperature and reproductive pressures differed greatly from many conditions today. Evolutionary explanations help generate hypotheses, but they are not all equally proven.</p>
+<div class="flow">
+<div class="flowitem"><h3>Thrifty Genotype Hypothesis（節儉基因假說） — James Neel, 1962</h3><p>Proposed that genetic tendencies favouring efficient energy storage might have been advantageous during recurrent food shortages, but could become disadvantageous in modern calorie-rich environments. Influential, intuitive and still debated; a simple universal “thrifty gene” explanation is not established.</p></div>
+<div class="flowitem"><h3>Thrifty Phenotype / DOHaD（節儉表型／健康與疾病發展起源） — Hales & Barker</h3><p>Suggests that early-life conditions, including fetal nutrition and growth, can shape later metabolic physiology. Developmental adaptations may be mismatched if the later environment differs substantially from the environment anticipated during development.</p></div>
+<div class="flowitem"><h3>Evolutionary mismatch（演化失配）</h3><p>Traits shaped in one environment may not function optimally in a radically changed environment. Modern food abundance, sedentary work, artificial light and disrupted sleep can differ from conditions under which human physiology evolved.</p></div>
+<div class="flowitem"><h3>Drifty Gene / Predation Release ideas</h3><p>Alternative evolutionary proposals explore whether relaxed predation pressure or genetic drift contributed to variation in body fatness. These are hypotheses with different levels of evidence, not settled explanations.</p></div>
+</div>
+<div class="call warn"><strong>Scientific caution:</strong> Evolutionary stories can sound persuasive, but plausibility is not proof. Modern research treats obesity and metabolic risk as multifactorial, involving genetics, development, physiology, behaviour and social environment.</div>
+</section>
+
+<section id="environment"><div class="kicker">07 · The modern environment</div><h2>Evolutionary mismatch: ancient biology, modern surroundings</h2>
+<p>Human bodies regulate energy using biological systems that evolved over generations. The environment around those systems has changed rapidly.</p>
+<div class="g2">
+<div class="tile"><span class="tag g">Food environment</span><h3>Constant availability</h3><p>Highly palatable, energy-dense and heavily marketed foods can make it easy to eat beyond physiological needs.</p></div>
+<div class="tile"><span class="tag b">Movement environment</span><h3>Less incidental activity</h3><p>Cars, lifts, screens and desk-based work reduce everyday movement for many people.</p></div>
+<div class="tile"><span class="tag t">Sleep environment</span><h3>Light and irregular schedules</h3><p>Late-night screens, shift work and stress can disrupt sleep timing and appetite regulation.</p></div>
+<div class="tile"><span class="tag r">Stress environment</span><h3>Chronic demands</h3><p>Persistent stress can influence sleep, eating patterns, activity, hormones and health behaviours.</p></div>
+</div>
+<p>These pressures are not simply personal failures. They are features of the environment that interact with human biology. A useful health strategy changes both habits and the conditions that make those habits easier or harder.</p>
+</section>
+
+<section id="phenotypes"><div class="kicker">08 · Body phenotypes</div><h2>There are more than two body types</h2>
+<p>Body phenotype（身體表型）describes observable characteristics produced by genes and environment. These categories are descriptive teaching tools, not fixed medical diagnoses.</p>
+<table><tr><th>Descriptive phenotype</th><th>Possible pattern</th><th>Important caution</th></tr>
+<tr><td><strong>Lean, relatively balanced</strong><br>纖瘦、身體組成相對平衡型</td><td>Lower body mass, reasonable muscle relative to body size, waist and metabolic markers broadly favourable.</td><td>Still requires ordinary health assessment; slimness alone is not proof of health.</td></tr>
+<tr><td><strong>Lean, low-muscle</strong><br>纖瘦、肌肉量偏低型</td><td>Low body weight with limited skeletal muscle or strength.</td><td>May have reduced functional reserve despite looking slim.</td></tr>
+<tr><td><strong>TOFI-like</strong><br>外瘦內脂傾向</td><td>Normal BMI but relatively high visceral or ectopic fat and/or adverse metabolic markers.</td><td>Requires appropriate assessment; not diagnosed by appearance.</td></tr>
+<tr><td><strong>Higher-fat, metabolically favourable</strong><br>體脂較高、代謝指標相對良好</td><td>Higher body fat or BMI while measured glucose, lipids, blood pressure and fitness remain favourable.</td><td>“Metabolically healthy obesity” is not risk-free and may change over time.</td></tr>
+<tr><td><strong>Higher-fat, metabolically at-risk</strong><br>體脂較高、代謝風險較高</td><td>Central adiposity plus one or more adverse metabolic markers.</td><td>Risk depends on the full clinical picture, not weight alone.</td></tr>
+<tr><td><strong>Muscular / athletic</strong><br>肌肉量較高型</td><td>Higher body weight partly due to muscle mass; strength and fitness may be high.</td><td>BMI can overstate adiposity in some muscular individuals.</td></tr>
+</table>
+<div class="call"><strong>Useful language:</strong> “Lean, relatively balanced body composition” is a descriptive phrase, not a formal diagnosis. It is more precise than claiming someone has a proven “Thin Gene”.</div>
+</section>
+
+<section id="tofi"><div class="kicker">09 · Fat distribution</div><h2>TOFI, FOFI and where fat is stored</h2>
+<div class="g2">
+<div class="tile"><span class="tag r">TOFI</span><h3>Thin Outside, Fat Inside</h3><p>A person may have a normal or relatively low BMI but carry relatively high visceral or ectopic fat, sometimes with low muscle mass or adverse metabolic markers.</p></div>
+<div class="tile"><span class="tag t">FOFI</span><h3>Fat Outside, Fit Inside</h3><p>An informal expression for someone with a larger body but relatively favourable metabolic markers or fitness. It is not a formal medical category.</p></div>
+</div>
+<h3>Three locations of body fat</h3>
+<ul><li><strong>Subcutaneous fat（皮下脂肪）:</strong> stored beneath the skin.</li><li><strong>Visceral adipose tissue（內臟脂肪）:</strong> stored around internal abdominal organs; excess levels are associated with cardiometabolic risk.</li><li><strong>Ectopic fat（異位脂肪）:</strong> fat stored in organs or tissues not primarily designed for fat storage, such as liver or muscle.</li></ul>
+<h3>Why fat distribution matters</h3>
+<p>Fat tissue is metabolically active. Its location, capacity to store energy safely, inflammation and signalling behaviour may influence insulin sensitivity and cardiometabolic risk. Two people with the same BMI can therefore have different metabolic profiles.</p>
+<div class="call warn"><strong>TOFI is not diagnosed by a low BMI plus a hunch.</strong> Definitions vary across studies and populations. Clinical markers and, when medically justified, imaging are more informative than appearance or one consumer scale score.</div>
+</section>
+
+<section id="insulin"><div class="kicker">10 · Metabolic regulation</div><h2>Insulin, glucose and metabolic syndrome</h2>
+<h3>Insulin（胰島素）and glucose（葡萄糖）</h3>
+<p>After a meal, carbohydrates are digested into sugars, including glucose. Insulin released by pancreatic beta cells helps regulate blood glucose and supports nutrient storage and use in muscle, liver and fat tissue.</p>
+<div class="equation">Insulin resistance（胰島素阻抗） = body tissues respond less effectively to insulin</div>
+<p>The pancreas may initially compensate by producing more insulin. Over time, if compensation is inadequate, blood glucose can rise. Insulin resistance often coexists with changes in triglycerides, HDL cholesterol, blood pressure and fat distribution.</p>
+<h3>Metabolic syndrome（代謝綜合症）</h3>
+<p>This is a cluster of cardiometabolic risk factors, not a single disease. Commonly used harmonized criteria consider five components, with three or more meeting the relevant threshold supporting the diagnosis:</p>
+<ol><li>Increased waist circumference (population-specific cut-offs).</li><li>Raised triglycerides.</li><li>Low HDL cholesterol.</li><li>Raised blood pressure.</li><li>Raised fasting glucose.</li></ol>
+<p class="note">Exact thresholds and diagnostic systems vary. A clinician interprets the values, medication history, ethnicity-specific waist criteria and overall risk.</p>
+<h3>Other important metabolic conditions</h3>
+<div class="g3"><div class="tile"><h3>Prediabetes / diabetes</h3><p>Impaired glucose regulation and, in diabetes, persistently elevated blood glucose.</p></div><div class="tile"><h3>MASLD</h3><p>Metabolic dysfunction-associated steatotic liver disease; liver fat associated with metabolic risk factors.</p></div><div class="tile"><h3>Dyslipidaemia</h3><p>Unfavourable blood lipid patterns, including elevated LDL or triglycerides and/or low HDL.</p></div></div>
+</section>
+
+<section id="assessment"><div class="kicker">11 · Measuring health</div><h2>How do we assess metabolic health?</h2>
+<p>No single measurement tells the whole story. Combine body measurements, clinical history, laboratory markers, fitness and functional capacity.</p>
+<table><tr><th>Measure</th><th>What it can tell us</th><th>Limitations</th></tr>
+<tr><td>Weight & BMI</td><td>Body size relative to height; useful screening context.</td><td>Cannot distinguish muscle from fat or show fat distribution.</td></tr>
+<tr><td>Waist circumference / waist-to-height ratio</td><td>Central fat distribution and cardiometabolic risk context.</td><td>Technique and population-specific thresholds matter.</td></tr>
+<tr><td>Body-fat percentage (BIA)</td><td>Estimated body-fat proportion.</td><td>Hydration, meals, exercise, menstrual cycle and device equations affect readings.</td></tr>
+<tr><td>Visceral-fat score (consumer scale)</td><td>A device-specific estimate or index.</td><td>Not a direct measurement; not interchangeable with CT/MRI.</td></tr>
+<tr><td>Fasting glucose & HbA1c</td><td>Blood glucose at one time point and average glycaemia over roughly 2–3 months.</td><td>Interpretation depends on clinical context and conditions affecting red blood cells.</td></tr>
+<tr><td>Lipid profile</td><td>Total cholesterol, LDL-C, HDL-C and triglycerides.</td><td>Total cholesterol alone is insufficient for risk assessment.</td></tr>
+<tr><td>Blood pressure</td><td>Cardiovascular risk and vascular load.</td><td>Needs correct technique and often repeated readings.</td></tr>
+<tr><td>Fitness & strength</td><td>Functional reserve, muscle performance and aerobic capacity.</td><td>Use appropriate, repeatable tests rather than appearance alone.</td></tr>
+</table>
+<h3>Why consumer body-composition scales can mislead</h3>
+<p>Bioelectrical impedance analysis (BIA) estimates body composition from electrical properties and prediction equations. Results can vary with hydration, food intake, exercise, skin temperature and device algorithms. CT and MRI can assess visceral fat more directly, but they are not routine screening tests for everyone.</p>
+<div class="call"><strong>Best practice:</strong> compare trends using the same device, under similar conditions, and never let a single score override the clinical picture.</div>
+</section>
+
+<section id="wk"><div class="kicker">12 · Coaching framework review</div><h2>WK’s “Thin Gene / Fat Gene” and “Quit 4”</h2>
+<p>The framework described in this conversation divides people into two broad groups: “Thin Gene” people who naturally remain slim or return to an earlier weight, and “Fat Gene” people who are thought to store more energy and may lose weight quickly on the programme. It also recommends “Quit 4”: bread, milk, beer and fruit, plus starting at 6,000 steps/day and increasing weekly.</p>
+<h3>What may be useful</h3><ul><li>Simple categories can help people understand that weight responses differ.</li><li>Progressive walking goals can encourage regular movement.</li><li>Structured habits can help some people reduce highly processed foods or alcohol.</li></ul>
+<h3>What needs scientific caution</h3><ul><li>These two labels are not validated genetic classifications.</li><li>Weight loss after removing four food categories does not prove a genetic type; total intake, appetite, water and glycogen changes may explain some of the result.</li><li>Whole fruit, whole grains and dairy foods are not automatically unhealthy. Their nutritional value differs from sugary drinks, refined snacks or alcohol.</li><li>A universal step target is not individualized to a person's baseline, disability, pain, age or fitness.</li><li>Weight change alone does not measure muscle, visceral fat or metabolic health.</li></ul>
+<div class="call warn"><strong>Evidence note:</strong> The DIETFITS randomized trial found that a tested genotype pattern did not reliably predict whether participants would lose more weight on a healthy low-fat or healthy low-carbohydrate diet. This does not mean genes never matter; it means simplistic genetic diet matching is not established by that trial.</div>
+<h3>A more balanced interpretation</h3><p>Keep what is useful—consistent activity, dietary quality, awareness of personal response—and replace the rigid binary labels with a multidimensional view of appetite, body composition, metabolic markers and environment.</p>
+</section>
+
+<section id="profile"><div class="kicker">13 · Personal data interpretation</div><h2>Your reported measurements: what can and cannot be concluded</h2>
+<p class="lead">You reported that before joining the programme you were already close to your weight from around 20 years earlier. Your measurements are compatible with a naturally lean phenotype, but they do not prove a specific “Thin Gene” or conclusively rule out TOFI.</p>
+<div class="g3">
+<div class="tile"><div class="metric">163 cm</div><div class="mlabel">Height</div></div>
+<div class="tile"><div class="metric">49.7 kg</div><div class="mlabel">Pre-illness weight (Sep 2026)</div></div>
+<div class="tile"><div class="metric">18.7</div><div class="mlabel">BMI</div></div>
+<div class="tile"><div class="metric">22.8%</div><div class="mlabel">Body-fat estimate</div></div>
+<div class="tile"><div class="metric">67 cm</div><div class="mlabel">Waist circumference</div></div>
+<div class="tile"><div class="metric">2.0</div><div class="mlabel">Device visceral-fat rating</div></div>
+<div class="tile"><div class="metric">4.2</div><div class="mlabel">Fasting glucose (mmol/L)</div></div>
+<div class="tile"><div class="metric">1.3</div><div class="mlabel">C-peptide (unit/reference range not supplied)</div></div>
+<div class="tile"><div class="metric">5.3</div><div class="mlabel">Total cholesterol (mmol/L)</div></div>
+</div>
+<h3>Careful reading</h3><ul>
+<li>Your long-standing slim body size and low-effort weight maintenance are consistent with a <strong>naturally lean tendency</strong>. That is a useful description, not a genetic diagnosis.</li>
+<li>Your reported BMI, waist and body-fat estimate do not obviously suggest excess total body fat. However, BIA estimates are imperfect.</li>
+<li>A visceral-fat rating of 2.0 may be low on your particular device's scale, but it is not a direct scan and cannot by itself exclude visceral or ectopic fat.</li>
+<li>Fasting glucose 4.2 mmol/L is within commonly used normal fasting ranges, assuming a valid fasting sample and appropriate laboratory context. One reading does not provide a complete metabolic assessment.</li>
+<li>Total cholesterol 5.3 mmol/L cannot be fully interpreted without LDL-C, HDL-C, triglycerides and overall cardiovascular risk.</li>
+<li>C-peptide 1.3 cannot be interpreted reliably without units, reference range, fasting status and the accompanying glucose result.</li>
+</ul>
+<div class="call"><strong>Most defensible summary:</strong> “I appear to have a naturally lean body phenotype with the measurements currently available showing no obvious sign of excess total body fat. My precise visceral-fat status and overall metabolic health require a broader clinical assessment.”</div>
+<p class="note">This is an educational interpretation of user-reported measurements, not a medical diagnosis or individualized medical clearance.</p>
+</section>
+
+<section id="lifelong"><div class="kicker">14 · Health across a lifetime</div><h2>How to support metabolic health without chasing thinness</h2>
+<p class="lead">For someone who is already naturally lean, the goal should not automatically be further weight loss. Long-term health is better supported by maintaining muscle, fitness, adequate nutrition, sleep and favourable clinical markers.</p>
+<div class="g2">
+<div class="tile"><span class="tag t">Strength</span><h3>Preserve muscle</h3><p>Regular resistance exercise supports strength, glucose handling, mobility and functional reserve as we age.</p></div>
+<div class="tile"><span class="tag b">Aerobic fitness</span><h3>Move consistently</h3><p>Walking, jogging, cycling, swimming or other enjoyable activity supports cardiovascular and metabolic health.</p></div>
+<div class="tile"><span class="tag g">Nutrition</span><h3>Eat adequately and diversely</h3><p>Prioritize minimally processed foods, vegetables, whole fruit, whole grains, pulses, suitable protein sources and healthy fats.</p></div>
+<div class="tile"><span class="tag r">Recovery</span><h3>Protect sleep and rest</h3><p>Regular sleep and recovery support appetite regulation, learning, mood, training adaptation and daily energy.</p></div>
+</div>
+<h3>Practical pillars</h3>
+<ol><li><strong>Muscle:</strong> include resistance exercise regularly and progress safely.</li><li><strong>Cardiorespiratory fitness:</strong> build sustainable aerobic activity and avoid sudden excessive increases.</li><li><strong>Food quality:</strong> favour adequacy, balance, moderation and diversity rather than unnecessary blanket food bans.</li><li><strong>Sleep:</strong> maintain a consistent sleep routine and address persistent sleep problems.</li><li><strong>Stress and relationships:</strong> support emotional health and sustainable routines.</li><li><strong>Clinical prevention:</strong> monitor blood pressure, glucose/HbA1c and lipid fractions at appropriate intervals.</li></ol>
+<div class="call"><strong>Health is our primary capital.</strong> A strong healthspan is not merely a low body-fat percentage or a youthful appearance; it is the ability to remain capable, energetic, resilient and independent over time.</div>
+</section>
+
+<section id="scientists"><div class="kicker">15 · People and ideas that shaped the field</div><h2>Important researchers and landmark concepts</h2>
+<table><tr><th>Researcher / work</th><th>Contribution</th></tr>
+<tr><td><strong>James V. Neel</strong> (1962)</td><td>Proposed the Thrifty Genotype Hypothesis, stimulating debate about evolutionary selection, energy storage and diabetes susceptibility.</td></tr>
+<tr><td><strong>David Barker</strong> and colleagues</td><td>Pioneered research linking early-life development and fetal growth with adult disease risk; helped shape DOHaD.</td></tr>
+<tr><td><strong>Gerald M. Reaven</strong> (1988)</td><td>Highlighted insulin resistance and the clustering of glucose, lipid and blood-pressure abnormalities; popularized “Syndrome X”, later associated with metabolic syndrome.</td></tr>
+<tr><td><strong>Jeffrey M. Friedman</strong> and colleagues</td><td>Discovery of leptin helped transform understanding of fat tissue as an endocrine signal communicating energy reserves to the brain.</td></tr>
+<tr><td><strong>Douglas Coleman</strong></td><td>Earlier parabiosis research helped lay the groundwork for identifying the leptin signalling system.</td></tr>
+<tr><td><strong>FTO / MC4R genetics researchers</strong></td><td>Genome-wide association and molecular studies revealed common polygenic influences and rare high-impact appetite-regulation pathways.</td></tr>
+</table>
+<p class="note">These names represent selected milestones, not an exhaustive history. Scientific models evolve as evidence improves.</p>
+</section>
+
+<section id="references"><div class="kicker">16 · Further reading</div><h2>Selected scientific sources</h2>
+<p class="note">Sources below support the scientific background. They do not establish the WK labels as clinical categories. Newer reviews may update earlier models; evolutionary hypotheses remain debated.</p>
+<ol>
+<li class="source"><strong>Bonnefond et al. (2026), The genetics of obesity: aetiology, prevention and therapy.</strong> <em>Nature Metabolism.</em> Reviews monogenic, oligogenic and polygenic contributions and precision medicine. <a href="https://www.nature.com/articles/s42255-026-01497-w" target="_blank" rel="noopener">Nature review</a>.</li>
+<li class="source"><strong>Integrating the Thrifty Genotype and Evolutionary Mismatch Hypotheses (2024).</strong> Reviews the original hypothesis, critiques and alternative evolutionary models. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11525211/" target="_blank" rel="noopener">Open-access review</a>.</li>
+<li class="source"><strong>Neel's Thrifty Genotype Hypothesis and its later discussion.</strong> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9512363/" target="_blank" rel="noopener">Do Thrifty Genes Exist? Revisiting Uricase</a>.</li>
+<li class="source"><strong>Developmental origins of metabolic diseases.</strong> Review of fetal development, early-life exposures and adult metabolic risk. <a href="https://journals.physiology.org/doi/10.1152/PHYSREV.00002.2020" target="_blank" rel="noopener">Physiological Reviews</a>.</li>
+<li class="source"><strong>Reaven, G. M. (1988). Role of Insulin Resistance in Human Disease.</strong> <em>Diabetes</em>, 37, 1595–1607. <a href="https://pubmed.ncbi.nlm.nih.gov/3056758/" target="_blank" rel="noopener">PubMed record</a>.</li>
+<li class="source"><strong>DIETFITS randomized clinical trial (JAMA, 2018).</strong> Compared healthy low-fat and low-carbohydrate diets and tested genotype-pattern prediction. <a href="https://jamanetwork.com/journals/jama/fullarticle/2673150" target="_blank" rel="noopener">JAMA article</a>.</li>
+<li class="source"><strong>International Diabetes Federation consensus on metabolic syndrome.</strong> <a href="https://idf.org/media/uploads/2023/05/attachments-30.pdf" target="_blank" rel="noopener">IDF definition and criteria</a>.</li>
+<li class="source"><strong>National Heart, Lung, and Blood Institute (NIH): Metabolic Syndrome Diagnosis.</strong> <a href="https://www.nhlbi.nih.gov/health/metabolic-syndrome/diagnosis" target="_blank" rel="noopener">NHLBI guide</a>.</li>
+<li class="source"><strong>World Health Organization: Healthy Diet (2026).</strong> Guidance on adequacy, balance, moderation, diversity and food quality. <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO fact sheet</a>.</li>
+<li class="source"><strong>Beyond BMI: Mapping evidence relevant to the TOFI phenotype (2026).</strong> Reviews visceral and ectopic fat, imaging and current uncertainty around TOFI definitions. <a href="https://pubmed.ncbi.nlm.nih.gov/43089932/" target="_blank" rel="noopener">PubMed record</a>.</li>
+<li class="source"><strong>BIA and visceral fat assessment.</strong> Discusses the limitations of bioelectrical impedance estimates compared with CT/MRI. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13515074/" target="_blank" rel="noopener">Open-access review</a>.</li>
+</ol>
+<div class="call warn"><strong>Medical note:</strong> This webpage is an educational synthesis, not a diagnostic tool or personal treatment plan. Reference ranges and screening recommendations vary by country, age, sex, ethnicity and clinical history. Discuss individual results with a qualified healthcare professional.</div>
+</section>
+</main></div>
+<footer>Comprehensive educational webpage · English main text with Traditional Chinese key terms · Prepared December 2026 · Responsive layout</footer>
+</body></html>
