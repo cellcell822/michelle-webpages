@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🐶 &lt;em&gt;Animal Words&lt;/em&gt; — P1 English Games</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:linear-gradient(160deg,#fff5f8,#ffe4ee 55%,#e3f2fd);color:#4a2436;min-height:100vh}
+.wrap{max-width:820px;margin:auto;padding:22px 16px 44px;text-align:center}.back{color:#c2185b;font-weight:700;text-decoration:none}
+h1{font-size:clamp(30px,6vw,46px);margin:10px 0 4px}h1 em{color:#d81b60;font-style:normal}.sub{color:#8a5a6e;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.9);border:2px solid #f8bbd0;border-radius:20px;padding:20px 12px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:#f06292}.card .pic{font-size:52px;display:block}.card b{display:block;font-size:20px;margin-top:8px}.card span{color:#8a5a6e;font-size:14px}
+.bigpic{font-size:110px;line-height:1.15}.word{font-size:40px;font-weight:800;letter-spacing:.04em}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;background:#d81b60;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(216,27,96,.3)}
+button.ghost{background:#fff;color:#c2185b;border:2px solid #f48fb1;box-shadow:none}
+.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.choice{font-size:22px;padding:16px 26px;border-radius:18px;background:#fff;color:#4a2436;border:3px solid #f8bbd0;box-shadow:none}
+.choice.right{background:#c8e6c9;border-color:#66bb6a}.choice.wrong{background:#ffcdd2;border-color:#e57373}
+.score{font-size:20px;font-weight:800;color:#c2185b}.msg{font-size:22px;min-height:32px;font-weight:700}
+.panel{background:rgba(255,255,255,.85);border:1px solid #f8bbd0;border-radius:22px;padding:22px 16px}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.tile{width:58px;height:58px;font-size:28px;font-weight:800;border-radius:14px;background:#fff;color:#c2185b;border:3px solid #f48fb1;box-shadow:none;padding:0}
+.tile.used{opacity:.3}.slot{min-width:52px;height:58px;font-size:30px;font-weight:800;border-bottom:4px solid #f48fb1;display:inline-flex;align-items:center;justify-content:center}
+</style></head><body><div class="wrap">
+<a class="back" href="index.html">← Back to English Games</a>
+<h1>🐶 <em>Animal Words</em></h1><p class="sub">What animal is it?</p>
+<div class="panel"><div class="score" id="score">⭐ 0</div>
+<div class="bigpic" id="pic"></div><div class="word" id="word"></div>
+<p><button id="hear">🔊 Listen 聽讀音</button></p>
+<div class="choices" id="choices"></div><div class="msg" id="msg"></div>
+<p><button class="ghost" id="next">Next 下一題 →</button></p></div>
+</div><script>
+function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+var ITEMS=[["🐶", "dog", "I see a dog."], ["🐱", "cat", "I see a cat."], ["🐰", "rabbit", "I see a rabbit."], ["🐘", "elephant", "I see an elephant."], ["🦁", "lion", "I see a lion."], ["🐼", "panda", "I see a panda."], ["🦆", "duck", "I see a duck."], ["🐷", "pig", "I see a pig."], ["🐸", "frog", "I see a frog."], ["🦋", "butterfly", "I see a butterfly."]],MODE="picture",idx=0,score=0,answered=false,order=shuffle(ITEMS.map(function(_,i){return i;}));
+function cur(){return ITEMS[order[idx%order.length]];}
+function show(){answered=false;var it=cur();document.getElementById('msg').textContent='';
+ document.getElementById('pic').textContent=MODE==='listen'?'👂':it[0];
+ document.getElementById('word').textContent=MODE==='listen'?'Listen and choose!':(MODE==='picture'?'What is it?':it[1]);
+ var opts=shuffle([it].concat(shuffle(ITEMS.filter(function(x){return x!==it;})).slice(0,2)));
+ var box=document.getElementById('choices');box.innerHTML='';
+ opts.forEach(function(o){var b=document.createElement('button');b.className='choice';b.textContent=MODE==='word2pic'?o[0]:o[1];
+  b.onclick=function(){if(answered)return;answered=true;
+   if(o===it){b.classList.add('right');score++;document.getElementById('msg').textContent='🎉 Great job! '+it[2];speak(it[2]);}
+   else{b.classList.add('wrong');document.getElementById('msg').textContent='Try again! It is '+it[1]+'.';speak('It is '+it[1]);}
+   document.getElementById('score').textContent='⭐ '+score;};
+  box.appendChild(b);});
+ if(MODE==='listen')setTimeout(function(){speak(it[1]);},350);
+}
+document.getElementById('hear').onclick=function(){var it=cur();speak(MODE==='listen'?it[1]:it[2]);};
+document.getElementById('next').onclick=function(){idx++;show();};
+show();
+</script></body></html>
