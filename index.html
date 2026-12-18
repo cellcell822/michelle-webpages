@@ -279,17 +279,17 @@
         <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule r"></span></div>
         <p class="kicker">Michelle's Collection</p>
         <h1>Every webpage,<br /><em>in one place.</em></h1>
-        <p class="lede">All <strong>50 pages</strong> gathered into a single, tidy index — your own pages on AI, health and life first, then the study pages made with love for your daughters. Search, filter, and tap any page to open it.</p>
+        <p class="lede">All <strong>51 pages</strong> gathered into a single, tidy index — your own pages on AI, health, judgement and life first, then the study pages made with love for your daughters. Search, filter, and tap any page to open it.</p>
         <div class="links" aria-label="Michelle's channels">
           <a class="primary" href="https://www.youtube.com/@cellmindlab" target="_blank" rel="noopener">▶ Cell's Mind Lab · YouTube</a>
           <a href="https://cellcellpositivelife.blogspot.com/" target="_blank" rel="noopener">✎ 細胞看世界 · My Blog</a>
         </div>
         <div class="stats" aria-label="Collection summary">
-          <div class="stat"><b>50</b><span>pages in total</span></div>
-          <div class="stat"><b>13</b><span>Michelle's own</span></div>
+          <div class="stat"><b>51</b><span>pages in total</span></div>
+          <div class="stat"><b>14</b><span>Michelle's own</span></div>
           <div class="stat"><b>37</b><span>for my daughters</span></div>
           <div class="stat"><b>39</b><span>Google Sites</span></div>
-          <div class="stat"><b>11</b><span>saved pages</span></div>
+          <div class="stat"><b>12</b><span>saved pages</span></div>
         </div>
       </header>
 
@@ -299,7 +299,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
             <input id="q" type="search" placeholder="Search titles — try “dictation”, “DSE”, “Stage Two”…" autocomplete="off" />
           </label>
-          <span class="count-note" id="countNote">50 pages</span>
+          <span class="count-note" id="countNote">51 pages</span>
         </div>
         <div class="seg" role="group" aria-label="Filter by whose pages">
           <button type="button" data-aud="all" aria-pressed="true">Everyone</button>
@@ -328,6 +328,7 @@
         gs:      { label: "General Studies 常識", color: "var(--gsgold)", soft: "var(--gsgold-soft)" },
         ai:      { label: "AI & Computer Science", color: "var(--violet)", soft: "var(--violet-soft)" },
         health:  { label: "Health", color: "var(--sage)", soft: "var(--sage-soft)" },
+        judgement: { label: "Judgement Course", color: "var(--rose)", soft: "var(--rose-soft)" },
         life:    { label: "Life & Other", color: "var(--terra)", soft: "var(--terra-soft)" }
       };
 
@@ -389,6 +390,9 @@
         { t: "Human Metabolic Health — Genes, Evolution & Modern Life", d: "Genes, evolution, body phenotypes and modern life", u: "comprehensive_metabolic_health_genetics_evolution.html", aud: "michelle", sub: "health", type: "file" },
         { t: "Health Season One — Lessons 1–12 (Comprehensive Update)", d: "健康課程第一季 · comprehensive bilingual handbook on metabolic, heart, brain and digestive health", u: "Health_Season_One_Lessons_1-12_Comprehensive_Bilingual_Update.html", aud: "michelle", sub: "health", type: "file" },
 
+        /* ----- Michelle · Judgement Course ----- */
+        { t: "Judgement Course — Revision Index (Season 2, Lessons 27–37)", d: "判斷力課程溫習索引 · 11 bilingual lesson pages so far, more to come", u: "judgement/index.html", aud: "michelle", sub: "judgement", type: "file" },
+
         /* ----- Michelle · Life & Other ----- */
         { t: "My Rich Life — Ends · Ways · Means", d: "Six pillars: ends, ways and means", u: "my_rich_life_six_pillars_ends_ways_means.html", aud: "michelle", sub: "life", type: "file" },
         { t: "Addiction", d: "Google Sites page", u: "https://sites.google.com/view/cellcellworldaddiction/home", aud: "michelle", sub: "life", type: "site" },
@@ -400,7 +404,7 @@
         { key: "michelle", who: "Her Own Shelf", title: "Michelle's own", sub: "Your own learning and life pages" },
         { key: "daughters", who: "The Study Library", title: "For my daughters", sub: "Study pages — school subjects, dictation revision and reading" }
       ];
-      var ORDER = { daughters: ["chinese", "english", "gs"], michelle: ["ai", "health", "life"] };
+      var ORDER = { daughters: ["chinese", "english", "gs"], michelle: ["ai", "health", "judgement", "life"] };
 
       var state = { q: "", aud: "all", sub: "all" };
       var main = document.getElementById("main");

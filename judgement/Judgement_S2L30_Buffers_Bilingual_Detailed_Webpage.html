@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judgement S2L30 | Buffers: The Capacity to Survive and Explore</title>
+<style>
+:root{--pink:#d65f91;--pink2:#f8dce8;--rose:#fff4f8;--ink:#302633;--muted:#6f6470;--line:#ead9e2;--purple:#8064a5;--blue:#527d91;--gold:#a87935;--green:#527d69;--red:#b64f62}
+*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:54px 22px 44px;background:linear-gradient(135deg,#fce5ee,#f6eafa 60%,#edf5f8);text-align:center}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:#97506f;font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;max-width:920px;margin:14px auto}
+header p{max-width:840px;margin:14px auto;color:#665767;font-size:1.06rem}
+nav{position:sticky;top:0;z-index:5;background:#fffafcdd;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;overflow:auto}
+nav a{white-space:nowrap;text-decoration:none;color:#7b4a63;font-size:.85rem;font-weight:700;padding:7px 11px;border-radius:20px;background:#fff0f5}
+.wrap{max-width:1060px;margin:auto;padding:28px 20px 70px}
+h2{font-size:1.65rem;line-height:1.25;margin:44px 0 12px}
+h3{font-size:1.16rem;margin:22px 0 8px}
+p{margin:9px 0}.lead{font-size:1.08rem;color:#544653}
+.zh{color:#6c4b5c;background:#fff4f8;border-left:3px solid #e6a4bf;padding:9px 13px;border-radius:0 10px 10px 0;margin:9px 0}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 5px 20px #6c3a5010}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}
+.tile h3{margin-top:0}
+.tag{display:inline-block;border-radius:20px;background:#f8e5ed;color:#8a4565;font-size:.78rem;font-weight:800;padding:3px 10px;margin-bottom:8px}
+.callout{border-radius:16px;padding:18px 20px;background:#f7edf9;border:1px solid #e8d8ed;margin:18px 0}
+.callout.pink{background:#fff0f5;border-color:#f2d3e0}.callout.blue{background:#eff6f8;border-color:#d6e7ed}.callout.warn{background:#fff2ed;border-color:#f1cfc2}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:18px 0}
+.flow span{padding:11px 14px;border-radius:12px;background:white;border:1px solid var(--line);font-weight:700;text-align:center}
+.arrow{color:var(--pink);font-weight:900;font-size:1.2rem}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:white;border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f9eaf0;color:#70475b}
+.small{font-size:.9rem;color:var(--muted)}
+ul,ol{padding-left:22px}li{margin:6px 0}strong{color:#55394b}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;color:#78435c}
+button{border:0;background:var(--pink);color:white;padding:11px 18px;border-radius:24px;font-weight:800;cursor:pointer;font-size:1rem}
+.quiz-q{padding:16px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:white}
+.quiz-q label{display:block;margin:7px 0;cursor:pointer}
+#result{font-weight:800;margin:14px 0}
+.metric{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:900;color:#a54d75;line-height:1.2}
+.bar{height:15px;background:#f4e8ed;border-radius:20px;overflow:hidden;margin:8px 0}
+.bar>span{display:block;height:100%;background:#d8759f}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:.88rem}
+@media(max-width:650px){.wrap{padding:18px 14px 50px}header{padding:40px 18px 32px}th,td{padding:9px;font-size:.9rem}.card{padding:16px}}
+@media print{nav,button{display:none}body{background:white}.card,.tile{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Judgement Course · Season 2 · Lesson 30</div>
+ <h1>Buffers</h1>
+ <p><strong>緩衝：不即時崩潰，不代表沒有代價</strong></p>
+ <p>Why do we need reserves, how can they protect survival, and why can repeated success make us dangerously overconfident?</p>
+ <p>為甚麼我們需要緩衝？它如何保護生存？為甚麼反覆成功反而可能令人過度自信？</p>
+</header>
+<nav>
+<a href="#meaning">Meaning</a><a href="#survive">Survive</a><a href="#explore">Explore</a><a href="#illusion">Illusion</a><a href="#relationships">Relationships</a><a href="#risk">Risk</a><a href="#future">Future</a><a href="#framework">Framework</a><a href="#quiz">Quiz</a>
+</nav>
+<main class="wrap">
+<section id="meaning">
+<h2>1. What is a buffer?｜甚麼是緩衝？</h2>
+<p class="lead">A buffer is reserve capacity beyond what we need for immediate, everyday requirements. It gives us resources, time and flexibility when reality turns out differently from what we expected.</p>
+<p class="zh">緩衝是指：除了應付眼前日常需要以外，我們仍然保留的額外能力和資源。當現實與預期不同時，這些後備資源可以提供時間、彈性和應變空間。</p>
+<div class="card">
+<h3>A simple example｜簡單例子：帶傘上學</h3>
+<p>You check the weather and it looks sunny. You bring a small umbrella anyway. If it rains, you can still walk home without getting completely soaked. The umbrella is a buffer against an uncertain event.</p>
+<p class="zh">你看天氣預報，天色似乎晴朗，但仍然帶了一把小雨傘。如果突然下雨，你便不會完全淋濕。雨傘就是面對不確定情況的一種緩衝。</p>
+<p>Having an umbrella does not mean it will rain. It means you have an extra option if the unexpected happens.</p>
+<p class="zh">帶傘不代表一定會下雨，而是代表意外發生時，你多了一個選擇。</p>
+</div>
+<div class="callout pink"><strong>Central principle｜核心原則</strong><br>No immediate breakdown does not mean no cost. Repeatedly using a buffer without enough recovery gradually weakens resilience. Surviving in the past does not guarantee survival in the future.<br><span class="zh">沒有即時崩潰，不代表沒有代價。若不斷消耗緩衝，卻沒有足夠恢復，韌性便會逐漸減弱。過去能夠生存，不代表未來一定能夠生存。</span></div>
+<h3>Why does a buffer exist?｜為甚麼緩衝會存在？</h3>
+<p>Survival takes place in an environment that is always changing. Resources, conditions, opportunities and threats are never completely predictable.</p>
+<p class="zh">生存發生在不斷變化的環境之中。資源、條件、機會和威脅，都不可能完全預測。</p>
+<p>We face three gaps that cannot be eliminated:</p>
+<div class="grid">
+<div class="tile"><h3>Information Gap<br>資訊差距</h3><p>We do not know everything about the present or what is happening around us.</p><p class="zh">我們不可能知道現時所有事情，也不可能掌握周圍環境的全部資訊。</p></div>
+<div class="tile"><h3>Bounded Rationality Gap<br>有限理性差距</h3><p>Our time, attention, memory and thinking ability are limited. Even with information, we cannot calculate everything perfectly.</p><p class="zh">我們的時間、注意力、記憶和思考能力有限。即使有資訊，也無法完美計算所有事情。</p></div>
+<div class="tile"><h3>Primary Capital Gap<br>基本資本差距</h3><p>Our capacity and resources are limited and can be damaged, depleted or interrupted.</p><p class="zh">我們的基本能力和資源有限，而且可能受損、耗盡或中斷。</p></div>
+</div>
+<p>Because these gaps cannot be fully removed, we cannot perfectly calculate or prepare for every possible future outcome. A buffer is one way to live with that uncertainty.</p>
+<p class="zh">由於這些差距無法完全消除，我們不可能預先完美計算或準備所有未來結果。緩衝就是幫助我們面對不確定性的方法之一。</p>
+</section>
+
+<section id="survive">
+<h2>2. Buffer function one: Survive an adverse environment｜緩衝功能一：在惡劣環境中繼續生存</h2>
+<p>When the environment deteriorates, our current resources may become insufficient. A buffer lets us temporarily draw on reserves, maintain essential functions and gain time to recover.</p>
+<p class="zh">當環境轉差，眼前資源可能不足。緩衝讓我們暫時動用後備資源，維持必要運作，並爭取恢復的時間。</p>
+<div class="flow"><span>Environment worsens<br>環境轉差</span><b class="arrow">→</b><span>Current resources insufficient<br>現有資源不足</span><b class="arrow">→</b><span>Use buffer temporarily<br>暫時動用緩衝</span><b class="arrow">→</b><span>Maintain essentials<br>維持必要功能</span><b class="arrow">→</b><span>Recover / adapt<br>恢復／適應</span></div>
+<h3>Buffers in different areas｜不同範疇的緩衝</h3>
+<div class="grid">
+<div class="tile"><span class="tag">Health 健康</span><h3>Physical resilience</h3><p>Physical fitness, recovery capacity and good health habits can help a person withstand temporary stress or illness.</p><p class="zh">體能、恢復能力和良好健康習慣，有助我們承受短期壓力或疾病。</p><p class="small">Example: a person who usually sleeps adequately may cope better with one unusually busy day.</p></div>
+<div class="tile"><span class="tag">Relationships 人際關係</span><h3>Goodwill and trust</h3><p>Mutual goodwill and trust can help a relationship survive a difficult period or misunderstanding.</p><p class="zh">互相善意和信任，可以幫助一段關係渡過困難時期或誤會。</p><p class="small">Example: friends who have supported each other can talk through one disagreement.</p></div>
+<div class="tile"><span class="tag">Player 個人／參與者</span><h3>Financial reserves</h3><p>Savings can support essential spending when income is interrupted.</p><p class="zh">當收入中斷時，儲蓄可以支付基本生活開支。</p><p class="small">Example: an emergency fund helps pay rent and food costs while finding new work.</p></div>
+<div class="tile"><span class="tag">Beta 企業／經濟單位</span><h3>Liquidity and operating reserves</h3><p>Cash, available credit and spare operating capacity can help a business keep producing during disruptions.</p><p class="zh">現金、可用信貸和額外營運能力，可以幫助企業在中斷期間維持生產。</p><p class="small">Example: a shop keeps enough cash to pay suppliers during a temporary sales decline.</p></div>
+</div>
+<div class="callout blue"><strong>What does the buffer protect us from?｜緩衝保護甚麼？</strong><br>It reduces the probability of being forced into an irreversible failure. It does not guarantee success, and it is never unlimited. Buffers are finite and may need to be replenished.<br><span class="zh">緩衝可以降低我們被迫走向不可逆轉失敗的機會。但它不保證成功，也不是無限的。緩衝有上限，而且需要補充。</span></div>
+<h3>Why repeated use without recovery is dangerous｜只消耗、不恢復，為甚麼危險？</h3>
+<p>Imagine using your emergency savings every month but never rebuilding them. You may manage today’s bills, but the next emergency becomes harder to handle. The same logic applies to health, trust and business capacity.</p>
+<p class="zh">想像你每個月都動用應急儲蓄，卻從來沒有補回去。你可能仍然付得起今天的帳單，但下一次緊急情況就更難應付。健康、信任和企業營運能力亦是同一道理。</p>
+</section>
+
+<section id="explore">
+<h2>3. Buffer function two: Explore an unknown future｜緩衝功能二：探索未知的未來</h2>
+<p>Survival is not only about enduring a difficult day. Tomorrow may bring opportunities and threats that we cannot yet identify. Without spare resources, time and capacity, exploration becomes difficult.</p>
+<p class="zh">生存不只是捱過今天的困難。明天可能出現我們目前還未能辨認的機會和威脅。如果沒有多餘資源、時間和能力，探索便會變得困難。</p>
+<div class="grid">
+<div class="tile"><h3>Health｜健康</h3><p>Better physical and mental capacity supports learning, reflection and adaptation.</p><p class="zh">較好的身心能力，讓我們有空間學習、反思和適應。</p></div>
+<div class="tile"><h3>Relationships｜人際關係</h3><p>Supportive relationships and diverse connections can expose us to new knowledge, perspectives and possibilities.</p><p class="zh">支持性關係和多元連繫，可以讓我們接觸新知識、新觀點和新可能。</p></div>
+<div class="tile"><h3>Beta｜企業</h3><p>Retained Survival Surplus can support experiments, new capabilities and unfamiliar technologies.</p><p class="zh">保留的生存剩餘，可以支持實驗、建立新能力和嘗試陌生科技。</p></div>
+</div>
+<h3>Exploration creates possibilities｜探索創造可能性</h3>
+<div class="flow"><span>Buffer<br>緩衝</span><b class="arrow">→</b><span>Exploration<br>探索</span><b class="arrow">→</b><span>New knowledge & skills<br>新知識與能力</span><b class="arrow">→</b><span>Stepping stones<br>踏腳石</span><b class="arrow">→</b><span>New survival opportunities<br>新的生存機會</span></div>
+<p>Exploration can reveal possibilities that could not have been predicted in advance. Some useful stepping stones may initially look unrelated to today’s goals.</p>
+<p class="zh">探索可以發現一些事前無法預測的可能性。有些有用的踏腳石，起初看來可能與今天的目標毫無關係。</p>
+<div class="card">
+<h3>Example｜例子：學習一項看似無關的技能</h3>
+<p>A small bakery learns basic data analysis to understand customer orders. At first, this seems unrelated to baking. Later, the skill helps the bakery reduce waste, plan stock and discover a new delivery service.</p>
+<p class="zh">一間小麵包店學習基本數據分析，了解顧客訂單。起初，這似乎與烘焙無關。後來，這項技能幫助麵包店減少浪費、安排存貨，甚至發現新的送貨服務。</p>
+<p>The learning time and spare capacity were the buffer that made this exploration possible.</p>
+<p class="zh">當初保留的學習時間和額外能力，就是令這次探索得以發生的緩衝。</p>
+</div>
+</section>
+
+<section id="illusion">
+<h2>4. Why people without buffer awareness eventually fail｜為甚麼缺乏緩衝意識的人，最終可能失敗？</h2>
+<p>Health and relationships contain valuable buffers that are often invisible. If we do not understand them, we may mistake their tolerance for unlimited capacity.</p>
+<p class="zh">健康和人際關係都包含有價值、但往往看不見的緩衝。如果我們不理解它們，便可能把暫時承受得住，誤以為它們有無限容量。</p>
+<div class="grid">
+<div class="tile"><h3>Health｜健康</h3><p>No immediate illness or breakdown may create false confidence. But the body may still be accumulating strain or losing recovery capacity.</p><p class="zh">沒有即時生病或崩潰，可能令人產生錯誤信心。但身體仍可能正在累積負擔，或逐漸失去恢復能力。</p></div>
+<div class="tile"><h3>Relationships｜人際關係</h3><p>Someone continuing to tolerate a behaviour does not necessarily mean they accept it or are unharmed by it.</p><p class="zh">一個人繼續忍受某種行為，不代表他接受這種行為，也不代表他沒有受到傷害。</p></div>
+</div>
+<div class="callout warn"><strong>Important｜重要提醒</strong><br>“Nothing bad has happened yet” is not proof that the behaviour is safe. It may simply mean the buffer has not been exhausted.<br><span class="zh">「到目前為止沒有出事」並不能證明行為安全。它可能只代表緩衝尚未耗盡。</span></div>
+
+<h3>4.1 The illusion of competence｜能力錯覺：說得好，不等於做得好</h3>
+<p>Some people can explain good judgement beautifully, yet repeatedly demonstrate poor judgement in their own lives. Why?</p>
+<p class="zh">有些人能夠把良好判斷的原則說得非常漂亮，但在自己的生活中，卻反覆作出不理想的判斷。為甚麼？</p>
+<ul>
+<li><strong>Fluency feels like mastery.</strong> The brain may mistake being able to explain an idea smoothly for genuinely being able to apply it.<br><span class="zh">流暢表達令人感覺自己已經掌握。大腦可能把「說得流利」誤當成「真正懂得實踐」。</span></li>
+<li><strong>Repetition reinforces confidence.</strong> Repeatedly saying the correct principles can strengthen the feeling of understanding, even if behaviour has not changed.<br><span class="zh">反覆說出正確原則，會加強理解和能力的感覺，即使實際行為沒有改變。</span></li>
+<li><strong>Social rewards amplify the illusion.</strong> Agreement, praise and recognition from others can make the person feel even more competent.<br><span class="zh">別人的認同、讚賞和肯定，可能進一步加強這種能力錯覺。</span></li>
+</ul>
+<div class="flow"><span>Verbal fluency<br>表達流暢</span><b class="arrow">→</b><span>Perceived competence<br>感覺有能力</span><b class="arrow">→</b><span>False confidence<br>錯誤自信</span><b class="arrow">→</b><span>Less self-examination<br>減少自我檢視</span><b class="arrow">→</b><span>Repeated behaviour failure<br>反覆行為失誤</span></div>
+<p><strong>Execution</strong> means behaving appropriately when real pressure, inconvenience, temptation or conflict appears. It requires self-awareness, not just impressive language.</p>
+<p class="zh"><strong>執行</strong>是指當真正的壓力、不方便、誘惑或衝突出現時，仍然能作出合適行為。這需要自我覺察，而不只是動聽說話。</p>
+</section>
+
+<section id="relationships">
+<h2>5. How real relationships are built｜真實關係如何建立？</h2>
+<p>Modern technology makes casual connections easier than ever. We can add contacts, follow accounts and exchange messages quickly. But frequent interaction does not automatically create deep relationships or accumulated trust.</p>
+<p class="zh">現代科技令建立表面連繫比以往容易得多。我們可以快速新增聯絡人、追蹤帳戶和交換訊息。但互動頻繁，不代表自然形成深厚關係或累積信任。</p>
+<table><thead><tr><th>Looks like connection｜看似有連繫</th><th>Builds real relationship｜建立真實關係</th></tr></thead><tbody>
+<tr><td>Many followers and likes.<br>很多追蹤者和讚好。</td><td>Repeated, meaningful interactions over time.<br>長時間反覆而有意義的互動。</td></tr>
+<tr><td>Speaking beautifully about kindness and respect.<br>把善良和尊重說得很動聽。</td><td>Practising kindness and respect when it is inconvenient.<br>即使不方便，仍真正實踐善良和尊重。</td></tr>
+<tr><td>Frequent casual messages.<br>頻繁的表面訊息。</td><td>Showing up, listening, keeping promises and sharing responsibility.<br>願意出現、聆聽、守承諾和共同承擔。</td></tr>
+</tbody></table>
+<h3>People come together for different purposes｜人們因不同目的而走在一起</h3>
+<div class="grid">
+<div class="tile"><h3>Study and learning<br>學習</h3><p>Exchange ideas, practise and grow together.<br><span class="zh">交流想法、互相練習和共同成長。</span></p></div>
+<div class="tile"><h3>Mutual support<br>互相支持</h3><p>Help each other through difficult times.<br><span class="zh">在困難時互相幫忙。</span></p></div>
+<div class="tile"><h3>Shared activities<br>共同活動</h3><p>Build memories through doing things together.<br><span class="zh">透過共同活動建立回憶。</span></p></div>
+<div class="tile"><h3>Companionship<br>陪伴</h3><p>Enjoy ordinary moments and feel connected.<br><span class="zh">享受平凡時刻，感受到彼此連繫。</span></p></div>
+</div>
+<p>The quality and consistency of interaction matter more than the number of interactions alone.</p>
+<p class="zh">互動的質素和持續性，比單純計算互動次數更重要。</p>
+<h3>First reaction, first takeaway, title suggestion｜第一反應、第一印象與標題</h3>
+<p>When meeting someone or seeing a post, our first reaction can be shaped by appearance, confidence, status or a catchy title. Treat that first impression as a starting hypothesis—not a final judgement.</p>
+<p class="zh">當我們初次認識一個人或看到一則貼文，第一反應可能受外表、自信、地位或吸引人的標題影響。應把第一印象當作初步假設，而不是最終判斷。</p>
+<p>Give behaviour time to provide evidence. Does the person act consistently? Do they keep promises? Do their actions match their words?</p>
+<p class="zh">給予行為時間，讓它提供證據。這個人是否言行一致？是否守承諾？行動是否符合說話？</p>
+</section>
+
+<section id="risk">
+<h2>6. Repeated risk-taking｜反覆冒險：一次沒有出事，不代表下一次安全</h2>
+<p>Imagine crossing a road against a red light many times without being hit. Each successful crossing may reinforce the belief that the behaviour is safe. But the danger has not disappeared; the person has simply not suffered the consequence yet.</p>
+<p class="zh">想像一個人多次在紅燈時過馬路，卻一直沒有被車撞到。每次成功過馬路，都可能令他更相信這種行為安全。但危險並沒有消失，只是他暫時未承受後果。</p>
+<div class="callout pink"><strong>Past survival ≠ future safety｜過去生存不等於未來安全</strong><br>Repeatedly escaping a bad outcome can train us to underestimate risk, especially when the consequences are rare but severe.<br><span class="zh">反覆避過壞結果，可能令我們低估風險，尤其當嚴重後果不常發生，但一旦發生便非常巨大。</span></div>
+<h3>6.1 Financial-risk example｜金融風險例子</h3>
+<p>Assume, purely for illustration, that every transaction has a 90% chance of success and a 10% chance of catastrophic failure. Assume the outcomes are independent and any one catastrophic event wipes out the entire account.</p>
+<p class="zh">以下純粹是數學示例：假設每次交易有 90% 成功機會，以及 10% 發生災難性失敗的機會。再假設每次結果互相獨立，而且任何一次災難性事件都會令整個帳戶歸零。</p>
+<div class="card">
+<h3>One transaction｜一次交易</h3>
+<div class="grid">
+<div><div class="metric">90%</div><strong>Chance of no catastrophic failure</strong><p class="zh">沒有發生災難性失敗的機會</p></div>
+<div><div class="metric">10%</div><strong>Chance of catastrophic failure</strong><p class="zh">發生災難性失敗的機會</p></div>
+</div>
+<h3>Repeat ten independent transactions｜獨立重複十次交易</h3>
+<p>The probability of avoiding catastrophe in all ten transactions is:</p>
+<p class="zh">十次交易全部避過災難性失敗的機率是：</p>
+<div class="metric">0.9<sup>10</sup> ≈ 34.9%</div>
+<div class="bar"><span style="width:34.9%"></span></div>
+<p>The probability of at least one catastrophic failure is:</p>
+<p class="zh">至少發生一次災難性失敗的機率是：</p>
+<div class="metric" style="color:#b64f62">1 − 0.9<sup>10</sup> ≈ 65.1%</div>
+<div class="bar"><span style="width:65.1%;background:#c66a79"></span></div>
+<div class="callout warn"><strong>Mathematical correction｜數學更正</strong><br>The 65.1% figure is the probability of at least one catastrophic failure—not the probability of surviving all ten. The probability of surviving all ten is about 34.9%.<br><span class="zh">65.1% 是「至少發生一次災難性失敗」的機率，不是「十次全部生存」的機率。十次全部避過失敗的機率約為 34.9%。</span></div>
+<p class="small">This is a simplified probability illustration, not a forecast for real investments. Real transactions may not be independent, probabilities can change, and losses are not always all-or-nothing.</p>
+<p class="zh small">這只是簡化的機率示例，並非真實投資預測。現實交易未必互相獨立，機率亦會改變，損失也不一定是全有或全無。</p>
+</div>
+<h3>6.2 Why reference points can make it worse｜參照點可能令情況更差</h3>
+<p>If someone uses their past winning streak as the reference point, they may think “I have done this ten times and won, so I must be good at it.” They may ignore the possibility that the environment was favourable or that luck played a large role.</p>
+<p class="zh">如果一個人把過去連續獲勝當作參照點，便可能認為：「我已經成功十次，所以我一定很有能力。」他可能忽略當時環境其實有利，或運氣佔了很大部分。</p>
+<p>A better reference is not simply “How many times did I win?” Ask: “What was the risk each time? What could I have lost? Were the conditions unusually favourable? Could the next situation be different?”</p>
+<p class="zh">更好的參照方式，不只是問「我贏過多少次？」而是問：「每次承受了甚麼風險？可能損失甚麼？當時環境是否特別有利？下一次情況會否不同？」</p>
+</section>
+
+<section id="speculation">
+<h2>7. Financial speculation and the success trap｜金融投機與成功陷阱</h2>
+<p>Financial markets are dynamic. Probabilities, liquidity and the severity of losses can change sharply. A rising market, positive sentiment and abundant liquidity can make short-term gains feel increasingly easy.</p>
+<p class="zh">金融市場不斷變化。風險機率、流動性和損失嚴重程度，都可能急劇改變。當市場上升、情緒樂觀、流動性充裕時，短期獲利可能令人覺得愈來愈容易。</p>
+<div class="flow"><span>Rising prices<br>價格上升</span><b class="arrow">+</b><span>Positive sentiment<br>樂觀情緒</span><b class="arrow">+</b><span>Abundant liquidity<br>流動性充裕</span><b class="arrow">→</b><span>Easy gains feel normal<br>容易獲利變成常態感</span></div>
+<p>Speculators may mistake favourable market conditions for superior judgement. Repeated success increases confidence, which may lead to larger positions and more leverage.</p>
+<p class="zh">投機者可能把有利的市場環境，誤當成自己判斷能力特別高。反覆成功會增加信心，繼而可能令倉位變大、槓桿增加。</p>
+<div class="flow"><span>Repeated gains<br>反覆獲利</span><b class="arrow">→</b><span>Increasing confidence<br>信心上升</span><b class="arrow">→</b><span>Larger positions<br>更大倉位</span><b class="arrow">→</b><span>More leverage<br>更多槓桿</span><b class="arrow">→</b><span>Greater exposure<br>更大風險曝險</span></div>
+<p>Many other market participants may be doing something similar. When many players build exposure at the same time, the system can become more fragile. Collective leverage has limits. If the economic environment changes—such as tighter liquidity, falling asset prices or a change in the course’s “2nd Gravity”—losses can reinforce one another.</p>
+<p class="zh">市場上可能有很多其他參與者也在做類似的事。當很多人同時增加風險曝險，整個系統便可能變得更脆弱。集體槓桿有其極限。若經濟環境改變，例如流動性收緊、資產價格下跌，或課程所說的「第二重力」改變，損失便可能互相加強。</p>
+<div class="callout warn"><strong>The deeper danger｜更深層的危險</strong><br>The danger is not only underestimating the probability of failure. Repeated success can change our behaviour: we take larger risks, increase exposure and make the eventual failure more severe.<br><span class="zh">危險不只是低估失敗機率。反覆成功本身可能改變我們的行為：承擔更大風險、增加曝險，令最終失敗的後果更加嚴重。</span></div>
+<p><strong>Minimise avoidable mistakes first.</strong> In a long game, protecting the ability to continue matters more than proving that we are right in every round.</p>
+<p class="zh"><strong>先減少可以避免的錯誤。</strong>在長期競賽中，保留繼續參與的能力，比每一回合都證明自己正確更重要。</p>
+</section>
+
+<section id="future">
+<h2>8. Survival requires more than following a plan｜生存不只是照着計劃走</h2>
+<p>We cannot perfectly estimate probability, consequences, full cost or uncertainty. Therefore, we cannot expect to identify every future opportunity or threat through advance calculation.</p>
+<p class="zh">我們無法完美估算機率、後果、全部成本和不確定性。因此，不能期望單靠事前計算，就找出未來所有機會和威脅。</p>
+<h3>What the financial numbers cannot guarantee｜財務數字不能保證甚麼？</h3>
+<p>Strong current profit is evidence of current performance. It does not guarantee future survival. New technology can change customer demand, production methods and distribution channels. A business that performs well today may still need to adapt tomorrow.</p>
+<p class="zh">目前利潤強勁，是現時表現的證據，但不能保證未來生存。新科技可能改變顧客需求、生產方式和分銷渠道。今天表現良好的企業，明天仍然需要適應。</p>
+<div class="card">
+<h3>Survival is repeated, not one-off｜生存是持續循環，不是一次過的成果</h3>
+<div class="flow"><span>Produce<br>生產</span><b class="arrow">→</b><span>Deliver value<br>提供價值</span><b class="arrow">→</b><span>Earn surplus<br>取得剩餘</span><b class="arrow">→</b><span>Maintain capacity<br>維持能力</span><b class="arrow">→</b><span>Produce again<br>再次生產</span></div>
+<p>An animal that ate yesterday still needs food tomorrow. A profitable Beta still needs customers, resources and productive capacity. The ability to produce again matters as much as today's result.</p>
+<p class="zh">一隻昨天吃飽的動物，明天仍然需要食物。一間有盈利的企業，仍然需要顧客、資源和生產能力。能否再次創造產出，與今天的成果同樣重要。</p>
+</div>
+<h3>Planning a known path vs discovering an unknown path｜規劃已知道路，與發現未知道路</h3>
+<p>No Player or Beta knows every future possibility. A distant new industry may not have a clear sequence of milestones today. The opportunities we can currently name are not the entire set of opportunities that may exist.</p>
+<p class="zh">沒有任何 Player 或 Beta 能夠知道未來所有可能性。遙遠的新產業，今天可能還沒有清晰的發展里程碑。我們現在能夠說得出來的機會，並不是未來所有可能機會的總和。</p>
+<table><thead><tr><th>Known-path planning｜已知道路的規劃</th><th>Unknown-path discovery｜未知道路的探索</th></tr></thead><tbody>
+<tr><td>Set milestones for an opportunity we already recognise.<br>為已經認識的機會設定里程碑。</td><td>Explore, learn and discover opportunities we cannot yet describe.<br>透過探索和學習，發現目前還未能描述的機會。</td></tr>
+<tr><td>Can be measured against current objectives.<br>可以按現有目標衡量進度。</td><td>May initially look unrelated to current objectives.<br>起初可能看似與現有目標無關。</td></tr>
+</tbody></table>
+<div class="callout pink"><strong>A new judgement question｜新的判斷問題</strong><br>If we do not know what the future opportunity will look like, can maximising progress toward today's objectives actually lead us in the wrong direction?<br><span class="zh">如果我們根本不知道未來機會會是甚麼模樣，那麼一味最大化今天目標的進度，會否反而令我們走錯方向？</span></div>
+<h3>Buffer and the right time｜緩衝與合適時機</h3>
+<p>Buffer preserves the ability to explore beyond immediate requirements. Exploration may reveal new technologies, new combinations of existing knowledge, previously unmet customer needs or unexpected applications of existing products.</p>
+<p class="zh">緩衝保留了我們超越眼前需要、繼續探索的能力。探索可能帶來新科技、現有知識的新組合、未被滿足的顧客需要，或現有產品意想不到的新用途。</p>
+<div class="flow"><span>Buffer<br>緩衝</span><b class="arrow">→</b><span>Exploration<br>探索</span><b class="arrow">→</b><span>Discovery<br>發現</span><b class="arrow">→</b><span>Potential new Economic Runway<br>潛在新經濟跑道</span></div>
+<p>Without sufficient buffer, a potentially valuable opportunity may never be discovered, tested or pursued.</p>
+<p class="zh">如果沒有足夠緩衝，一個可能很有價值的機會，甚至可能永遠不會被發現、測試或實踐。</p>
+</section>
+
+<section id="framework">
+<h2>9. Buffer protects us against three gravities｜緩衝幫助我們面對三種重力</h2>
+<table><thead><tr><th>Course concept｜課程概念</th><th>Meaning｜意思</th><th>How buffer helps｜緩衝如何幫助</th></tr></thead><tbody>
+<tr><td><strong>1st Gravity</strong><br>第一重力</td><td>Inflation｜通脹</td><td>Financial reserves may help absorb rising living costs and protect essential spending, although they cannot eliminate inflation.<br><span class="zh">財務儲備有助承受生活成本上升，保障基本開支，但不能消除通脹。</span></td></tr>
+<tr><td><strong>2nd Gravity</strong><br>第二重力</td><td>Consumer surplus｜消費者剩餘</td><td>In the course framework, retained surplus can support resilience, reinvestment and exploration.<br><span class="zh">在課程框架中，保留剩餘有助建立韌性、再投資和探索。</span></td></tr>
+<tr><td><strong>3rd Gravity</strong><br>第三重力</td><td>Greed and fear｜貪婪與恐懼</td><td>A buffer can reduce pressure to chase every opportunity or panic at every setback.<br><span class="zh">緩衝可以減少我們追逐每個機會，或因每次挫折而恐慌的壓力。</span></td></tr>
+</tbody></table>
+<h3>Financial reserve and strongest Beta｜財務儲備與最強 Beta</h3>
+<p>A financial reserve can buy time. A strong Beta—an economic unit capable of repeatedly creating value and generating surplus—can create ongoing resources. Both matter, but neither is invincible.</p>
+<p class="zh">財務儲備可以買到時間；強大的 Beta，即能夠持續創造價值和產生剩餘的經濟單位，可以創造持續資源。兩者都重要，但都不是無敵的。</p>
+<div class="callout blue"><strong>Two ways to lose｜兩種失敗來源</strong>
+<ol>
+<li><strong>Lose to yourself.</strong> Poor judgement, excessive greed, fear, overconfidence or repeated avoidable mistakes consume your own buffer.<br><span class="zh">輸給自己：錯誤判斷、過度貪婪、恐懼、過度自信或反覆犯下可避免的錯誤，會消耗自己的緩衝。</span></li>
+<li><strong>Lose to the unknown future.</strong> External changes may occur even when you have acted reasonably. Your buffer helps absorb the shock and gives you time to adapt.<br><span class="zh">輸給未知未來：即使你已合理行事，外在環境仍可能改變。自己的緩衝可以吸收衝擊，並爭取適應時間。</span></li>
+</ol></div>
+<h3>Practical buffer audit｜實用緩衝檢視</h3>
+<div class="card">
+<ul>
+<li><strong>Health:</strong> Do I have enough recovery, sleep and physical capacity? Am I ignoring warning signs?<br><span class="zh">健康：我有足夠休息、睡眠和體能嗎？有沒有忽略警號？</span></li>
+<li><strong>Relationships:</strong> Is trust being replenished through consistent behaviour, or am I relying on someone’s tolerance?<br><span class="zh">關係：我有透過持續行為補充信任嗎？還是只依賴別人的忍耐？</span></li>
+<li><strong>Finance:</strong> Can I meet essential commitments if income or asset values fall? Am I risking money I cannot afford to lose?<br><span class="zh">財務：若收入或資產價值下跌，我仍能支付基本責任嗎？我有沒有拿不能承受損失的資金冒險？</span></li>
+<li><strong>Business / work:</strong> Is there enough liquidity, operational capacity and learning time to handle disruption?<br><span class="zh">企業／工作：我有足夠流動資金、營運能力和學習時間應付中斷嗎？</span></li>
+<li><strong>Exploration:</strong> Have I kept any time and resources to learn something that may matter later?<br><span class="zh">探索：我有沒有保留時間和資源，學習一些將來可能重要的東西？</span></li>
+</ul>
+</div>
+</section>
+
+<section id="quiz">
+<h2>10. Check your understanding｜理解小測</h2>
+<p>Choose the best answer for each question, then check your score.</p>
+<p class="zh">每題選出最合適的答案，然後檢查分數。</p>
+<form id="quizForm">
+<div class="quiz-q"><strong>1. What is a buffer?</strong><br><span class="zh">甚麼是緩衝？</span>
+<label><input type="radio" name="q1" value="a"> Resources and capacity beyond immediate needs. 超越眼前需要的資源和能力。</label>
+<label><input type="radio" name="q1" value="b"> A guarantee that nothing bad will happen. 保證不會發生壞事。</label>
+<label><input type="radio" name="q1" value="c"> Money that must be spent immediately. 必須即時花掉的金錢。</label></div>
+<div class="quiz-q"><strong>2. What can happen if we use a buffer repeatedly without recovery?</strong><br><span class="zh">若反覆消耗緩衝而沒有恢復，可能怎樣？</span>
+<label><input type="radio" name="q2" value="a"> It becomes unlimited. 它會變成無限。</label>
+<label><input type="radio" name="q2" value="b"> Resilience may gradually weaken. 韌性可能逐漸減弱。</label>
+<label><input type="radio" name="q2" value="c"> Future risks disappear. 未來風險會消失。</label></div>
+<div class="quiz-q"><strong>3. Why is a buffer useful for exploration?</strong><br><span class="zh">為甚麼緩衝有助探索？</span>
+<label><input type="radio" name="q3" value="a"> It guarantees that every experiment succeeds. 保證每次實驗成功。</label>
+<label><input type="radio" name="q3" value="b"> It gives spare time, resources and capacity to discover possibilities. 提供額外時間、資源和能力去發現可能性。</label>
+<label><input type="radio" name="q3" value="c"> It removes the need to learn. 令人不再需要學習。</label></div>
+<div class="quiz-q"><strong>4. Does speaking well about good judgement prove that someone practises it?</strong><br><span class="zh">把良好判斷說得很好，是否證明一個人有實踐？</span>
+<label><input type="radio" name="q4" value="a"> Yes, fluent speech always proves mastery. 是，流利表達必定代表掌握。</label>
+<label><input type="radio" name="q4" value="b"> No, execution must be observed in real behaviour. 否，必須從真實行為觀察執行。</label>
+<label><input type="radio" name="q4" value="c"> Yes, if other people praise them. 是，只要別人讚賞便代表有實踐。</label></div>
+<div class="quiz-q"><strong>5. In the ten-transaction example, what is the approximate chance of at least one catastrophic failure?</strong><br><span class="zh">十次交易例子中，至少一次災難性失敗的機率約是多少？</span>
+<label><input type="radio" name="q5" value="a"> 34.9%</label>
+<label><input type="radio" name="q5" value="b"> 50%</label>
+<label><input type="radio" name="q5" value="c"> 65.1%</label></div>
+<div class="quiz-q"><strong>6. What is one major purpose of a buffer?</strong><br><span class="zh">緩衝的一個重要目的為何？</span>
+<label><input type="radio" name="q6" value="a"> Only to survive today, never to explore. 只為今天生存，永不探索。</label>
+<label><input type="radio" name="q6" value="b"> To survive adverse conditions and preserve the ability to explore. 在惡劣環境中生存，並保留探索能力。</label>
+<label><input type="radio" name="q6" value="c"> To prove that the future is predictable. 證明未來可以預測。</label></div>
+<button type="button" onclick="checkQuiz()">Check answers｜檢查答案</button>
+<div id="result" aria-live="polite"></div>
+</form>
+</section>
+
+<section>
+<h2>11. Final summary｜最後總結</h2>
+<div class="callout pink">
+<p><strong>A buffer is not wasted capacity.</strong> It is the reserve that allows us to withstand shocks, recover, adapt and explore.</p>
+<p class="zh"><strong>緩衝不是浪費的能力。</strong>它是讓我們承受衝擊、恢復、適應和探索的後備資源。</p>
+<p><strong>Do not confuse tolerance with unlimited capacity.</strong> No immediate breakdown does not mean no cost.</p>
+<p class="zh"><strong>不要把暫時承受得住，誤當成無限容量。</strong>沒有即時崩潰，不代表沒有代價。</p>
+<p><strong>Do not confuse repeated success with proof of safety.</strong> A favourable past does not guarantee a favourable future.</p>
+<p class="zh"><strong>不要把反覆成功，誤當成安全證明。</strong>過去有利，不代表未來一定有利。</p>
+<p><strong>Protect both survival and discovery.</strong> Buffer gives us time to survive difficult moments and room to discover what we do not yet know.</p>
+<p class="zh"><strong>同時保護生存和發現。</strong>緩衝讓我們有時間渡過困難，也有空間發現目前尚未知曉的可能性。</p>
+</div>
+<p class="lead" style="text-align:center"><strong>Survive today. Preserve the capacity to explore tomorrow.</strong></p>
+<p class="zh" style="text-align:center">今天要生存，亦要保留探索明天的能力。</p>
+</section>
+</main>
+<footer>Judgement S2L30 · Bilingual learning resource · Educational content, not personalised financial or medical advice.</footer>
+<script>
+function checkQuiz(){
+ const answers={q1:'a',q2:'b',q3:'b',q4:'b',q5:'c',q6:'b'};
+ let score=0,unanswered=0;
+ for(const [q,a] of Object.entries(answers)){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected){unanswered++;continue}
+  if(selected.value===a)score++;
+ }
+ const result=document.getElementById('result');
+ if(unanswered){result.textContent='You have '+unanswered+' unanswered question(s). Please complete all six. 你還有 '+unanswered+' 題未作答。';return}
+ let msg=score>=5?'Excellent. You understand the key framework. 很好，你已掌握核心框架。':score>=3?'Good effort. Review the explanations and try again. 做得不錯，重溫解釋再試。':'Keep reviewing the lesson and try again. 繼續溫習，再試一次。';
+ result.textContent='Your score: '+score+'/6. '+msg;
+}
+</script>
+</body>
+</html>

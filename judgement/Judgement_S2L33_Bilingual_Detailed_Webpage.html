@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judgement S2L33｜Making Better Decisions Under Uncertainty</title>
+<style>
+:root{
+ --ink:#29243a;--muted:#686277;--pink:#e879a5;--rose:#fff0f5;--lav:#f1edff;
+ --blue:#eaf4ff;--mint:#eaf8f1;--gold:#fff6df;--line:#eadfe8;--white:#fff;
+ --shadow:0 8px 26px rgba(75,45,75,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fffafd;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",Arial,sans-serif;line-height:1.72}
+header{padding:58px 20px 48px;background:linear-gradient(135deg,#fff0f5,#f4efff 55%,#eef7ff);text-align:center}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}
+.kicker{letter-spacing:.16em;text-transform:uppercase;color:#a64f78;font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:12px 0;color:#382b43}
+.subtitle{font-size:1.1rem;color:#65576d;max-width:760px;margin:0 auto}
+.pill{display:inline-block;background:#fff;border:1px solid #f0d5e2;border-radius:99px;padding:5px 13px;font-size:.85rem;margin:7px 4px;color:#8e4568}
+nav{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{white-space:nowrap;text-decoration:none;color:#6c5365;font-size:.86rem;padding:6px 10px;border-radius:20px}
+nav a:hover{background:var(--rose)}
+main{padding:28px 0 70px}
+section{margin:28px 0;scroll-margin-top:76px}
+h2{font-size:1.65rem;line-height:1.3;margin:0 0 14px}
+h3{font-size:1.13rem;margin:0 0 8px;color:#69405c}
+p{margin:8px 0}
+.lead{font-size:1.08rem;color:#51485d}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mini{padding:17px;border-radius:15px;border:1px solid var(--line);background:#fff}
+.en{color:#655d70}
+.zh{color:#30283c}
+.label{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#a45d7b;font-weight:800}
+.example{background:var(--gold);border-left:4px solid #e5b84f;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0}
+.warning{background:#fff0f0;border-left:4px solid #df7777;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0}
+.good{background:var(--mint);border-left:4px solid #65ad8a;padding:14px 17px;border-radius:0 12px 12px 0;margin:14px 0}
+.formula{background:linear-gradient(120deg,#fff0f5,#f2efff);border:1px solid #efd8e6;border-radius:16px;padding:18px;text-align:center;font-weight:800;font-size:1.08rem;margin:16px 0}
+.big{font-size:1.28rem;color:#8d4168}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+th{background:#fff0f5;color:#69405c}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:#f5eafa;color:#754d7b;font-size:.8rem;margin:2px}
+.steps{counter-reset:step}
+.step{position:relative;padding:4px 0 18px 48px}
+.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f8dce9;color:#7d3e61;font-weight:800}
+details{border:1px solid var(--line);border-radius:13px;padding:13px 16px;margin:10px 0;background:#fff}
+summary{font-weight:750;cursor:pointer;color:#62415a}
+.quiz-q{padding:15px 0;border-bottom:1px solid var(--line)}
+.quiz-q p{font-weight:700}
+.quiz-q label{display:block;padding:5px 0;cursor:pointer}
+button{border:0;border-radius:99px;background:#b95783;color:white;padding:11px 19px;font-weight:750;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(.95)}
+#result{font-weight:750;margin-top:12px}
+footer{text-align:center;padding:30px 20px;background:#faf4f8;color:#766879;font-size:.9rem}
+.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:17px}h2{font-size:1.4rem}table{font-size:.85rem}th,td{padding:8px}}
+@media print{nav,button{display:none}body{background:white}.card{box-shadow:none;break-inside:avoid}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="kicker">Judgement Course · S2L33</div>
+  <h1>Making Better Decisions<br>Under Uncertainty</h1>
+  <p class="subtitle">在不確定的世界中作出更好的決定：看清利益、成本、回報、風險，管理人性的限制，並建立能夠持續創造生存盈餘的環境。</p>
+  <div><span class="pill">中英雙語 Bilingual</span><span class="pill">生活例子 Everyday Examples</span><span class="pill">小學生也能明白 Primary-friendly</span></div>
+ </div>
+</header>
+<nav><div class="wrap">
+<a href="#map">課堂地圖</a><a href="#benefit">利益與成本</a><a href="#return">回報與風險</a><a href="#repetition">重複決策</a><a href="#double">雙重限制</a><a href="#constraints">限制與表現</a><a href="#beta">Beta轉化</a><a href="#gravity">三種Gravity</a><a href="#quiz">小測驗</a>
+</div></nav>
+<main class="wrap">
+<section id="map">
+ <h2>0. 先掌握整課地圖｜The Big Picture</h2>
+ <p class="lead">這一課不是教我們預測未來，而是教我們即使不知道未來會怎樣，仍然可以提高長期生存和創造盈餘的機會。</p>
+ <div class="card">
+  <div class="grid">
+   <div class="mini"><div class="label">第一步 · See Clearly</div><h3>分清感覺與現實</h3><p>不要只看自己「覺得」有利益、成本低、回報高或風險小；要查證真正的經濟情況。</p><p class="en">Separate perception from economic reality. What feels attractive may not create real value.</p></div>
+   <div class="mini"><div class="label">第二步 · Evaluate</div><h3>計算完整取捨</h3><p>把利益、成本、回報和風險一起考慮，並找出被忽略的部分。</p><p class="en">Evaluate the full trade-offs among benefit, cost, return and risk.</p></div>
+   <div class="mini"><div class="label">第三步 · Protect</div><h3>保護持續行動能力</h3><p>避免一次嚴重損失，令自己失去再次嘗試和改善的能力。</p><p class="en">Avoid catastrophic losses that destroy your ability to continue.</p></div>
+   <div class="mini"><div class="label">第四步 · Repeat</div><h3>長期重複好決定</h3><p>在有利的環境中持續作出合理決定，令長期結果較有機會反映真正優勢。</p><p class="en">Create a favourable setting and repeat sound decisions over time.</p></div>
+  </div>
+ </div>
+ <div class="formula">Good Judgement = Clear Reality + Full Trade-offs + Favourable Setting + Repetition + Survival Capacity</div>
+</section>
+
+<section id="benefit">
+ <h2>1. 決策中的 Benefit 與 Cost｜利益與成本</h2>
+ <div class="grid">
+  <div class="card"><div class="label">Expected Benefit</div><h3>預期利益</h3><p>一個 Player 預期透過某個行動，增加多少生存機會或得到甚麼好處。</p><p class="en">The gain a Player expects to obtain in terms of survival opportunities.</p></div>
+  <div class="card"><div class="label">Perceived Cost</div><h3>感知成本</h3><p>Player 認為自己必須付出或犧牲甚麼，才能得到利益。</p><p class="en">What a Player believes must be sacrificed to obtain the expected benefit.</p></div>
+ </div>
+ <p>每次投入資源，都代表一種取捨（trade-off）。你把時間、金錢、注意力或能力放在一件事上，就不能同時把同一份資源放在另一件事上。</p>
+ <p class="en">Every resource commitment involves a trade-off. Time, money, attention and capability used for one purpose cannot be fully used for another purpose at the same time.</p>
+ <div class="example"><b>例子：買一盒玩具積木</b><br>你有 $100，想買一盒積木。你預期的利益是可以玩、創作和學習；表面成本是 $80。但如果它很快就壞、你沒有時間玩，或者買了它便不能買下星期需要的文具，真正成本就不只是 $80。<br><span class="en">Example: You spend $80 on building blocks. The real cost also includes what else you can no longer buy, whether you actually use them, and any extra costs.</span></div>
+ <h3>不要只看表面成本｜Look for Hidden Costs</h3>
+ <table><tr><th>問題 Question</th><th>應該思考的內容 What to examine</th></tr>
+ <tr><td>利益是否真實？<br><span class="en">Is the benefit real?</span></td><td>產品或行動真的能帶來好處嗎？還是只是一個吸引人的承諾？<br><span class="en">Can it actually deliver the promised value?</span></td></tr>
+ <tr><td>利益是否可達成？<br><span class="en">Is it achievable?</span></td><td>你有沒有足夠時間、能力和資源？<br><span class="en">Do you have the time, skills and resources?</span></td></tr>
+ <tr><td>有沒有隱藏成本？<br><span class="en">Are there hidden costs?</span></td><td>維修、交通、時間、壓力、機會成本、後續責任。<br><span class="en">Maintenance, travel, time, stress, opportunity cost and future obligations.</span></td></tr>
+ <tr><td>成本是否被低估？<br><span class="en">Is the cost understated?</span></td><td>是否只計算金錢，卻忘記其他犧牲？<br><span class="en">Are non-financial sacrifices being ignored?</span></td></tr></table>
+ <div class="formula">Survival-relevant Surplus = Realized Economic Benefit − Full Cost<br><span class="small">真正實現的經濟利益 − 完整成本 = 真正有助生存的盈餘</span></div>
+ <div class="good"><b>重點：</b>預期利益不等於真正得到的利益。只有利益真正實現，而且扣除完整成本後仍有剩餘，才形成有意義的盈餘。<br><span class="en"><b>Key point:</b> Expected benefit is not the same as realized benefit. A meaningful surplus exists only after the actual benefit is achieved and all costs are deducted.</span></div>
+</section>
+
+<section id="return">
+ <h2>2. 決策中的 Return 與 Risk｜回報與風險</h2>
+ <div class="grid">
+  <div class="card"><h3>Expected Return｜預期回報</h3><p>投入資源後，Player 預期可以取得的經濟價值。</p><p class="en">The economic value a Player expects to receive from committing resources.</p></div>
+  <div class="card"><h3>Perceived Risk｜感知風險</h3><p>Player 對不利結果出現的可能性，以及一旦出現會有多嚴重的估計。</p><p class="en">A Player's assessment of the likelihood and severity of unfavourable outcomes.</p></div>
+ </div>
+ <p><b>每一個預期回報都一定帶有不確定性。</b>即使一件事看起來很穩陣，也不能保證結果一定如預期。</p>
+ <p class="en"><b>Every expected return ALWAYS involves uncertainty.</b> Even an apparently safe opportunity cannot guarantee the outcome.</p>
+ <h3>Perceived Risk 不等於 Actual Risk｜感知風險不等於實際風險</h3>
+ <div class="example"><b>例子：兩條上學路線</b><br>小明覺得大馬路很安全，因為很多人行；但那條路車速快、過路口多。小美覺得小巷很危險，因為人少；但小巷有行人路、車輛很少。兩人的感覺未必準確，應該檢查實際交通情況。<br><span class="en">Two routes may feel safe or dangerous for different reasons. Good judgement checks the real conditions rather than relying only on feelings.</span></div>
+ <p>問題不只是「感覺和現實不同」，而是兩者偏差（deviation）有多大，以及這種偏差會否令我們作出錯誤決定。</p>
+ <p class="en">The key question is not merely whether perception differs from reality, but how large the deviation is and whether it distorts the decision.</p>
+ <h3>為甚麼回報和風險判斷容易失真？</h3>
+ <table><tr><th>影響因素</th><th>如何扭曲判斷</th><th>例子</th></tr>
+ <tr><td>Social hierarchy<br>社會階級／地位</td><td>我們可能因為某人有名、有錢、有權威，就高估他的判斷。</td><td>「名人都買這隻股票，所以一定安全。」</td></tr>
+ <tr><td>Other Players<br>其他參與者</td><td>別人的行為會影響短期價格、需求和結果。</td><td>很多人突然搶購，價格短期上升。</td></tr>
+ <tr><td>Brain shortcuts<br>大腦捷徑</td><td>大腦用快速簡化方法處理資訊，可能忽略重要細節。</td><td>只記得成功故事，忘記失敗個案。</td></tr></table>
+ <div class="warning"><b>注意：</b>短期實現回報和短期實現風險，都可能受到其他人的行為及大腦捷徑影響。短期結果不一定能準確反映一個決定本身的品質。<br><span class="en">Short-term realized returns and risks can be affected by other people's behaviour and mental shortcuts. A short-term outcome does not necessarily reveal the quality of the original judgement.</span></div>
+</section>
+
+<section id="repetition">
+ <h2>3. Judgment：透過重複改善勝算｜Improving the Odds Through Repetition</h2>
+ <p>未來永遠未知。沒有任何一次決定可以保證成功。好判斷不是預言未來，而是在每次決定前，盡量創造一個有利的環境（favourable setting）。</p>
+ <p class="en">The future is always unknown. No single decision guarantees success. Good judgement does not predict the future; it creates a favourable setting before each decision.</p>
+ <h3>Law of Large Numbers｜大數法則</h3>
+ <p>如果每次決定都有真正的正期望值（positive expected value），而且條件大致相似，當我們重複很多次，長期平均結果就更有可能反映這個優勢。</p>
+ <p class="en">When decisions have a genuine positive expected value and are repeated under broadly comparable conditions, the long-run average is more likely to reflect that advantage.</p>
+ <div class="example"><b>簡單例子：公平以外、略有優勢的遊戲</b><br>想像一個遊戲，每玩一次，平均而言你有 $1 的優勢，但每一局仍可能輸錢。玩一次可能輸；玩十次也可能暫時輸。但如果遊戲規則和優勢長期不變，玩很多次後，平均結果更可能接近你的長期優勢。<br><span class="en">Imagine a game where the rules give you an average advantage of $1 per play. You can still lose any single round. Repetition does not guarantee each win; it gives the genuine long-run advantage more opportunities to show up.</span></div>
+ <div class="warning"><b>重要限制：</b>大數法則不會提高任何單一次決策的成功機率，也不會把沒有優勢的策略變成有優勢。它不是「玩得越多就必定贏」。</div>
+ <p class="en">Important: The Law of Large Numbers does not improve the probability of success in any single decision. It does not turn a strategy with no edge into one with an edge. Repetition is not a guarantee of winning.</p>
+ <h3>為甚麼要避免災難性損失？｜Why Avoid Catastrophic Losses?</h3>
+ <p>因為重複決策需要你仍然有能力繼續。如果一次錯誤令你失去所有資金、健康、信任或行動能力，你便沒有機會再作下一次決定。</p>
+ <p class="en">Repetition requires the capacity to continue. If one mistake destroys your capital, health, trust or ability to act, you may lose the chance to make the next decision.</p>
+ <div class="formula">Good Judgement = Favourable Setting × Consistent Repetition × Survival Capacity</div>
+ <div class="good"><b>真正目標：</b>不是猜中未來，而是反覆把自己放在勝算較有利、又能承受不利結果的位置，持續創造 Survival Surplus。<br><span class="en"><b>The real goal:</b> Not to predict the future, but to repeatedly position ourselves where the odds favour sustainable Survival Surplus.</span></div>
+</section>
+
+<section id="double">
+ <h2>4. The Double Constraint｜雙重限制</h2>
+ <p>人類作決定時，面對兩個長期存在的限制：</p>
+ <div class="grid">
+  <div class="card"><h3>Constraint 1：未來不確定</h3><p>我們不知道未來會發生甚麼，也無法完全控制結果。</p><p class="en">The future is uncertain and cannot be fully known or controlled.</p></div>
+  <div class="card"><h3>Constraint 2：容易受社會地位影響</h3><p>人天生對社會階級、地位、認同和權威敏感，容易把別人的信心當成證據。</p><p class="en">Humans are instinctively sensitive to social hierarchy, status, recognition and authority.</p></div>
+ </div>
+ <h3>利益衝突較容易察覺，隱藏動機較難辨認</h3>
+ <p>如果有人直接想拿走你的錢，你可能很快察覺利益衝突。但如果對方以「我只是想幫你」作包裝，背後其實想得到認同、地位、影響力或控制權，就比較難看清。</p>
+ <p class="en">A direct conflict of interest may be easier to spot. Underlying motives are harder to identify, especially when self-serving motives are presented as good intentions.</p>
+ <div class="example"><b>例子：小組報告中的「好心建議」</b><br>一位同學不停說：「你們應該全部聽我的，我最有經驗。」他可能真的有好方法；但也可能想成為最重要的人。其他同學因為怕反對他，便不再提出更好的方案。結果大家花時間維護他的地位，而不是改善報告。<br><span class="en">A student may offer useful advice, but may also want status. If everyone stays silent to protect that student's position, the group may lose the chance to find a better solution.</span></div>
+ <h3>Hidden Cost｜隱藏成本</h3>
+ <ul><li>Judgement 被扭曲：判斷不再以事實為中心。</li><li>資源被浪費：時間、金錢和注意力花在表演地位或爭取認同。</li><li>雙方都可能受損：說話者和聽眾都可能偏離最佳決策路徑。</li></ul>
+ <p class="en">The hidden costs include distorted judgement, wasted resources, and potential harm to both the speaker and the audience.</p>
+ <h3>Speaking up 不一定等於改善判斷</h3>
+ <p>公開發言、分享意見或展示自信，有時是為了改善決策；有時卻是為了展示地位、取得認同或影響別人。要看內容是否有證據、是否真正幫助大家看清問題。</p>
+ <p class="en">Speaking openly can improve judgement, but it can also serve to display status or influence. Ask whether the contribution brings evidence and improves understanding.</p>
+</section>
+
+<section id="crowd">
+ <h2>5. Mistaken Double Constraint as Double Guarantee｜把雙重限制誤當雙重保證</h2>
+ <p>人面對不確定時，會想找一個有信心的人替自己消除恐懼。但別人的說話永遠不能消除未來的不確定性。</p>
+ <p class="en">When facing uncertainty, people often seek a confident person to make them feel safe. But another person's words can never remove uncertainty.</p>
+ <div class="example"><b>例子：全班都相信某個傳聞</b><br>一位同學很肯定地說：「明天一定不用考試！」其他人聽到後互相傳播，愈多人相信，大家便愈有信心。但即使全班都相信，也不會改變老師實際上有沒有安排考試。<br><span class="en">One student confidently says there will be no test. The rumour spreads and everyone feels certain. But group confidence does not change the teacher's actual plan.</span></div>
+ <h3>兩邊都在尋找心理滿足</h3>
+ <div class="grid">
+  <div class="mini"><h3>Speakers｜說話者</h3><p>可能想得到認同、地位、影響力，或證明自己有能力。</p><p class="en">May seek recognition, status, influence or proof of competence.</p></div>
+  <div class="mini"><h3>Audiences｜聽眾</h3><p>可能想得到安慰、確定感，或把責任交給看似有把握的人。</p><p class="en">May seek reassurance, certainty or someone else to carry the burden of the decision.</p></div>
+ </div>
+ <p>兩邊互相強化大腦捷徑和社會階級偏見：說話者愈受追捧，聽眾愈不願獨立思考；聽眾愈渴望確定感，說話者愈容易被推上權威位置。</p>
+ <p class="en">The two sides reinforce each other's shortcuts and hierarchy biases. The more a speaker is admired, the less independently the audience may think; the more the audience seeks certainty, the more authority the speaker may gain.</p>
+ <div class="formula">Double Constraint + Crowd Reinforcement ≠ Double Guarantee</div>
+ <p><b>群體信心可以製造確定感的幻象，但實際風險可能完全沒有改變。</b></p>
+ <p class="en">Collective confidence can create an illusion of certainty while actual risk remains unchanged.</p>
+ <div class="good"><b>好判斷的做法：</b>面對不確定性，直接承認「我不知道」，再找證據、列出不同可能性、估計後果，並保留調整空間。不要用社交上的安慰取代獨立判斷。<br><span class="en">Good judgement confronts uncertainty. It does not replace it with social comfort.</span></div>
+</section>
+
+<section id="constraints">
+ <h2>6. Constraints：生存的現實｜限制是現實，不一定是敵人</h2>
+ <p>資源、時間、注意力和能力都是有限的。我們不可能同時追求所有機會。每作一個選擇，都代表放棄其他選擇。</p>
+ <p class="en">Resources, time, attention and capabilities are limited. We cannot pursue every opportunity at once. Every choice means giving up alternatives.</p>
+ <h3>限制可以改善表現｜Constraints Can Improve Performance</h3>
+ <table><tr><th>情況</th><th>可能的結果</th><th>生活例子</th></tr>
+ <tr><td>完全沒有資源限制</td><td>容易浪費、過度擴張、缺乏優先次序。</td><td>做功課時同時開十個遊戲和影片，結果甚麼都做不好。</td></tr>
+ <tr><td>適度而有生產力的限制</td><td>迫使我們集中、排序和創新。</td><td>只有一小時溫習，先做最重要、最不熟悉的題目。</td></tr>
+ <tr><td>過度嚴苛的限制</td><td>可能摧毀能力，令人無法完成必要工作。</td><td>睡眠不足、沒有工具、沒有足夠學習時間。</td></tr></table>
+ <p class="en">Unlimited resources can encourage waste. Productive constraints promote focus and adaptation. Excessive constraints can destroy productive capability.</p>
+ <div class="example"><b>例子：有限的零用錢</b><br>你每星期只有 $50 零用錢。這個限制迫使你比較價錢、分辨需要和想要，也學習儲蓄。但如果連基本交通和午餐費都不夠，限制便會傷害你的生活和學習能力。<br><span class="en">A limited allowance can teach prioritisation and saving. But if it is too small to cover basic needs, the constraint harms your ability to function.</span></div>
+ <p><b>Judgement 的作用：</b>判斷哪些限制能提升生存效率，哪些限制會破壞生產能力。</p>
+ <p class="en"><b>The role of judgement:</b> Distinguish constraints that improve survival efficiency from those that destroy productive capability.</p>
+</section>
+
+<section id="greed">
+ <h2>7. Greed and Fear Must Become Disciplined｜讓貪婪與恐懼受紀律管理</h2>
+ <div class="grid">
+  <div class="card"><h3>Greed｜貪婪／追求更多</h3><p>推動我們擴張、探索、改善和尋找新機會。</p><p class="en">Motivates expansion, exploration, improvement and opportunity seeking.</p><div class="warning">失控時：過度承諾、投入太多、忽略成本和風險。<br><span class="en">When uncontrolled: overcommitment and underestimation of costs and risks.</span></div></div>
+  <div class="card"><h3>Fear｜恐懼／保護自己</h3><p>提醒我們避開危險、保護資源和設定界線。</p><p class="en">Encourages protection, caution and sensible boundaries.</p><div class="warning">失控時：拒絕所有風險，錯過必要的改變和成長。<br><span class="en">When excessive: avoiding all risk and missing necessary adaptation.</span></div></div>
+ </div>
+ <div class="formula">Judgement turns Greed into Disciplined Allocation<br>and Fear into Sensible Survival Boundaries.</div>
+ <p>更多機會不一定代表更好的生存；避開所有風險也不一定安全。好判斷要平衡擴張和保護。</p>
+ <p class="en">More opportunities do not always improve survival. Avoiding every risk is not necessarily safe. Good judgement balances expansion and protection.</p>
+</section>
+
+<section id="beta">
+ <h2>8. Three Conditions for Successful Beta Conversion｜成功 Beta 轉化的三個條件</h2>
+ <p>這部分可理解為：一個 Beta（可理解為某個業務、項目、資產或執行單位）要把資源轉化成有用的經濟成果，需要配合三個條件。</p>
+ <div class="card">
+  <div class="steps">
+   <div class="step"><h3>Right Time = Long Runway｜合適時間＝足夠長的發展跑道</h3><p>有足夠時間讓機會成熟、建立能力、吸引客戶，並產生回報。</p><p class="en">There must be sufficient time for opportunities to develop and generate returns.</p><div class="example">例子：種一棵果樹需要時間。今天種下，不代表明天就有水果。<br><span class="en">A fruit tree needs time to grow before it produces fruit.</span></div></div>
+   <div class="step"><h3>Right Place = Economic Bottleneck｜合適位置＝經濟瓶頸</h3><p>佔據一個有價值、其他人需要、而且不容易被取代的位置。</p><p class="en">Occupy a valuable position that others need and cannot easily replace.</p><div class="example">例子：學校附近唯一一間影印店，學生和老師都需要它。它位於一個有需求的位置。<br><span class="en">A copy shop near a school may serve a location where students and teachers need printing.</span></div></div>
+   <div class="step"><h3>Right People = Execution Efficiency｜合適的人＝執行效率</h3><p>團隊能否把有限資源轉化成有用成果，而且成本可持續？</p><p class="en">Can the people involved turn limited resources into useful output at a sustainable cost?</p><div class="example">例子：有好食譜和好位置，但廚師不懂煮、管理又混亂，餐廳仍然可能失敗。<br><span class="en">A restaurant can have a good location and recipe, but poor execution can still make it fail.</span></div></div>
+  </div>
+ </div>
+ <div class="formula">Right Time × Right Place × Right People<br><span class="small">三者必須互相配合，才能支持持續 Survival Surplus。</span></div>
+ <p class="en">All three conditions must work together to sustain Survival Surplus. One strong condition cannot always compensate for the absence of the others.</p>
+</section>
+
+<section id="gravity">
+ <h2>9. The Fundamental Conversion：Third Gravity to Second Gravity</h2>
+ <p>這是一條由內在生存動力，走向實際經濟生存能力的轉化路徑。</p>
+ <div class="card">
+  <div class="steps">
+   <div class="step"><h3>Third Gravity｜第三重力：Greed and Fear</h3><p>人天生有追求更多和保護自己的本能，這些動力推動我們行動。</p><p class="en">Inborn drives of greed and fear motivate us to seek more and protect ourselves.</p></div>
+   <div class="step"><h3>Constraints｜限制</h3><p>資源、時間、注意力和能力有限，界定我們可以怎樣行動。</p><p class="en">Constraints define the boundaries of possible action.</p></div>
+   <div class="step"><h3>Judgement｜判斷</h3><p>在限制和不確定性之下，選擇機會、分配資源、管理風險。</p><p class="en">Judgement selects opportunities, allocates resources and manages risk.</p></div>
+   <div class="step"><h3>Execution｜執行</h3><p>把決定真正付諸行動，轉化成有用的經濟產出。</p><p class="en">Execution turns decisions into useful economic output.</p></div>
+   <div class="step"><h3>Economic Positioning｜經濟定位</h3><p>透過有價值的位置、關係或能力，讓 Beta 能夠保留一部分創造出來的價值。</p><p class="en">Economic positioning allows the Beta to retain some of the value it creates.</p></div>
+   <div class="step"><h3>Second Gravity｜第二重力：Survival Surplus</h3><p>最終看能否持續保留足夠盈餘，支持未來生存和發展。</p><p class="en">The ultimate test is whether retained value becomes sustainable Survival Surplus.</p></div>
+  </div>
+ </div>
+ <div class="formula">Third Gravity → Constraints → Judgement → Execution → Economic Positioning → Second Gravity</div>
+ <div class="good"><b>重要分別：</b>生存慾望是天生的；創造 Survival Surplus 的能力則需要後天建立。<br><span class="en">The drive to survive is inborn; the capability to generate Survival Surplus must be developed.</span></div>
+</section>
+
+<section id="setting">
+ <h2>10. Good Setting：Player 與 Beta 都需要合適環境</h2>
+ <div class="grid">
+  <div class="card"><h3>For the Player｜對個人而言</h3><p>了解自己的限制，並把自己放在合適的位置（put yourself in the right place）。例如選擇符合自己能力、資源、時間和目標的工作或投資方式。</p><p class="en">Understand your constraints and position yourself in a setting that fits your capabilities, resources, time and goals.</p></div>
+  <div class="card"><h3>For the Beta｜對業務／項目而言</h3><p>在未來永遠不確定的情況下，管理限制、保留調整空間，尋求持續的 Survival Surplus。</p><p class="en">Manage constraints under an uncertain future, preserve flexibility and seek sustainable Survival Surplus.</p></div>
+ </div>
+ <h3>兩種不同的失敗風險</h3>
+ <table><tr><th>對象</th><th>可能如何失敗</th><th>改善方向</th></tr>
+ <tr><td>Player</td><td>先被自己的錯誤驅動、幻想或偏見打敗，未有真正面對現實。</td><td>先看清自身限制和經濟現實，再選擇位置與行動。</td></tr>
+ <tr><td>Beta</td><td>即使判斷和執行不錯，仍可能被未知未來、環境改變或外部衝擊打敗。</td><td>保留資源、避免單點失敗、持續調整和建立韌性。</td></tr></table>
+ <p class="en">A Player can lose to their own mistaken interpretation of reality. A Beta can still lose to an unknown future even when its decisions and execution are reasonable.</p>
+ <div class="formula">Good Judgement is a Translation.<br>Good Setting protects judgement quality and creates an environment where it can flourish.</div>
+ <p>換句話說，判斷是把生存動力轉化成可行選擇的過程；良好的環境則保護判斷品質，讓好的決定有機會發揮。</p>
+ <p class="en">Judgement translates survival drives into workable choices. A good setting protects the quality of judgement and gives sound decisions room to work.</p>
+</section>
+
+<section id="gravity-notes">
+ <h2>11. 三種 Gravity 的課堂定義｜The Three Gravities in This Course</h2>
+ <table><tr><th>概念</th><th>本課程中的意思</th><th>簡單理解</th></tr>
+ <tr><td><b>1st Gravity</b><br>第一重力</td><td>Inflation｜通脹</td><td>物價上升，同樣的金錢能買到的東西可能減少。</td></tr>
+ <tr><td><b>2nd Gravity</b><br>第二重力</td><td>Survival Surplus｜生存盈餘</td><td>創造並保留足夠價值，讓自己能繼續生活和發展。</td></tr>
+ <tr><td><b>3rd Gravity</b><br>第三重力</td><td>Greed and Fear｜貪婪與恐懼</td><td>想得到更多，以及想避免失去的內在動力。</td></tr></table>
+ <p class="small">註：以上是本課程採用的概念定義，並非物理學中「重力」的科學分類。</p>
+</section>
+
+<section id="checklist">
+ <h2>12. 實用決策檢查表｜A Practical Judgement Checklist</h2>
+ <p>遇到重要決定時，可以逐項問自己：</p>
+ <div class="card">
+  <div class="steps">
+   <div class="step"><b>Benefit：</b>我真正想得到甚麼？這個利益真實而且可達成嗎？<br><span class="en">What benefit do I really expect? Is it real and achievable?</span></div>
+   <div class="step"><b>Cost：</b>我要付出甚麼？有沒有隱藏成本和機會成本？<br><span class="en">What must I sacrifice? What hidden and opportunity costs exist?</span></div>
+   <div class="step"><b>Return：</b>預期回報有甚麼根據？是否受到別人或群體情緒影響？<br><span class="en">What supports the expected return? Is it distorted by others or crowd behaviour?</span></div>
+   <div class="step"><b>Risk：</b>實際上可能出現甚麼壞結果？最壞情況會否令我無法繼續？<br><span class="en">What can go wrong? Could the worst case destroy my ability to continue?</span></div>
+   <div class="step"><b>People：</b>我是否因為對方的地位、自信或說話方式而過度相信他？<br><span class="en">Am I over-trusting someone because of status, confidence or presentation?</span></div>
+   <div class="step"><b>Constraints：</b>我的時間、金錢、注意力和能力是否足夠？<br><span class="en">Do I have enough time, money, attention and capability?</span></div>
+   <div class="step"><b>Repetition：</b>這個決定是否能夠安全地重複和改善？<br><span class="en">Can I repeat and improve this decision without risking ruin?</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="quiz">
+ <h2>13. 小測驗｜Check Your Understanding</h2>
+ <p>選擇最合適的答案，完成後按「檢查答案」。</p>
+ <div class="card" id="quizbox">
+  <div class="quiz-q"><p>1. 你買了一部很便宜的玩具，但它很快壞掉。這提醒我們甚麼？</p>
+   <label><input type="radio" name="q1" value="a"> A. 價錢低就一定划算</label><label><input type="radio" name="q1" value="b"> B. 要計算完整成本和真正實現的利益</label><label><input type="radio" name="q1" value="c"> C. 買東西不需要考慮利益</label></div>
+  <div class="quiz-q"><p>2. 大家都很有信心地相信一個傳聞，是否代表事情一定會發生？</p>
+   <label><input type="radio" name="q2" value="a"> A. 是，人多就一定正確</label><label><input type="radio" name="q2" value="b"> B. 是，信心可以消除風險</label><label><input type="radio" name="q2" value="c"> C. 否，群體信心不會自動改變現實</label></div>
+  <div class="quiz-q"><p>3. 大數法則的意思是甚麼？</p>
+   <label><input type="radio" name="q3" value="a"> A. 重複有真正優勢的決策，長期平均較可能反映該優勢</label><label><input type="radio" name="q3" value="b"> B. 每一次都會成功</label><label><input type="radio" name="q3" value="c"> C. 只要重複，任何策略都會變好</label></div>
+  <div class="quiz-q"><p>4. 適度限制有甚麼好處？</p>
+   <label><input type="radio" name="q4" value="a"> A. 令我們不能做任何事</label><label><input type="radio" name="q4" value="b"> B. 迫使我們集中和優先處理重要事情</label><label><input type="radio" name="q4" value="c"> C. 保證所有決定正確</label></div>
+  <div class="quiz-q"><p>5. 成功 Beta 轉化需要哪三個條件？</p>
+   <label><input type="radio" name="q5" value="a"> A. Right Time, Right Place, Right People</label><label><input type="radio" name="q5" value="b"> B. More Money, More Advertising, More Confidence</label><label><input type="radio" name="q5" value="c"> C. Luck, Popularity, Speed</label></div>
+  <div class="quiz-q"><p>6. 好判斷最重要的目標是甚麼？</p>
+   <label><input type="radio" name="q6" value="a"> A. 預測每一件未來事件</label><label><input type="radio" name="q6" value="b"> B. 永遠不承受任何風險</label><label><input type="radio" name="q6" value="c"> C. 在有利環境中重複好決定，並保留持續行動能力</label></div>
+  <button onclick="checkQuiz()">檢查答案 Check Answers</button>
+  <div id="result" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="summary">
+ <h2>14. 全課總結｜Final Takeaways</h2>
+ <div class="card">
+  <ol>
+   <li><b>Separate perception from reality.</b> 分清主觀感覺和客觀經濟現實。</li>
+   <li><b>Count the full trade-offs.</b> 不只看表面利益和成本，也要計算隱藏成本、回報和風險。</li>
+   <li><b>Do not borrow certainty.</b> 別人的信心、地位和群體認同，不能消除未來的不確定性。</li>
+   <li><b>Use constraints wisely.</b> 適度限制可以帶來專注；過度限制會破壞能力。</li>
+   <li><b>Discipline greed and fear.</b> 讓追求更多和保護自己的本能服務於長期生存。</li>
+   <li><b>Build the right setting.</b> 配合合適時間、位置和執行者，保護判斷品質。</li>
+   <li><b>Keep the ability to continue.</b> 避免災難性損失，讓自己能夠重複、學習和改善。</li>
+  </ol>
+  <div class="formula big">The goal is not to predict the future.<br>It is to repeatedly make sound decisions in a favourable setting, while preserving the capacity to continue.</div>
+  <p class="zh">目標不是預測未來，而是在有利的環境中反覆作出合理決定，同時保留繼續行動、學習和創造生存盈餘的能力。</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Judgement S2L33 · Bilingual Learning Webpage<br><span class="small">Educational explanation based on the lesson outline provided. Course terms are explained in their stated conceptual context.</span></div></footer>
+<script>
+function checkQuiz(){
+ const answers={q1:'b',q2:'c',q3:'a',q4:'b',q5:'a',q6:'c'};
+ let score=0,missing=0;
+ for(const [q,a] of Object.entries(answers)){
+  const chosen=document.querySelector('input[name="'+q+'"]:checked');
+  if(!chosen){missing++;continue;}
+  if(chosen.value===a)score++;
+ }
+ const r=document.getElementById('result');
+ if(missing){r.textContent='你還有 '+missing+' 題未回答。Please answer all questions first.';return;}
+ const messages=['再讀一次課堂內容，然後再試一次。Review the lesson and try again.','不錯！你已掌握部分重點。Good progress!','做得好！你理解了大部分核心概念。Well done!','非常好！你已掌握本課核心思想。Excellent understanding!'];
+ const level=score<=2?0:score<=4?1:score===5?2:3;
+ r.textContent='你的分數：'+score+'/6。'+messages[level];
+}
+</script>
+</body>
+</html>
