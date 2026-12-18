@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Michelle's Pink Tetris 俄羅斯方塊</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(160deg,#fff5f8,#ffe4ee 55%,#f3e8ff);color:#4a2436;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 40px;text-align:center}
+.back{display:inline-block;color:#c2185b;font-weight:700;text-decoration:none;margin-bottom:6px}
+h1{margin:6px 0 2px;font-size:clamp(30px,6vw,46px)}h1 em{color:#d81b60;font-style:normal}
+.sub{color:#8a5a6e;margin:0 0 16px}
+.game{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.boardbox{position:relative;background:rgba(255,255,255,.8);border:2px solid #f8bbd0;border-radius:18px;padding:10px;box-shadow:0 10px 28px rgba(194,24,91,.14)}
+canvas#board{display:block;background:#fff0f5;border-radius:10px}
+.overlay{position:absolute;inset:10px;border-radius:10px;background:rgba(255,240,245,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px}
+.overlay.show{display:flex}.overlay b{font-size:26px;color:#c2185b}
+.side{width:170px;display:flex;flex-direction:column;gap:12px}
+.panel{background:rgba(255,255,255,.85);border:1px solid #f8bbd0;border-radius:16px;padding:12px}
+.panel h3{margin:0 0 6px;font-size:13px;letter-spacing:.12em;color:#c2185b;text-transform:uppercase}
+.panel .big{font-size:26px;font-weight:800}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 18px;background:#d81b60;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(216,27,96,.3)}
+button:active{transform:scale(.97)}button.ghost{background:#fff;color:#c2185b;border:2px solid #f48fb1;box-shadow:none}
+.controls{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.touch{display:grid;grid-template-columns:repeat(4,64px);gap:10px;justify-content:center;margin-top:14px}
+.touch button{padding:16px 0;font-size:20px;border-radius:16px}
+.keys{color:#a06a80;font-size:13px;margin-top:14px;line-height:1.7}
+@media(max-width:560px){.side{width:100%;flex-direction:row;flex-wrap:wrap}.panel{flex:1;min-width:100px}}
+</style></head><body><div class="wrap">
+<a class="back" href="../index.html">← Back to Michelle's Webpages Index</a>
+<h1>Michelle's <em>Pink Tetris</em></h1><p class="sub">俄羅斯方塊 🌸 消行得分，挑戰高分！</p>
+<div class="game">
+ <div class="boardbox"><canvas id="board" width="300" height="600"></canvas>
+  <div class="overlay" id="overlay"><b id="ovTitle">準備好未？</b><span id="ovText">撳「開始」就可以玩</span><button id="ovBtn">開始遊戲</button></div>
+ </div>
+ <div class="side">
+  <div class="panel"><h3>下一個 Next</h3><canvas id="next" width="120" height="120"></canvas></div>
+  <div class="panel"><h3>分數 Score</h3><div class="big" id="score">0</div></div>
+  <div class="panel"><h3>消行 Lines</h3><div class="big" id="lines">0</div></div>
+  <div class="panel"><h3>等級 Level</h3><div class="big" id="level">1</div></div>
+  <div class="panel"><h3>最高分 Best</h3><div class="big" id="best">0</div></div>
+ </div>
+</div>
+<div class="controls"><button id="startBtn">開始 / 重新開始</button><button class="ghost" id="pauseBtn">暫停</button></div>
+<div class="touch">
+ <button data-k="left" aria-label="左">◀</button><button data-k="rotate" aria-label="旋轉">⟳</button><button data-k="right" aria-label="右">▶</button><button data-k="down" aria-label="加速下落">▼</button>
+</div>
+<div class="controls"><button class="ghost" data-k="drop">⬇ 直接跌落 (Space)</button></div>
+<p class="keys">鍵盤：← → 移動 · ↑ 旋轉 · ↓ 加速 · Space 直接跌落 · P 暫停<br>手機：用上面嘅按鈕，或者喺棋盤上滑動（左右移、上滑旋轉、下滑跌落）</p>
+</div>
+<script>
+var COLS=10,ROWS=20,SIZE=30;
+var COLORS={I:'#f06292',O:'#ffb74d',T:'#ba68c8',S:'#81c784',Z:'#e57373',J:'#64b5f6',L:'#f48fb1'};
+var SHAPES={I:[[0,0,0,0],[1,1,1,1],[0,0,0,0],[0,0,0,0]],O:[[1,1],[1,1]],T:[[0,1,0],[1,1,1],[0,0,0]],S:[[0,1,1],[1,1,0],[0,0,0]],Z:[[1,1,0],[0,1,1],[0,0,0]],J:[[1,0,0],[1,1,1],[0,0,0]],L:[[0,0,1],[1,1,1],[0,0,0]]};
+var KEYS=Object.keys(SHAPES);
+var board,cur,nextPiece,score,lines,level,dropMs,last,acc,playing=false,paused=false,over=false;
+var cv=document.getElementById('board'),ctx=cv.getContext('2d');
+var ncv=document.getElementById('next'),nctx=ncv.getContext('2d');
+var best=+localStorage.getItem('michelle-tetris-best')||0;
+document.getElementById('best').textContent=best;
+function emptyBoard(){var b=[];for(var y=0;y<ROWS;y++){b.push(new Array(COLS).fill(null));}return b;}
+function randPiece(){var k=KEYS[Math.floor(Math.random()*KEYS.length)];return{type:k,shape:SHAPES[k].map(function(r){return r.slice();}),x:Math.floor(COLS/2)-Math.ceil(SHAPES[k][0].length/2),y:k==='I'?-1:0};}
+function collide(p,dx,dy,shape){shape=shape||p.shape;for(var y=0;y<shape.length;y++)for(var x=0;x<shape[y].length;x++){if(!shape[y][x])continue;var nx=p.x+x+dx,ny=p.y+y+dy;if(nx<0||nx>=COLS||ny>=ROWS)return true;if(ny>=0&&board[ny][nx])return true;}return false;}
+function rotate(p){var s=p.shape,n=s.length,r=[];for(var y=0;y<n;y++){r.push([]);for(var x=0;x<n;x++)r[y].push(s[n-1-x][y]);}var kicks=[0,-1,1,-2,2];for(var i=0;i<kicks.length;i++){if(!collide(p,kicks[i],0,r)){p.x+=kicks[i];p.shape=r;return;}}}
+function merge(){cur.shape.forEach(function(row,y){row.forEach(function(v,x){if(v&&cur.y+y>=0)board[cur.y+y][cur.x+x]=cur.type;});});}
+function clearLines(){var cleared=0;for(var y=ROWS-1;y>=0;y--){if(board[y].every(function(c){return c;})){board.splice(y,1);board.unshift(new Array(COLS).fill(null));cleared++;y++;}}
+ if(cleared){lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=Math.floor(lines/10)+1;dropMs=Math.max(90,800-(level-1)*70);updateHud();}}
+function spawn(){cur=nextPiece||randPiece();nextPiece=randPiece();drawNext();if(collide(cur,0,0)){gameOver();}}
+function step(){if(collide(cur,0,1)){merge();clearLines();spawn();}else cur.y++;}
+function hardDrop(){while(!collide(cur,0,1)){cur.y++;score+=2;}updateHud();step();}
+function drawCell(c,x,y,size,color){c.fillStyle=color;c.beginPath();var r=5;c.roundRect(x*size+1,y*size+1,size-2,size-2,r);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.roundRect(x*size+4,y*size+3,size-8,7,3);c.fill();}
+function draw(){ctx.clearRect(0,0,300,600);ctx.strokeStyle='rgba(240,98,146,.12)';for(var x=1;x<COLS;x++){ctx.beginPath();ctx.moveTo(x*SIZE,0);ctx.lineTo(x*SIZE,600);ctx.stroke();}for(var y=1;y<ROWS;y++){ctx.beginPath();ctx.moveTo(0,y*SIZE);ctx.lineTo(300,y*SIZE);ctx.stroke();}
+ if(!board)return;
+ board.forEach(function(row,y){row.forEach(function(v,x){if(v)drawCell(ctx,x,y,SIZE,COLORS[v]);});});
+ if(cur&&playing){var ghost={type:cur.type,shape:cur.shape,x:cur.x,y:cur.y};while(!collide(ghost,0,1))ghost.y++;
+  ghost.shape.forEach(function(row,y){row.forEach(function(v,x){if(v&&ghost.y+y>=0){ctx.strokeStyle=COLORS[cur.type];ctx.lineWidth=2;ctx.strokeRect((ghost.x+x)*SIZE+3,(ghost.y+y)*SIZE+3,SIZE-6,SIZE-6);}});});
+  cur.shape.forEach(function(row,y){row.forEach(function(v,x){if(v&&cur.y+y>=0)drawCell(ctx,cur.x+x,cur.y+y,SIZE,COLORS[cur.type]);});});}}
+function drawNext(){nctx.clearRect(0,0,120,120);if(!nextPiece)return;var s=nextPiece.shape,size=24,ox=(120-s[0].length*size)/2/size,oy=(120-s.length*size)/2/size;
+ s.forEach(function(row,y){row.forEach(function(v,x){if(v)drawCell(nctx,ox+x,oy+y,size,COLORS[nextPiece.type]);});});}
+function updateHud(){document.getElementById('score').textContent=score;document.getElementById('lines').textContent=lines;document.getElementById('level').textContent=level;}
+function showOverlay(title,text,btn){var o=document.getElementById('overlay');document.getElementById('ovTitle').textContent=title;document.getElementById('ovText').textContent=text;document.getElementById('ovBtn').textContent=btn;o.classList.add('show');}
+function hideOverlay(){document.getElementById('overlay').classList.remove('show');}
+function start(){board=emptyBoard();score=0;lines=0;level=1;dropMs=800;acc=0;last=performance.now();nextPiece=randPiece();playing=true;paused=false;over=false;hideOverlay();spawn();updateHud();requestAnimationFrame(loop);}
+function gameOver(){playing=false;over=true;if(score>best){best=score;localStorage.setItem('michelle-tetris-best',best);document.getElementById('best').textContent=best;}
+ showOverlay('遊戲結束 🌸','你嘅分數係 '+score+'，消咗 '+lines+' 行。再嚟一次？','再玩一次');}
+function loop(t){if(!playing)return;if(!paused){acc+=t-last;if(acc>=dropMs){acc=0;step();}draw();}last=t;requestAnimationFrame(loop);}
+function act(k){if(!playing||paused)return;
+ if(k==='left'&&!collide(cur,-1,0))cur.x--;
+ else if(k==='right'&&!collide(cur,1,0))cur.x++;
+ else if(k==='rotate')rotate(cur);
+ else if(k==='down'){if(!collide(cur,0,1)){cur.y++;score+=1;updateHud();}else step();}
+ else if(k==='drop')hardDrop();
+ draw();}
+function togglePause(){if(!playing)return;paused=!paused;document.getElementById('pauseBtn').textContent=paused?'繼續':'暫停';
+ if(paused)showOverlay('暫停中','休息下，飲啖水 🌸','繼續遊戲');else{hideOverlay();last=performance.now();}}
+document.getElementById('startBtn').onclick=start;
+document.getElementById('ovBtn').onclick=function(){if(paused)togglePause();else start();};
+document.getElementById('pauseBtn').onclick=togglePause;
+document.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){act(b.dataset.k);});});
+document.addEventListener('keydown',function(e){var k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'rotate',ArrowDown:'down',' ':'drop'}[e.key];
+ if(k){e.preventDefault();act(k);}else if(e.key==='p'||e.key==='P')togglePause();});
+var tx=0,ty=0;
+cv.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+cv.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+ if(Math.abs(dx)<24&&Math.abs(dy)<24)act('rotate');
+ else if(Math.abs(dx)>Math.abs(dy))act(dx>0?'right':'left');
+ else act(dy>0?'drop':'rotate');},{passive:true});
+board=emptyBoard();draw();showOverlay('準備好未？ 🌸','撳「開始遊戲」就可以玩','開始遊戲');
+</script></body></html>
