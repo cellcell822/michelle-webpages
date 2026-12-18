@@ -47,7 +47,7 @@ button:active{transform:scale(.97)}button.ghost{background:#fff;color:#c2185b;bo
   <div class="panel"><h3>最高分 Best</h3><div class="big" id="best">0</div></div>
  </div>
 </div>
-<div class="controls"><button id="startBtn">開始 / 重新開始</button><button class="ghost" id="pauseBtn">暫停</button></div>
+<div class="controls"><button id="startBtn">開始 / 重新開始</button><button class="ghost" id="pauseBtn">暫停</button><button class="ghost" id="musicBtn">🎵 音樂：開</button></div>
 <div class="touch">
  <button data-k="left" aria-label="左">◀</button><button data-k="rotate" aria-label="旋轉">⟳</button><button data-k="right" aria-label="右">▶</button><button data-k="down" aria-label="加速下落">▼</button>
 </div>
@@ -70,7 +70,7 @@ function collide(p,dx,dy,shape){shape=shape||p.shape;for(var y=0;y<shape.length;
 function rotate(p){var s=p.shape,n=s.length,r=[];for(var y=0;y<n;y++){r.push([]);for(var x=0;x<n;x++)r[y].push(s[n-1-x][y]);}var kicks=[0,-1,1,-2,2];for(var i=0;i<kicks.length;i++){if(!collide(p,kicks[i],0,r)){p.x+=kicks[i];p.shape=r;return;}}}
 function merge(){cur.shape.forEach(function(row,y){row.forEach(function(v,x){if(v&&cur.y+y>=0)board[cur.y+y][cur.x+x]=cur.type;});});}
 function clearLines(){var cleared=0;for(var y=ROWS-1;y>=0;y--){if(board[y].every(function(c){return c;})){board.splice(y,1);board.unshift(new Array(COLS).fill(null));cleared++;y++;}}
- if(cleared){lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=Math.floor(lines/10)+1;dropMs=Math.max(90,800-(level-1)*70);updateHud();}}
+ if(cleared){sfx('clear');lines+=cleared;score+=[0,100,300,500,800][cleared]*level;level=Math.floor(lines/10)+1;dropMs=Math.max(90,800-(level-1)*70);updateHud();}}
 function spawn(){cur=nextPiece||randPiece();nextPiece=randPiece();drawNext();if(collide(cur,0,0)){gameOver();}}
 function step(){if(collide(cur,0,1)){merge();clearLines();spawn();}else cur.y++;}
 function hardDrop(){while(!collide(cur,0,1)){cur.y++;score+=2;}updateHud();step();}
@@ -86,19 +86,37 @@ function drawNext(){nctx.clearRect(0,0,120,120);if(!nextPiece)return;var s=nextP
 function updateHud(){document.getElementById('score').textContent=score;document.getElementById('lines').textContent=lines;document.getElementById('level').textContent=level;}
 function showOverlay(title,text,btn){var o=document.getElementById('overlay');document.getElementById('ovTitle').textContent=title;document.getElementById('ovText').textContent=text;document.getElementById('ovBtn').textContent=btn;o.classList.add('show');}
 function hideOverlay(){document.getElementById('overlay').classList.remove('show');}
-function start(){board=emptyBoard();score=0;lines=0;level=1;dropMs=800;acc=0;last=performance.now();nextPiece=randPiece();playing=true;paused=false;over=false;hideOverlay();spawn();updateHud();requestAnimationFrame(loop);}
-function gameOver(){playing=false;over=true;if(score>best){best=score;localStorage.setItem('michelle-tetris-best',best);document.getElementById('best').textContent=best;}
+function start(){board=emptyBoard();score=0;lines=0;level=1;dropMs=800;acc=0;last=performance.now();nextPiece=randPiece();playing=true;paused=false;over=false;hideOverlay();spawn();updateHud();audio();startMusic();requestAnimationFrame(loop);}
+function gameOver(){stopMusic();sfx('over');playing=false;over=true;if(score>best){best=score;localStorage.setItem('michelle-tetris-best',best);document.getElementById('best').textContent=best;}
  showOverlay('遊戲結束 🌸','你嘅分數係 '+score+'，消咗 '+lines+' 行。再嚟一次？','再玩一次');}
 function loop(t){if(!playing)return;if(!paused){acc+=t-last;if(acc>=dropMs){acc=0;step();}draw();}last=t;requestAnimationFrame(loop);}
 function act(k){if(!playing||paused)return;
- if(k==='left'&&!collide(cur,-1,0))cur.x--;
- else if(k==='right'&&!collide(cur,1,0))cur.x++;
- else if(k==='rotate')rotate(cur);
+ if(k==='left'&&!collide(cur,-1,0)){cur.x--;sfx('move');}
+ else if(k==='right'&&!collide(cur,1,0)){cur.x++;sfx('move');}
+ else if(k==='rotate'){rotate(cur);sfx('rotate');}
  else if(k==='down'){if(!collide(cur,0,1)){cur.y++;score+=1;updateHud();}else step();}
- else if(k==='drop')hardDrop();
+ else if(k==='drop'){hardDrop();sfx('drop');}
  draw();}
 function togglePause(){if(!playing)return;paused=!paused;document.getElementById('pauseBtn').textContent=paused?'繼續':'暫停';
- if(paused)showOverlay('暫停中','休息下，飲啖水 🌸','繼續遊戲');else{hideOverlay();last=performance.now();}}
+ if(paused){stopMusic();showOverlay('暫停中','休息下，飲啖水 🌸','繼續遊戲');else{hideOverlay();last=performance.now();startMusic();}}
+
+// --- Music (Web Audio, Korobeiniki melody) ---
+var AC=null,musicOn=true,musicTimer=null,noteIdx=0;
+var NOTES={E5:659.25,B4:493.88,C5:523.25,D5:587.33,A4:440,G4:392,F4:349.23,E4:329.63,D4:293.66,C4:261.63,G5:783.99,A5:880,F5:698.46};
+var MELODY=[['E5',2],['B4',1],['C5',1],['D5',2],['C5',1],['B4',1],['A4',2],['A4',1],['C5',1],['E5',2],['D5',1],['C5',1],['B4',3],['C5',1],['D5',2],['E5',2],['C5',2],['A4',2],['A4',2],['D5',2],['F5',1],['A5',2],['G5',1],['F5',1],['E5',3],['C5',1],['E5',2],['D5',1],['C5',1],['B4',2],['B4',1],['C5',1],['D5',2],['E5',2],['C5',2],['A4',2],['A4',2]];
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(freq,dur,type,vol,when){var ac=audio();if(!ac)return;var t=ac.currentTime+(when||0);var o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=freq;g.gain.setValueAtTime(vol||.05,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur);}
+function playNote(){if(!musicOn||!playing||paused)return;var n=MELODY[noteIdx%MELODY.length];noteIdx++;tone(NOTES[n[0]],n[1]*.21,'square',.045);tone(NOTES[n[0]]/2,n[1]*.21,'triangle',.03);musicTimer=setTimeout(playNote,n[1]*220);}
+function startMusic(){stopMusic();if(musicOn&&playing&&!paused)playNote();}
+function stopMusic(){if(musicTimer){clearTimeout(musicTimer);musicTimer=null;}}
+function sfx(kind){if(!musicOn)return;
+ if(kind==='move')tone(220,.05,'square',.02);
+ else if(kind==='rotate')tone(440,.07,'square',.03);
+ else if(kind==='drop')tone(160,.12,'triangle',.06);
+ else if(kind==='clear'){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,.16,'square',.05,i*.08);});}
+ else if(kind==='over'){[392,349.23,329.63,261.63].forEach(function(f,i){tone(f,.3,'triangle',.06,i*.22);});}}
+document.getElementById('musicBtn').onclick=function(){musicOn=!musicOn;this.textContent=musicOn?'🎵 音樂：開':'🔇 音樂：關';if(musicOn){audio();startMusic();}else stopMusic();};
+
 document.getElementById('startBtn').onclick=start;
 document.getElementById('ovBtn').onclick=function(){if(paused)togglePause();else start();};
 document.getElementById('pauseBtn').onclick=togglePause;
