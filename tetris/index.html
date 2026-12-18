@@ -21,7 +21,17 @@ button:active{transform:scale(.97)}button.ghost{background:#fff;color:#c2185b;bo
 .touch{display:grid;grid-template-columns:repeat(4,64px);gap:10px;justify-content:center;margin-top:14px}
 .touch button{padding:16px 0;font-size:20px;border-radius:16px}
 .keys{color:#a06a80;font-size:13px;margin-top:14px;line-height:1.7}
-@media(max-width:560px){.side{width:100%;flex-direction:row;flex-wrap:wrap}.panel{flex:1;min-width:100px}}
+@media(max-width:640px){
+ .wrap{padding:10px 8px 24px}h1{font-size:28px}.sub{margin-bottom:8px;font-size:14px}.back{font-size:14px}
+ .game{gap:8px;flex-wrap:nowrap;align-items:flex-start}
+ canvas#board{width:min(62vw,300px);height:auto}
+ .side{width:31vw;min-width:104px;gap:8px}.panel{padding:8px 6px;border-radius:12px}
+ .panel h3{font-size:11px}.panel .big{font-size:20px}
+ canvas#next{width:72px;height:72px}
+ .controls{margin-top:10px;gap:8px}.controls button{padding:10px 14px}
+ .touch{grid-template-columns:repeat(4,58px);gap:8px;margin-top:10px}.touch button{padding:13px 0}
+ .keys{display:none}
+}
 </style></head><body><div class="wrap">
 <a class="back" href="../index.html">← Back to Michelle's Webpages Index</a>
 <h1>Michelle's <em>Pink Tetris</em></h1><p class="sub">俄羅斯方塊 🌸 消行得分，挑戰高分！</p>
