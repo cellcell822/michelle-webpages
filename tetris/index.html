@@ -98,7 +98,7 @@ function act(k){if(!playing||paused)return;
  else if(k==='drop'){hardDrop();sfx('drop');}
  draw();}
 function togglePause(){if(!playing)return;paused=!paused;document.getElementById('pauseBtn').textContent=paused?'繼續':'暫停';
- if(paused){stopMusic();showOverlay('暫停中','休息下，飲啖水 🌸','繼續遊戲');else{hideOverlay();last=performance.now();startMusic();}}
+ if(paused){stopMusic();showOverlay('暫停中','休息下，飲啖水 🌸','繼續遊戲');}else{hideOverlay();last=performance.now();startMusic();}}
 
 // --- Music (Web Audio, Korobeiniki melody) ---
 var AC=null,musicOn=true,musicTimer=null,noteIdx=0;
