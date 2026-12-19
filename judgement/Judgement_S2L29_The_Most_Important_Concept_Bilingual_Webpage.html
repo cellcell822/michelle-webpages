@@ -306,5 +306,58 @@ function checkQuiz(){
  el.textContent='Your score: '+score+'/6. '+(score>=5?'Excellent! 你已掌握核心概念。':score>=3?'Good effort. Review the lesson and try again. 做得不錯，重溫內容再試。':'Keep learning and try again. 繼續學習，再試一次。');
 }
 </script>
+<!-- AI VOICE READER -->
+<style>
+#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:999px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#aiVoiceBar button{border:0;background:#fdeef5;color:#a45f7d;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer}
+#aiVoiceBar button.on{background:#d77da3;color:#fff}
+#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff}
+#aiVoiceBar .lbl{color:#a45f7d}
+</style>
+<div id="aiVoiceBar" role="region" aria-label="AI voice reader">
+<span class="lbl">🎧 AI朗讀</span>
+<button data-lang="en-GB">🇬🇧 UK</button>
+<button data-lang="en-US">🇺🇸 US</button>
+<button data-lang="zh-HK">廣東話</button>
+<button data-lang="zh-CN">普通話</button>
+<button id="aiPlay">▶ 讀</button>
+<button id="aiPause">⏸</button>
+<button id="aiStop">⏹</button>
+<select id="aiRate" aria-label="Speed"><option value="0.75">慢</option><option value="0.9" selected>正常</option><option value="1.1">快</option></select>
+</div>
+<script>
+(function(){
+var lang='en-GB',chunks=[],idx=0,playing=false;
+var bar=document.getElementById('aiVoiceBar');
+function pickVoice(l){var vs=speechSynthesis.getVoices();var pref={'en-GB':['en-GB','en_GB'],'en-US':['en-US','en_US'],'zh-HK':['zh-HK','yue','zh_HK'],'zh-CN':['zh-CN','zh_CN','cmn']}[l]||[l];
+for(var i=0;i<pref.length;i++){for(var j=0;j<vs.length;j++){if((vs[j].lang||'').toLowerCase().indexOf(pref[i].toLowerCase())===0)return vs[j];}}
+for(var k=0;k<vs.length;k++){if((vs[k].lang||'').toLowerCase().indexOf(l.slice(0,2))===0)return vs[k];}return null;}
+function pageText(){var els=document.querySelectorAll('h1,h2,h3,p,li,td,th,.card');var out=[];
+els.forEach(function(e){if(bar.contains(e))return;var t=(e.innerText||'').trim();if(!t)return;
+if(lang.indexOf('en')===0){if(e.classList&&e.classList.contains('cn'))return;}
+else{if(!(e.classList&&e.classList.contains('cn'))&&/[\u4e00-\u9fff]/.test(t)===false&&e.tagName==='P')return;}
+out.push(t);});
+return out.join('. ');}
+function split(t){var parts=t.match(/[^.!?。！？;；]+[.!?。！？;；]?/g)||[t];var res=[],cur='';
+parts.forEach(function(p){if((cur+p).length>220){if(cur)res.push(cur);cur=p;}else cur+=p;});if(cur)res.push(cur);return res;}
+function speakNext(){if(idx>=chunks.length){playing=false;document.getElementById('aiPlay').textContent='▶ 讀';return;}
+var u=new SpeechSynthesisUtterance(chunks[idx]);u.lang=lang;var v=pickVoice(lang);if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);
+u.onend=function(){idx++;if(playing)speakNext();};
+u.onerror=function(){idx++;if(playing)speakNext();};
+speechSynthesis.speak(u);}
+bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
+bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
+speechSynthesis.cancel();playing=false;idx=0;document.getElementById('aiPlay').textContent='▶ 讀';};});
+bar.querySelector('button[data-lang="en-GB"]').classList.add('on');
+document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
+if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 讀緊';return;}
+speechSynthesis.cancel();chunks=split(pageText());idx=0;playing=true;this.textContent='🔊 讀緊';speakNext();};
+document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
+document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();idx=0;document.getElementById('aiPlay').textContent='▶ 讀';};
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+})();
+</script>
+<!-- /AI VOICE READER -->
 </body>
 </html>
