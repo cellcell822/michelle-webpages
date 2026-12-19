@@ -37,7 +37,7 @@ button:active{transform:scale(.97)}button.ghost{background:#fff;color:#c2185b;bo
 <h1>Michelle's <em>Pink Tetris</em></h1><p class="sub">俄羅斯方塊 🌸 消行得分，挑戰高分！</p>
 <div class="game">
  <div class="boardbox"><canvas id="board" width="300" height="600"></canvas>
-  <div class="overlay" id="overlay"><b id="ovTitle">準備好未？</b><span id="ovText">撳「開始」就可以玩</span><button id="ovBtn">開始遊戲</button></div>
+  <div class="overlay" id="overlay"><b id="ovTitle">準備好了嗎？</b><span id="ovText">按「開始」即可遊玩</span><button id="ovBtn">開始遊戲</button></div>
  </div>
  <div class="side">
   <div class="panel"><h3>下一個 Next</h3><canvas id="next" width="120" height="120"></canvas></div>
@@ -52,7 +52,7 @@ button:active{transform:scale(.97)}button.ghost{background:#fff;color:#c2185b;bo
  <button data-k="left" aria-label="左">◀</button><button data-k="rotate" aria-label="旋轉">⟳</button><button data-k="right" aria-label="右">▶</button><button data-k="down" aria-label="加速下落">▼</button>
 </div>
 <div class="controls"><button class="ghost" data-k="drop">⬇ 直接跌落 (Space)</button></div>
-<p class="keys">鍵盤：← → 移動 · ↑ 旋轉 · ↓ 加速 · Space 直接跌落 · P 暫停<br>手機：用上面嘅按鈕，或者喺棋盤上滑動（左右移、上滑旋轉、下滑跌落）</p>
+<p class="keys">鍵盤：← → 移動 · ↑ 旋轉 · ↓ 加速 · Space 直接跌落 · P 暫停<br>手機：使用上面的按鈕，或在棋盤上滑動（左右移動、上滑旋轉、下滑落下）</p>
 </div>
 <script>
 var COLS=10,ROWS=20,SIZE=30;
@@ -88,7 +88,7 @@ function showOverlay(title,text,btn){var o=document.getElementById('overlay');do
 function hideOverlay(){document.getElementById('overlay').classList.remove('show');}
 function start(){board=emptyBoard();score=0;lines=0;level=1;dropMs=800;acc=0;last=performance.now();nextPiece=randPiece();playing=true;paused=false;over=false;hideOverlay();spawn();updateHud();audio();startMusic();requestAnimationFrame(loop);}
 function gameOver(){stopMusic();sfx('over');playing=false;over=true;if(score>best){best=score;localStorage.setItem('michelle-tetris-best',best);document.getElementById('best').textContent=best;}
- showOverlay('遊戲結束 🌸','你嘅分數係 '+score+'，消咗 '+lines+' 行。再嚟一次？','再玩一次');}
+ showOverlay('遊戲結束 🌸','你的分數是 '+score+'，消除了 '+lines+' 行。再玩一次？','再玩一次');}
 function loop(t){if(!playing)return;if(!paused){acc+=t-last;if(acc>=dropMs){acc=0;step();}draw();}last=t;requestAnimationFrame(loop);}
 function act(k){if(!playing||paused)return;
  if(k==='left'&&!collide(cur,-1,0)){cur.x--;sfx('move');}
@@ -129,5 +129,5 @@ cv.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx
  if(Math.abs(dx)<24&&Math.abs(dy)<24)act('rotate');
  else if(Math.abs(dx)>Math.abs(dy))act(dx>0?'right':'left');
  else act(dy>0?'drop':'rotate');},{passive:true});
-board=emptyBoard();draw();showOverlay('準備好未？ 🌸','撳「開始遊戲」就可以玩','開始遊戲');
+board=emptyBoard();draw();showOverlay('準備好了嗎？ 🌸','按「開始遊戲」即可遊玩','開始遊戲');
 </script></body></html>

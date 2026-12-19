@@ -314,13 +314,13 @@ function gradeQuiz(){const ans={q1:"b",q2:"a",q3:"b",q4:"a",q5:"b",q6:"b"};let s
 .aiTap{cursor:pointer}
 </style>
 <div id="aiVoiceBar" role="region" aria-label="AI voice reader">
-<span class="lbl">🎧 AI朗讀（撳任何一段即由嗰度讀）</span>
+<span class="lbl">🎧 AI朗讀（按任何一段即由該段開始）</span>
 <button data-lang="en-GB">🇬🇧 UK</button>
 <button data-lang="en-US">🇺🇸 US</button>
 <button data-lang="zh-HK">廣東話</button>
 <button data-lang="zh-CN">普通話</button>
 <select id="aiVoice" aria-label="Choose voice 揀聲音"></select>
-<button id="aiTest">試聲</button>
+<button id="aiTest">試聽</button>
 <button id="aiPlay">▶ 讀</button>
 <button id="aiPause">⏸</button>
 <button id="aiStop">⏹</button>
@@ -335,7 +335,7 @@ if(!out.length&&l==='zh-HK')out=vs.filter(function(v){return /yue|hk/i.test(v.la
 if(!out.length)out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.slice(0,2))===0;});
 return out;}
 function fillVoices(){var vs=voicesFor(lang);sel.innerHTML='';
-if(!vs.length){var o=document.createElement('option');o.textContent='(冇呢種語音)';sel.appendChild(o);return;}
+if(!vs.length){var o=document.createElement('option');o.textContent='(沒有此語音)';sel.appendChild(o);return;}
 vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |Apple /g,'')+(v.default?' ★':'');sel.appendChild(o);});
 try{var saved=localStorage.getItem('aiVoice-'+lang);if(saved&&vs.some(function(v){return v.name===saved;}))sel.value=saved;}catch(e){}}
 function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].name===sel.value)return vs[i];}
