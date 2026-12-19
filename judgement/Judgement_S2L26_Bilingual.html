@@ -37,10 +37,10 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px}
 <footer style="text-align:center;color:#776b78;font-size:.87rem;padding:10px">Judgement S2L26 · Michelle's revision page 🌸</footer>
 </main><!-- AI VOICE READER -->
 <style>
-#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:999px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:22px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
 #aiVoiceBar button{border:0;background:#fdeef5;color:#a45f7d;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer}
 #aiVoiceBar button.on{background:#d77da3;color:#fff}
-#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff}
+#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff;max-width:180px}
 #aiVoiceBar .lbl{color:#a45f7d}
 </style>
 <div id="aiVoiceBar" role="region" aria-label="AI voice reader">
@@ -49,6 +49,8 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px}
 <button data-lang="en-US">🇺🇸 US</button>
 <button data-lang="zh-HK">廣東話</button>
 <button data-lang="zh-CN">普通話</button>
+<select id="aiVoice" aria-label="Choose voice 揀聲音"></select>
+<button id="aiTest">試聲</button>
 <button id="aiPlay">▶ 讀</button>
 <button id="aiPause">⏸</button>
 <button id="aiStop">⏹</button>
@@ -57,34 +59,45 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px}
 <script>
 (function(){
 var lang='en-GB',chunks=[],idx=0,playing=false;
-var bar=document.getElementById('aiVoiceBar');
-function pickVoice(l){var vs=speechSynthesis.getVoices();var pref={'en-GB':['en-GB','en_GB'],'en-US':['en-US','en_US'],'zh-HK':['zh-HK','yue','zh_HK'],'zh-CN':['zh-CN','zh_CN','cmn']}[l]||[l];
-for(var i=0;i<pref.length;i++){for(var j=0;j<vs.length;j++){if((vs[j].lang||'').toLowerCase().indexOf(pref[i].toLowerCase())===0)return vs[j];}}
-for(var k=0;k<vs.length;k++){if((vs[k].lang||'').toLowerCase().indexOf(l.slice(0,2))===0)return vs[k];}return null;}
+var bar=document.getElementById('aiVoiceBar'),sel=document.getElementById('aiVoice');
+function voicesFor(l){var vs=speechSynthesis.getVoices();var out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.toLowerCase())===0;});
+if(!out.length&&l==='zh-HK')out=vs.filter(function(v){return /yue|hk/i.test(v.lang+' '+v.name);});
+if(!out.length)out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.slice(0,2))===0;});
+return out;}
+function fillVoices(){var vs=voicesFor(lang);sel.innerHTML='';
+if(!vs.length){var o=document.createElement('option');o.textContent='(冇呢種語音)';sel.appendChild(o);return;}
+vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |Apple /g,'')+(v.default?' ★':'');sel.appendChild(o);});
+try{var saved=localStorage.getItem('aiVoice-'+lang);if(saved&&vs.some(function(v){return v.name===saved;}))sel.value=saved;}catch(e){}}
+function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].name===sel.value)return vs[i];}
+var f=voicesFor(lang);return f.length?f[0]:null;}
+sel.onchange=function(){try{localStorage.setItem('aiVoice-'+lang,sel.value);}catch(e){}};
+document.getElementById('aiTest').onclick=function(){speechSynthesis.cancel();playing=false;
+var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，呢把係廣東話聲。','zh-CN':'你好 Michelle，这是普通话声音。'}[lang];
+var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
 function pageText(){var els=document.querySelectorAll('h1,h2,h3,p,li,td,th,.card');var out=[];
 els.forEach(function(e){if(bar.contains(e))return;var t=(e.innerText||'').trim();if(!t)return;
 if(lang.indexOf('en')===0){if(e.classList&&e.classList.contains('cn'))return;}
 else{if(!(e.classList&&e.classList.contains('cn'))&&/[\u4e00-\u9fff]/.test(t)===false&&e.tagName==='P')return;}
-out.push(t);});
-return out.join('. ');}
+out.push(t);});return out.join('. ');}
 function split(t){var parts=t.match(/[^.!?。！？;；]+[.!?。！？;；]?/g)||[t];var res=[],cur='';
 parts.forEach(function(p){if((cur+p).length>220){if(cur)res.push(cur);cur=p;}else cur+=p;});if(cur)res.push(cur);return res;}
 function speakNext(){if(idx>=chunks.length){playing=false;document.getElementById('aiPlay').textContent='▶ 讀';return;}
-var u=new SpeechSynthesisUtterance(chunks[idx]);u.lang=lang;var v=pickVoice(lang);if(v)u.voice=v;
+var u=new SpeechSynthesisUtterance(chunks[idx]);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
 u.rate=parseFloat(document.getElementById('aiRate').value);
 u.onend=function(){idx++;if(playing)speakNext();};
 u.onerror=function(){idx++;if(playing)speakNext();};
 speechSynthesis.speak(u);}
 bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
 bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
-speechSynthesis.cancel();playing=false;idx=0;document.getElementById('aiPlay').textContent='▶ 讀';};});
+speechSynthesis.cancel();playing=false;idx=0;document.getElementById('aiPlay').textContent='▶ 讀';fillVoices();};});
 bar.querySelector('button[data-lang="en-GB"]').classList.add('on');
 document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
 if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 讀緊';return;}
 speechSynthesis.cancel();chunks=split(pageText());idx=0;playing=true;this.textContent='🔊 讀緊';speakNext();};
 document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
 document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();idx=0;document.getElementById('aiPlay').textContent='▶ 讀';};
-if('speechSynthesis' in window)speechSynthesis.getVoices();
+if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;}
 })();
 </script>
 <!-- /AI VOICE READER -->
