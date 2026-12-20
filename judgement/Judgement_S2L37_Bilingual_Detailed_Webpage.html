@@ -325,7 +325,7 @@ function gradeQuiz(){
 <button data-lang="en-US">🇺🇸 US</button>
 <button data-lang="zh-HK">廣東話</button>
 <button data-lang="zh-CN">普通話</button>
-<select id="aiVoice" aria-label="Choose voice 揀聲音"></select>
+<select id="aiVoice" aria-label="Choose voice 選擇語音"></select>
 <button id="aiTest">試聽</button>
 <button id="aiPlay">▶ 讀</button>
 <button id="aiPause">⏸</button>
@@ -348,7 +348,7 @@ function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;
 var f=voicesFor(lang);return f.length?f[0]:null;}
 sel.onchange=function(){try{localStorage.setItem('aiVoice-'+lang,sel.value);}catch(e){}};
 document.getElementById('aiTest').onclick=function(){speechSynthesis.cancel();playing=false;
-var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，呢把係廣東話聲。','zh-CN':'你好 Michelle，这是普通话声音。'}[lang];
+var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，這是廣東話語音。','zh-CN':'你好 Michelle，這是普通話語音。'}[lang];
 var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
 u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
 var readEls=[],readPos=0;
