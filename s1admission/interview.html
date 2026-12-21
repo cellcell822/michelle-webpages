@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S1 Admission 面試訓練 — 中文十題・英文自我介紹・Read Aloud</title>
+<style>
+:root{--pink:#e75480;--rose:#c2185b;--soft:#fff0f5;--soft2:#ffe4ec;--ink:#392f39;--muted:#7a6a72;--line:#f3c6d3;--gold:#b8860b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.8 "Noto Serif TC",Georgia,serif;color:var(--ink);background:linear-gradient(#fff5f9,#fff 45%)}
+.wrap{max-width:960px;margin:auto;padding:22px 16px 60px}
+header{text-align:center;padding:32px 16px 20px;background:linear-gradient(135deg,#ffd6e7,#fff0f5);border:1px solid var(--line);border-radius:22px}
+h1{margin:0 0 8px;font-size:clamp(24px,5vw,36px);color:var(--rose)} .sub{color:var(--muted)}
+h2{color:var(--rose);border-left:6px solid var(--pink);padding-left:10px;margin:36px 0 12px}
+h3{color:var(--rose);margin:6px 0 8px;font-size:19px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 4px 18px rgba(231,84,128,.08)}
+.tag{display:inline-block;background:var(--soft2);color:var(--rose);border-radius:999px;padding:2px 12px;font-size:13px;margin:2px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:bold;margin-right:8px}
+.q{font-size:18px;font-weight:bold}
+.goal{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0}
+.sample{background:#fffafc;border:1px dashed var(--pink);border-radius:12px;padding:12px 16px;margin:10px 0}
+.blank{color:var(--rose);font-weight:bold;background:var(--soft2);border-radius:6px;padding:0 6px}
+ul{padding-left:22px} li{margin:5px 0} .small{font-size:13px;color:var(--muted)}
+.btn{display:inline-block;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:15px;cursor:pointer;margin:4px 4px 4px 0;min-height:44px;font-family:inherit}
+.btn.alt{background:#fff;color:var(--rose);border:1.5px solid var(--pink)}
+.btn.on{background:var(--rose)}
+.nav{position:sticky;top:0;background:rgba(255,245,249,.95);backdrop-filter:blur(6px);padding:10px 6px;z-index:5;border-bottom:1px solid var(--line);text-align:center}
+.nav a{color:var(--rose);text-decoration:none;margin:0 8px;font-weight:bold;font-size:15px}
+.timer{font-size:26px;font-weight:bold;color:var(--rose);min-width:76px;display:inline-block;text-align:center}
+.sent{cursor:pointer;border-radius:6px;padding:1px 2px}.sent:hover,.sent.playing{background:var(--soft2)}
+.passage{font-size:18px;line-height:2}
+.emoji-scene{font-size:44px;text-align:center;letter-spacing:8px;padding:14px;background:var(--soft);border-radius:14px}
+footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--rose)}
+@media print{.nav,.btn{display:none}}
+</style></head><body>
+<div class="nav"><a href="index.html">← 選校比較</a><a href="#chinese">中文訓練十題</a><a href="#english">English</a><a href="#readaloud">Read Aloud</a><a href="#qa">English Q&amp;A</a></div>
+<div class="wrap">
+<header><h1>🎤 S1 Admission 面試訓練</h1>
+<p class="sub">中文面試訓練十題・英文自我介紹・English Read Aloud<br>為王少清（英語個人面試＋粵語小組討論）、可風（表達與內容）及培僑評估練習而設</p>
+<p><span class="tag">按 🔊 聆聽範例</span><span class="tag">計時練習</span><span class="tag">填空框架，自行填入個人資料</span></p>
+<p>英文語音：
+<button class="btn voice-toggle on" data-voice="en-GB">🇬🇧 UK English</button>
+<button class="btn voice-toggle alt" data-voice="en-US">🇺🇸 US English</button>
+<button class="btn alt" id="stopBtn">⏹ 停止朗讀</button></p>
+</header>
+
+<div class="card"><h3>⏱ 通用計時器</h3>
+<p><span class="timer" id="timerDisplay">01:00</span>
+<button class="btn" data-timer="60">1 分鐘</button>
+<button class="btn" data-timer="90">1 分 30 秒</button>
+<button class="btn" data-timer="120">2 分鐘</button>
+<button class="btn alt" id="timerStop">停止計時</button></p>
+<p class="small">練習方法：先聽範例，再用自己的資料填空朗讀，最後開計時器，不看稿說一次。目標是自然、有條理，不是背誦。</p></div>
+
+<h2 id="chinese">中文面試訓練（十題）</h2>
+<p class="small">範例以書面語寫成，面試時以粵語自然說出即可。按 🔊 可聽粵語朗讀。</p>
+
+<div class="card"><h3><span class="num">1</span>自我介紹（1 分鐘中文版）</h3>
+<p class="q">題目：請用一分鐘介紹自己。</p>
+<div class="goal"><b>訓練目標：</b>有條理地說出姓名、學校、性格、興趣、強項與升中期望，開場留下好印象。</div>
+<div class="sample"><b>框架：</b>問候 → 姓名學校 → 性格 → 興趣／強項 → 例子 → 期望<br>
+「各位老師好，我是<span class="blank">＿＿＿＿</span>，來自<span class="blank">＿＿＿＿小學</span>。我是一個<span class="blank">＿＿＿＿（例如：開朗、細心、好奇心強）</span>的人。平日我喜歡<span class="blank">＿＿＿＿</span>，也參加了<span class="blank">＿＿＿＿</span>。我最自豪的是<span class="blank">＿＿＿＿</span>，因為它教會我<span class="blank">＿＿＿＿</span>。升上中學後，我希望<span class="blank">＿＿＿＿</span>，並認識更多朋友，一起進步。謝謝。」<br>
+<button class="btn say" data-lang="yue" data-text="各位老師好，我來自一所小學。我是一個開朗而好奇心強的人。平日我喜歡閱讀和運動，也參加了學校的課外活動。我最自豪的是自己做事有毅力，遇到困難不會輕易放棄。升上中學後，我希望學得更好，並認識更多朋友，一起進步。謝謝。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>填好空格，朗讀兩次，再開 1 分鐘計時不看稿說一次；錄音聽回，刪去「嗯、咁、即係」等口頭禪。</p>
+<p><b>評分要點：</b>儀容態度、眼神接觸、聲量適中、內容有次序、時間控制（約 50–70 秒最佳）。</p></div>
+
+<div class="card"><h3><span class="num">2</span>為甚麼選擇本校？</h3>
+<p class="q">題目：你為甚麼想入讀我們學校？</p>
+<div class="goal"><b>訓練目標：</b>顯示對學校的認識與真誠動機，避免只說「成績好、近屋企」。</div>
+<div class="sample"><b>框架：</b>學校特點 → 與自己的配合 → 具體期望<br>
+「我選擇貴校，是因為<span class="blank">＿＿＿＿（學校特點：例如英語學習環境／課外活動豐富／重視品格）</span>。我本身<span class="blank">＿＿＿＿</span>，相信在這裏可以<span class="blank">＿＿＿＿</span>。我特別希望參加<span class="blank">＿＿＿＿（學會／校隊）</span>，也希望在<span class="blank">＿＿＿＿科目</span>上更進一步。」<br>
+<button class="btn say" data-lang="yue" data-text="我選擇貴校，是因為學校重視英語學習和全人發展，課外活動也很豐富。我本身喜歡學習新事物，也喜歡和同學合作，相信在這裏可以發揮所長。我特別希望參加學校的學會活動，並在英文科上更進一步。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>為王少清、可風、培僑各寫一個版本，每間至少說出兩個真實特點；計時 1 分鐘。</p>
+<p><b>評分要點：</b>動機真誠、認識學校、與個人特質連結；切忌背誦學校宣傳口號。</p></div>
+
+<div class="card"><h3><span class="num">3</span>你的優點與缺點</h3>
+<p class="q">題目：你認為自己最大的優點和缺點是甚麼？</p>
+<div class="goal"><b>訓練目標：</b>誠實自省，缺點要附改善方法，顯示成熟態度。</div>
+<div class="sample"><b>框架：</b>優點＋例子；缺點＋改善行動<br>
+「我的優點是<span class="blank">＿＿＿＿</span>。例如<span class="blank">＿＿＿＿（具體事例）</span>。我的缺點是<span class="blank">＿＿＿＿（例如：有時太心急／怕在多人面前說話）</span>，所以我現在<span class="blank">＿＿＿＿（改善方法）</span>，情況已經慢慢進步。」<br>
+<button class="btn say" data-lang="yue" data-text="我的優點是做事認真，答應了的事情會盡力完成。我的缺點是有時太心急，未想清楚便開始。現在我會先列出步驟，再慢慢做，情況已經進步了。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>優點、缺點各準備一個真實小例子；家人追問「可以舉例嗎？」時要答得出。</p>
+<p><b>評分要點：</b>不自誇、不自貶；缺點不是致命弱點，並有實際改善行動。</p></div>
+
+<div class="card"><h3><span class="num">4</span>最難忘的學習經歷</h3>
+<p class="q">題目：分享一次最難忘的學習經歷，你學到了甚麼？</p>
+<div class="goal"><b>訓練目標：</b>用故事結構（起因—經過—結果—反思）表達，顯示學習態度。</div>
+<div class="sample"><b>框架：</b>「最難忘的一次是<span class="blank">＿＿＿＿</span>。當時<span class="blank">＿＿＿＿（遇到的困難）</span>，我<span class="blank">＿＿＿＿（怎樣應對）</span>。最後<span class="blank">＿＿＿＿（結果）</span>。這件事令我明白<span class="blank">＿＿＿＿（道理）</span>。」<br>
+<button class="btn say" data-lang="yue" data-text="最難忘的一次，是我參加朗誦比賽。起初我很緊張，經常忘記台詞。後來我每天練習，又請老師給我意見。最後我順利完成比賽。這件事令我明白，準備充足，自信心自然會來。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>選一件真事，用四格漫畫畫出起因、困難、行動、結果，再計時 90 秒說出。</p>
+<p><b>評分要點：</b>故事完整、有反思；重點在學到甚麼，不在獎項大小。</p></div>
+
+<div class="card"><h3><span class="num">5</span>課外活動與獎項分享</h3>
+<p class="q">題目：介紹一項你最喜歡的課外活動，或一個你最自豪的獎項。</p>
+<div class="goal"><b>訓練目標：</b>把活動經歷連繫到品格與能力（毅力、合作、領導），呼應 portfolio。</div>
+<div class="sample"><b>框架：</b>「我參加了<span class="blank">＿＿＿＿</span>已有<span class="blank">＿＿</span>年。起初<span class="blank">＿＿＿＿</span>，後來<span class="blank">＿＿＿＿</span>。我曾獲得<span class="blank">＿＿＿＿</span>，但最寶貴的是學會了<span class="blank">＿＿＿＿</span>。升中後我希望繼續<span class="blank">＿＿＿＿</span>。」<br>
+<button class="btn say" data-lang="yue" data-text="我參加了學校的合唱團，學會了聆聽別人，也學會了合作。雖然練習有時很辛苦，但站在台上和同學一起唱歌，感覺非常開心。升上中學後，我希望繼續參加音樂活動。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>對照獎狀 portfolio，每項活動準備 30 秒版本；只挑最有代表性的兩至三項深入講。</p>
+<p><b>評分要點：</b>真誠投入、有持續性；能說出學到的品格，而非只列獎項名稱。</p></div>
+
+<div class="card"><h3><span class="num">6</span>小組討論：學校應否容許學生帶手機？</h3>
+<p class="q">題目：你贊成還是反對學生帶手機回校？為甚麼？（小組討論）</p>
+<div class="goal"><b>訓練目標：</b>表達立場、提出理據、聆聽並回應同學，不搶話（王少清小組討論重點）。</div>
+<div class="sample"><b>贊成理據：</b>方便聯絡家長、查資料學習、緊急情況求助。<br>
+<b>反對理據：</b>上課分心、沉迷遊戲、拍攝引起私隱問題、比較心理。<br>
+<b>折衷立場（推薦）：</b>「我認為可以帶，但要守規矩：上課時關機並交由老師保管，放學才使用。這樣既方便聯絡，又不影響學習。」<br>
+<button class="btn say" data-lang="yue" data-text="我認為學生可以帶手機回校，但必須守規矩。上課時要關機，放學才可以使用。這樣既方便聯絡家長，又不會影響學習。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>與家人分飾正反兩方，各說 1 分鐘；練習開場白「我同意／我有不同看法，因為……」及總結「綜合大家意見……」。</p>
+<p><b>評分要點：</b>聆聽、輪流發言、回應他人觀點、理據清晰；聲量最大不等於最好。</p></div>
+
+<div class="card"><h3><span class="num">7</span>小組討論：午膳外出還是留校？</h3>
+<p class="q">題目：中學生午膳應該外出用膳，還是留在學校？</p>
+<div class="goal"><b>訓練目標：</b>就貼身生活議題平衡自由與安全，提出有條件的立場。</div>
+<div class="sample"><b>外出好處：</b>食物選擇多、學習獨立、與同學增進感情。<br>
+<b>留校好處：</b>安全、節省時間、飲食較健康、減少花費。<br>
+<b>折衷立場（推薦）：</b>「我認為低年級應留校，先適應中學生活；高年級較成熟，可以外出，但要準時回校。自由和責任要一起學習。」<br>
+<button class="btn say" data-lang="yue" data-text="我認為低年級學生應該留校午膳，先適應中學生活。高年級同學較成熟，可以外出用膳，但必須準時回校。自由和責任，應該一起學習。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>列出正反各三個理據，再用「雖然……但是……」句式說出折衷立場，計時 1 分鐘。</p>
+<p><b>評分要點：</b>考慮安全、健康、時間、責任感；立場有條件、有分寸。</p></div>
+
+<div class="card"><h3><span class="num">8</span>情境題：與同學意見不合／被誤會</h3>
+<p class="q">題目：小組功課時與同學意見不合，或被同學誤會，你會怎樣處理？</p>
+<div class="goal"><b>訓練目標：</b>顯示情緒管理、溝通與合作能力，校風品格考核重點。</div>
+<div class="sample"><b>框架：</b>冷靜 → 聆聽 → 表達 → 尋求共識／老師協助<br>
+「我會先冷靜，聽清楚同學的想法，再平心靜氣說出自己的意見。如果大家目標一致，只是方法不同，可以比較哪個方法較好，或分工合作。若被誤會，我會主動解釋；若仍解決不到，我會請老師幫忙，而不是吵架或不理睬對方。」<br>
+<button class="btn say" data-lang="yue" data-text="我會先冷靜，聽清楚同學的想法，再平心靜氣說出自己的意見。如果仍然解決不到，我會請老師幫忙，而不是吵架。因為合作比勝負更重要。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>家人扮演同學提出反對意見，練習不打斷、不用負面字眼回應。</p>
+<p><b>評分要點：</b>冷靜、尊重、主動溝通；不推卸責任、不說同學壞話。</p></div>
+
+<div class="card"><h3><span class="num">9</span>時事／生活題：人工智能與學習</h3>
+<p class="q">題目：人工智能對學習有甚麼幫助與風險？學生應怎樣使用？</p>
+<div class="goal"><b>訓練目標：</b>就時事議題平衡利弊，顯示獨立思考（可風表達與內容重點）。</div>
+<div class="sample"><b>幫助：</b>隨時解答問題、練習英文對話、整理資料、按程度出練習。<br>
+<b>風險：</b>答案可能出錯、抄襲功課、減少自己思考、沉迷螢幕。<br>
+<b>立場：</b>「人工智能是好幫手，但不是代替思考的工具。我會用它查資料和練習，再自己判斷答案是否正確。功課要自己完成，才真正學到知識。」<br>
+<button class="btn say" data-lang="yue" data-text="人工智能可以幫助我們查資料和練習英文，但答案有時會出錯。如果只抄答案，便學不到知識。我認為應該用它來輔助學習，自己也要思考和判斷。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>每週選一則新聞，用「好處、風險、我的看法」三段式說 90 秒。</p>
+<p><b>評分要點：</b>利弊兼備、有個人判斷；不人云亦云。</p></div>
+
+<div class="card"><h3><span class="num">10</span>看圖說話訓練</h3>
+<p class="q">題目：看圖說話——描述圖中情景，並說出你的感受或聯想。（培僑評估常見）</p>
+<div class="goal"><b>訓練目標：</b>有次序地觀察（人物、地點、動作、心情），再加上聯想與感受。</div>
+<div class="emoji-scene">🏃‍♀️ 🐰 🐍 💨 🏅</div>
+<div class="sample"><b>框架：</b>整體 → 細節 → 感受／聯想<br>
+「圖中是一場運動會。有同學像兔子一樣蹦蹦跳跳，有同學扭腰做體操，大家跑得像一陣風。我覺得運動會充滿活力，也令我想起……（聯想自己的經歷）。運動不但令身體健康，也教會我們堅持和合作。」<br>
+<button class="btn say" data-lang="yue" data-text="圖中是一場運動會。同學們有的跑步，有的跳躍，個個充滿活力。我覺得運動不但令身體健康，也教會我們堅持和合作。">🔊 聽範例（粵語）</button></div>
+<p><b>練習方法：</b>每日選一幅圖（或上列 emoji 情景），先默看 20 秒，再計時 1 分鐘描述；用「首先、然後、最後」連接。</p>
+<p><b>評分要點：</b>觀察細緻、次序清楚、有感受聯想；不只逐件物件點名。</p></div>
+
+<h2 id="english">English Interview Training</h2>
+<div class="card"><h3>🗣 English Self-Introduction (1 minute)</h3>
+<p class="q">Question: Please introduce yourself.</p>
+<div class="goal"><b>Goal:</b> Greeting → name &amp; school → personality → interests → strength with example → hope for secondary school.</div>
+<div class="sample"><b>Framework:</b><br>
+“Good morning, teachers. My name is <span class="blank">＿＿＿＿</span>, and I study at <span class="blank">＿＿＿＿ Primary School</span>. I am a <span class="blank">＿＿＿＿ (cheerful / careful / curious)</span> person. In my free time, I enjoy <span class="blank">＿＿＿＿</span>, and I am a member of <span class="blank">＿＿＿＿</span>. I am proud of <span class="blank">＿＿＿＿</span> because it taught me <span class="blank">＿＿＿＿</span>. In secondary school, I hope to <span class="blank">＿＿＿＿</span> and make new friends. Thank you.”<br>
+<button class="btn say" data-lang="en" data-text="Good morning, teachers. I am a cheerful and curious person. In my free time, I enjoy reading and doing sports. I am proud of my hard work because it taught me never to give up easily. In secondary school, I hope to learn more and make new friends. Thank you.">🔊 Listen to sample</button></div>
+<p><b>Practice:</b> Fill in the blanks, read aloud twice, then use the 1-minute timer without looking. Smile and keep eye contact.</p>
+<p><b>Scoring points:</b> Clear pronunciation, natural pace, correct grammar in simple sentences, confident attitude.</p></div>
+
+<h2 id="readaloud">📖 English Read Aloud</h2>
+<p class="small">按整段 🔊 聽全段，或按任何一句聽該句。先聆聽，再跟讀，最後計時朗讀。注意停頓、重音與尾音。</p>
+
+<div class="card"><h3>Passage 1 — My School Life</h3>
+<p class="passage" data-passage>
+<span class="sent">I enjoy my school life very much.</span>
+<span class="sent">Every morning, I greet my teachers and friends with a smile.</span>
+<span class="sent">My favourite subjects are English and science because they help me understand the world.</span>
+<span class="sent">During recess, I play with my classmates and share snacks with them.</span>
+<span class="sent">Although homework is sometimes difficult, I try my best and ask questions when I need help.</span>
+<span class="sent">School is not only a place for learning knowledge, but also a place for learning how to be kind and responsible.</span>
+</p>
+<button class="btn say-passage">🔊 Listen to whole passage</button>
+<p><b>Pronunciation tips:</b> “favourite” 重音在第一音節；“although” 尾音要清楚；長句在逗號處稍停。</p></div>
+
+<div class="card"><h3>Passage 2 — Food and Family</h3>
+<p class="passage" data-passage>
+<span class="sent">Food brings my family together.</span>
+<span class="sent">On Sundays, we often cook at home or try a new restaurant in our neighbourhood.</span>
+<span class="sent">My father loves spicy food, while my mother prefers light and healthy dishes.</span>
+<span class="sent">I enjoy tasting different kinds of food because every dish tells a story.</span>
+<span class="sent">Sharing a meal is more than eating; it is a time to talk, laugh and care for one another.</span>
+<span class="sent">That is why I believe good food makes a happy family.</span>
+</p>
+<button class="btn say-passage">🔊 Listen to whole passage</button>
+<p><b>Pronunciation tips:</b> “neighbourhood” 慢慢讀清音節；“while” 與 “will” 要分清；句末語調下降。</p></div>
+
+<div class="card"><h3>Passage 3 — Protecting Our Environment</h3>
+<p class="passage" data-passage>
+<span class="sent">Our Earth is beautiful, but it needs our protection.</span>
+<span class="sent">We can save water, recycle paper and plastic, and bring our own bags when we go shopping.</span>
+<span class="sent">Trees give us fresh air and homes for animals, so we should not waste paper.</span>
+<span class="sent">If everyone does a little, together we can make a big difference.</span>
+<span class="sent">I hope children in the future can still enjoy blue skies, green hills and clean rivers.</span>
+</p>
+<button class="btn say-passage">🔊 Listen to whole passage</button>
+<p><b>Pronunciation tips:</b> “environment” 重音在第二音節；“recycle” 讀清 r 音；列舉時每項稍停。</p></div>
+
+<h2 id="qa">💬 Common English Q&amp;A (10 Questions)</h2>
+<div class="card"><ol>
+<li><b>What is your favourite subject? Why?</b><br><span class="small">Frame: My favourite subject is ___ because ___. I enjoy ___ in class.</span> <button class="btn say" data-lang="en" data-text="My favourite subject is English because I love reading stories and talking with people from different places.">🔊</button></li>
+<li><b>What do you do in your free time?</b><br><span class="small">Frame: In my free time, I like ___. It helps me ___.</span> <button class="btn say" data-lang="en" data-text="In my free time, I like reading and playing sports. They help me relax and stay healthy.">🔊</button></li>
+<li><b>Tell me about your best friend.</b><br><span class="small">Frame: My best friend is ___. She/He is ___. We often ___ together.</span> <button class="btn say" data-lang="en" data-text="My best friend is kind and helpful. We often study and play together after school.">🔊</button></li>
+<li><b>Why do you want to study in our school?</b><br><span class="small">Frame: I want to study here because ___. I hope to join ___.</span> <button class="btn say" data-lang="en" data-text="I want to study here because the school has a good English learning environment and many activities. I hope to join a school club and make new friends.">🔊</button></li>
+<li><b>What is your strength?</b><br><span class="small">Frame: I am good at ___. For example, ___.</span> <button class="btn say" data-lang="en" data-text="I am good at working with others. For example, in group projects, I listen to my classmates and share ideas.">🔊</button></li>
+<li><b>How do you feel about starting secondary school?</b><br><span class="small">Frame: I feel excited but a little nervous because ___. I will ___.</span> <button class="btn say" data-lang="en" data-text="I feel excited but a little nervous because everything will be new. I will be brave and ask teachers for help when I need it.">🔊</button></li>
+<li><b>What book have you read recently?</b><br><span class="small">Frame: Recently I read ___. It is about ___. I learned ___.</span> <button class="btn say" data-lang="en" data-text="Recently I read a story about a brave girl. I learned that we should never give up when we face difficulties.">🔊</button></li>
+<li><b>How do you help at home?</b><br><span class="small">Frame: At home, I help my family by ___. I think it is important because ___.</span> <button class="btn say" data-lang="en" data-text="At home, I help my family by tidying my room and washing the dishes. I think it is important to share housework.">🔊</button></li>
+<li><b>What do you want to be in the future?</b><br><span class="small">Frame: I want to be ___ because ___. To achieve this, I will ___.</span> <button class="btn say" data-lang="en" data-text="I want to be a teacher because I love helping others learn. To achieve this, I will study hard and read more books.">🔊</button></li>
+<li><b>Do you have any questions for us?</b><br><span class="small">Frame: Yes. May I ask ___? (e.g. What clubs can Form One students join?)</span> <button class="btn say" data-lang="en" data-text="Yes. May I ask what clubs Form One students can join? Thank you very much.">🔊</button></li>
+</ol>
+<p><b>Practice:</b> 家人隨機抽題，即問即答，每題 30–45 秒；答案用完整句子，不只答一個詞。</p></div>
+
+<div class="card"><h3>🌸 面試當日小貼士</h3><ul>
+<li>提前到達，儀容整潔，帶齊所需文件。</li>
+<li>入門先敲門、問好；坐下保持端正，眼神接觸，微笑。</li>
+<li>聽不清問題時，禮貌請老師重複：「唔好意思，可唔可以再講一次？」／ “Sorry, could you repeat the question, please?”</li>
+<li>小組討論先聆聽，後發言；不同意時先肯定對方，再說自己看法。</li>
+<li>離開時道謝：「多謝各位老師。」／ “Thank you very much.”</li>
+</ul></div>
+
+<footer>S1 Admission 面試訓練・範例框架請自行填入個人資料，切勿背誦他人經歷。語音由裝置內置 AI 語音朗讀，粵語／英文效果視乎裝置語音而定。</footer>
+</div>
+<script>
+(function(){
+var enVoice='en-GB',timer=null,remain=60;
+function pick(lang){var vs=speechSynthesis.getVoices();var prefs=lang==='yue'?['yue','zh-HK','zh_HK','cantonese']:lang==='en-GB'?['en-GB','en_GB']:['en-US','en_US'];
+for(var i=0;i<prefs.length;i++){for(var j=0;j<vs.length;j++){if((vs[j].lang+' '+vs[j].name).toLowerCase().indexOf(prefs[i].toLowerCase())>-1)return vs[j];}}return null;}
+function speak(text,lang,el){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);
+u.lang=lang==='yue'?'yue-Hant-HK':enVoice;var v=pick(lang==='yue'?'yue':enVoice);if(v)u.voice=v;
+u.rate=lang==='yue'?0.85:0.88;u.pitch=1.05;
+if(el){el.classList.add('playing');u.onend=u.onerror=function(){el.classList.remove('playing');};}
+speechSynthesis.speak(u);}
+document.querySelectorAll('.voice-toggle').forEach(function(b){b.addEventListener('click',function(){
+enVoice=b.dataset.voice;document.querySelectorAll('.voice-toggle').forEach(function(x){x.classList.toggle('on',x===b);x.classList.toggle('alt',x!==b);});
+speak(enVoice==='en-GB'?'This is British English.':'This is American English.','en');});});
+document.querySelectorAll('.say').forEach(function(b){b.addEventListener('click',function(){speak(b.dataset.text,b.dataset.lang);});});
+document.querySelectorAll('.sent').forEach(function(s){s.addEventListener('click',function(){speak(s.textContent.trim(),'en',s);});});
+document.querySelectorAll('.say-passage').forEach(function(b){b.addEventListener('click',function(){
+var p=b.parentElement.querySelector('[data-passage]');var sents=p.querySelectorAll('.sent');speechSynthesis.cancel();
+sents.forEach(function(s){var u=new SpeechSynthesisUtterance(s.textContent.trim());u.lang=enVoice;var v=pick(enVoice);if(v)u.voice=v;u.rate=0.88;
+u.onstart=function(){s.classList.add('playing');};u.onend=u.onerror=function(){s.classList.remove('playing');};speechSynthesis.speak(u);});});});
+document.getElementById('stopBtn').addEventListener('click',function(){speechSynthesis.cancel();document.querySelectorAll('.playing').forEach(function(e){e.classList.remove('playing');});});
+var disp=document.getElementById('timerDisplay');
+function show(){disp.textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');}
+document.querySelectorAll('[data-timer]').forEach(function(b){b.addEventListener('click',function(){clearInterval(timer);remain=+b.dataset.timer;show();
+timer=setInterval(function(){remain--;show();if(remain<=0){clearInterval(timer);disp.textContent='⏰ 時間到';}},1000);});});
+document.getElementById('timerStop').addEventListener('click',function(){clearInterval(timer);});
+if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};
+})();
+</script></body></html>
