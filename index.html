@@ -542,7 +542,7 @@
         <label>音量 <input type="range" id="mp-vol" min="0" max="100" value="70" aria-label="音量"></label>
         <label><input type="checkbox" id="mp-loop"> 循環播放</label>
       </div>
-      <div class="mp-hint" id="mp-hint">Canon in D 與 Classic Piano 經典鋼琴 20 首為內置樂曲，可直接播放。原有 Playlist 其餘曲目請選擇你裝置上的 MIDI 檔案播放，檔案只會在本機讀取，不會上傳。</div>
+      <div class="mp-hint" id="mp-hint">全部樂曲均為內置鋼琴曲，可直接播放，自由選曲、暫停與停止。</div>
     </div>
   </div>
   <input type="file" id="mp-file" accept=".mid,.midi,audio/midi" hidden>
@@ -752,10 +752,6 @@
   /* ---------- Player ---------- */
   var tracks=[
     {title:"Canon in D",sub:"Pachelbel · 內置樂曲",builtin:true,group:"original",data:buildCanon()},
-    {title:"夢中的婚禮 Mariage d'Amour",group:"original",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""},
-    {title:"哈爾移動城堡 Howl's Moving Castle",group:"original",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""},
-    {title:"My Heart Will Go On",group:"original",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""},
-    {title:"Let It Be",group:"original",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""}
   ].concat(classicTracks());
   var cur=0, ctx=null, master=null, playing=false, timer=null, uiTimer=null;
   var startCtx=0, offset=0, nextIdx=0, active=[];
@@ -763,7 +759,7 @@
   var listEl=$("mp-list"), nowEl=$("mp-now"), hintEl=$("mp-hint");
 
   var trackBtns=[], groupCount={original:0,classic:0};
-  [["original","原有 Playlist"],["classic","Classic Piano 經典鋼琴"]].forEach(function(g){
+  [["original","Favourite 喜愛樂曲"],["classic","Classic Piano 經典鋼琴"]].forEach(function(g){
     var h=document.createElement("div");
     h.className="mp-group"; h.textContent=g[1];
     listEl.appendChild(h);
