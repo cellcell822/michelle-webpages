@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>小一中文 第十一課《運動會》</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color:#4a2b3a;background:linear-gradient(180deg,#fff0f6 0,#fff8e6 45%,#e8f7ff 100%);min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+  header{text-align:center;padding:22px 10px 8px;position:relative}
+  .rainbow{height:14px;border-radius:99px;background:linear-gradient(90deg,#ff6b9d,#ffa94d,#ffd43b,#69db7c,#4dabf7,#b197fc);margin:0 8px 16px;box-shadow:0 3px 10px rgba(255,107,157,.35)}
+  h1{margin:0;font-size:clamp(30px,8vw,46px);letter-spacing:.04em;color:#d6336c;text-shadow:2px 2px 0 #ffe3ec}
+  .subtitle{margin:8px 0 0;font-size:clamp(16px,4.5vw,20px);color:#862e4d;font-weight:700}
+  .runners{font-size:clamp(34px,9vw,52px);line-height:1.25;margin-top:6px}
+  .runners span{display:inline-block;animation:bounce 1.2s ease-in-out infinite}
+  .runners span:nth-child(2){animation-delay:.15s}.runners span:nth-child(3){animation-delay:.3s}
+  .runners span:nth-child(4){animation-delay:.45s}.runners span:nth-child(5){animation-delay:.6s}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .controls{position:sticky;top:0;z-index:20;background:rgba(255,240,246,.94);backdrop-filter:blur(6px);border:3px solid #ffc2d4;border-radius:24px;padding:10px;margin:14px 0;box-shadow:0 6px 18px rgba(214,51,108,.15)}
+  .controls .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .controls .row+.row{margin-top:8px}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:99px;font-weight:800;transition:transform .12s}
+  button:active{transform:scale(.94)}
+  .lang-btn{font-size:19px;padding:12px 22px;background:#fff;color:#c2255c;border:3px solid #ffa8c5;min-height:52px}
+  .lang-btn.active{background:linear-gradient(135deg,#ff6b9d,#f06595);color:#fff;border-color:#e64980;box-shadow:0 4px 12px rgba(230,73,128,.4)}
+  .tool-btn{font-size:17px;padding:11px 18px;background:#fff3bf;color:#7a4d00;border:3px solid #ffd43b;min-height:50px}
+  .tool-btn.off{background:#f1f3f5;color:#868e96;border-color:#dee2e6}
+  .playall{font-size:20px;padding:12px 26px;background:linear-gradient(135deg,#51cf66,#2f9e44);color:#fff;box-shadow:0 4px 12px rgba(47,158,68,.4);min-height:54px}
+  section{background:rgba(255,255,255,.88);border:3px solid #ffd6e4;border-radius:28px;padding:18px 14px 20px;margin:18px 0;box-shadow:0 8px 22px rgba(214,51,108,.10)}
+  h2{margin:0 0 6px;text-align:center;font-size:clamp(24px,6.5vw,32px);color:#c2255c}
+  .hint{text-align:center;margin:0 0 14px;color:#97707f;font-size:16px;font-weight:700}
+  .line{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:3px solid #ffe3ec;border-radius:22px;padding:12px 14px;margin:10px 0;min-height:76px}
+  .line .pic{font-size:42px;flex:0 0 auto}
+  .line .pic.wig{animation:wiggle 1s ease-in-out infinite}
+  .line .txt{font-size:clamp(28px,7.6vw,40px);font-weight:800;letter-spacing:.06em;color:#4a2b3a;line-height:1.5}
+  .line .speaker{margin-left:auto;font-size:26px;flex:0 0 auto;background:#fff0f6;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center}
+  .line.playing{background:#fff0f6;border-color:#ff6b9d;box-shadow:0 0 0 4px #ffd6e4}
+  ruby{ruby-position:over}
+  rt{font-size:.34em;color:#4dabf7;font-weight:700;letter-spacing:0}
+  body.no-pinyin rt{display:none}
+  .credit{text-align:right;color:#b08a98;font-size:14px;margin:8px 4px 0}
+  .vocab-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:560px){.vocab-grid{grid-template-columns:1fr 1fr}}
+  .vocab{text-align:left;background:linear-gradient(160deg,#fff,#fff5f9);border:3px solid #ffd6e4;border-radius:22px;padding:14px;min-height:120px;width:100%}
+  .vocab .v-head{display:flex;align-items:center;gap:10px}
+  .vocab .v-pic{font-size:40px}
+  .vocab .v-word{font-size:32px;font-weight:900;color:#d6336c;letter-spacing:.08em}
+  .vocab .v-py{color:#4dabf7;font-weight:700;font-size:15px}
+  .vocab .v-speaker{margin-left:auto;font-size:24px;background:#fff0f6;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .vocab .v-mean{margin:8px 0 4px;font-size:19px;line-height:1.55;color:#4a2b3a;font-weight:600}
+  .vocab .v-ex{margin:0;font-size:17px;line-height:1.55;color:#7a5566}
+  .vocab.playing{border-color:#ff6b9d;box-shadow:0 0 0 4px #ffd6e4}
+  .stars{text-align:center;font-size:30px;min-height:42px;letter-spacing:.15em}
+  .quiz-q{text-align:center;font-size:22px;font-weight:800;margin:6px 0 12px;line-height:1.5}
+  .options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .opt{background:#fff;border:4px solid #a5d8ff;border-radius:24px;padding:14px 10px;min-width:104px;min-height:118px;font-size:20px;color:#1864ab}
+  .opt .o-pic{display:block;font-size:52px;line-height:1.2}
+  .opt .o-word{display:block;font-size:26px;font-weight:900;letter-spacing:.08em;margin-top:2px}
+  .opt.char{min-width:92px;min-height:104px}
+  .opt.char .o-word{font-size:52px}
+  .opt.right{background:#d3f9d8;border-color:#51cf66;animation:pop .45s}
+  .opt.wrong{background:#ffe3e3;border-color:#ff8787;opacity:.65}
+  .feedback{text-align:center;font-size:21px;font-weight:900;min-height:32px;margin:12px 0 0;color:#2f9e44}
+  .big-btn{display:block;margin:14px auto 0;font-size:20px;padding:14px 30px;background:linear-gradient(135deg,#ff6b9d,#f06595);color:#fff;box-shadow:0 4px 12px rgba(230,73,128,.4);min-height:56px}
+  .action-stage{text-align:center;padding:8px 0 2px}
+  .action-pic{font-size:96px;line-height:1.25;min-height:120px}
+  .action-pic.go{animation:bounce .7s ease-in-out infinite}
+  .action-word{font-size:clamp(34px,9vw,48px);font-weight:900;color:#d6336c;letter-spacing:.1em;min-height:60px}
+  .count{font-size:26px;font-weight:900;color:#f08c00;min-height:38px}
+  .progress{text-align:center;font-size:17px;font-weight:800;color:#97707f;margin-top:6px}
+  footer{text-align:center;color:#b08a98;font-size:15px;font-weight:700;padding:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="rainbow"></div>
+    <h1>第十一課《運動會》</h1>
+    <p class="subtitle">小一中文 · 一邊讀，一邊動起來！</p>
+    <div class="runners" aria-hidden="true"><span>🏃</span><span>🐍</span><span>🐰</span><span>🐛</span><span>💨</span></div>
+  </header>
+
+  <div class="controls">
+    <div class="row" role="group" aria-label="選擇讀音">
+      <button class="lang-btn active" id="btn-yue" type="button">🗣️ 粵語讀音</button>
+      <button class="lang-btn" id="btn-putonghua" type="button">🗣️ 普通話讀音</button>
+    </div>
+    <div class="row">
+      <button class="playall" id="btn-playall" type="button">▶️ 朗讀全課</button>
+      <button class="tool-btn" id="btn-pinyin" type="button">拼音：顯示</button>
+      <button class="tool-btn" id="btn-stop" type="button">⏹️ 停止</button>
+    </div>
+  </div>
+
+  <section aria-label="課文">
+    <h2>📖 課文</h2>
+    <p class="hint">按任何一句，即可聽讀音</p>
+    <div id="lines"></div>
+    <p class="credit">錄自林芳萍原作</p>
+  </section>
+
+  <section aria-label="詞語解釋">
+    <h2>🔤 詞語解釋</h2>
+    <p class="hint">按詞語卡，即可聽詞語和例句</p>
+    <div class="vocab-grid" id="vocab"></div>
+  </section>
+
+  <section aria-label="聽一聽，選一選">
+    <h2>👂 聽一聽，選一選</h2>
+    <p class="hint">先聽讀音，再選出正確的圖片和詞語</p>
+    <div class="stars" id="quiz-stars" aria-label="星星"></div>
+    <p class="quiz-q" id="quiz-q">準備好了嗎？</p>
+    <div class="options" id="quiz-options"></div>
+    <p class="feedback" id="quiz-feedback"></p>
+    <button class="big-btn" id="quiz-start" type="button">🎮 開始遊戲</button>
+  </section>
+
+  <section aria-label="跟我做">
+    <h2>🤸 跟我做</h2>
+    <p class="hint">聽指示，跟着圖片一起做動作</p>
+    <div class="stars" id="action-stars" aria-label="星星"></div>
+    <div class="action-stage">
+      <div class="action-pic" id="action-pic">🏃</div>
+      <div class="action-word" id="action-word">準備好了嗎？</div>
+      <div class="count" id="action-count"></div>
+      <div class="progress" id="action-progress"></div>
+    </div>
+    <button class="big-btn" id="action-start" type="button">🎮 開始做運動</button>
+  </section>
+
+  <section aria-label="認字小遊戲">
+    <h2>👀 認字小遊戲</h2>
+    <p class="hint">聽一聽，找出正確的字</p>
+    <div class="stars" id="char-stars" aria-label="星星"></div>
+    <p class="quiz-q" id="char-q">準備好了嗎？</p>
+    <div class="options" id="char-options"></div>
+    <p class="feedback" id="char-feedback"></p>
+    <button class="big-btn" id="char-start" type="button">🎮 開始遊戲</button>
+  </section>
+
+  <footer>🌈 每天讀一讀，身體好，中文也進步！🌈</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var lang = "yue"; // "yue" 粵語 | "putonghua" 普通話
+  var LINES = [
+    { pic:"🏃", chars:[["運","yùn"],["動","dòng"],["會","huì"]], punct:"，" },
+    { pic:"🤸", chars:[["做","zuò"],["體","tǐ"],["操","cāo"]], punct:"。" },
+    { pic:"🐍", chars:[["像","xiàng"],["小","xiǎo"],["蛇","shé"]], punct:"，" },
+    { pic:"🌀", chars:[["扭","niǔ"],["扭","niǔ"],["腰","yāo"]], punct:"。" },
+    { pic:"🐰", chars:[["像","xiàng"],["兔","tù"],["子","zi"]], punct:"，" },
+    { pic:"🦘", chars:[["蹦","bèng"],["蹦","bèng"],["跳","tiào"]], punct:"。" },
+    { pic:"🐛", chars:[["像","xiàng"],["小","xiǎo"],["蟲","chóng"]], punct:"，" },
+    { pic:"💃", chars:[["動","dòng"],["一","yí"],["動","dòng"]], punct:"。" },
+    { pic:"💨", chars:[["像","xiàng"],["一","yí"],["陣","zhèn"],["風","fēng"]], punct:"，" },
+    { pic:"🏅", chars:[["追","zhuī"],["趕","gǎn"],["跑","pǎo"],["跳","tiào"],["碰","pèng"]], punct:"！" }
+  ];
+  // Full sentences for reading aloud, exactly as in the textbook.
+  var SENTENCES = [
+    "運動會，做體操。",
+    "像小蛇，扭扭腰。",
+    "像兔子，蹦蹦跳。",
+    "像小蟲，動一動。",
+    "像一陣風，追趕跑跳碰！"
+  ];
+  var VOCAB = [
+    { word:"運動會", py:"yùndònghuì", pic:"🏃", mean:"大家一起比賽跑步、跳遠等運動的日子。", ex:"今天學校舉行運動會，我參加跑步比賽。" },
+    { word:"體操", py:"tǐcāo", pic:"🤸", mean:"伸展手腳、活動身體的運動。", ex:"每天早上做體操，身體更健康。" },
+    { word:"像", py:"xiàng", pic:"🪞", mean:"和另一樣東西很相似。", ex:"白雲像一隻小羊。" },
+    { word:"扭腰", py:"niǔyāo", pic:"🐍", mean:"把腰部左右轉動。", ex:"跟着音樂扭扭腰，真有趣。" },
+    { word:"蹦跳", py:"bèngtiào", pic:"🐰", mean:"雙腳用力跳起。", ex:"小兔子在草地上蹦蹦跳。" },
+    { word:"小蟲", py:"xiǎochóng", pic:"🐛", mean:"很小的蟲子。", ex:"樹葉上有一條小蟲。" },
+    { word:"一陣風", py:"yízhènfēng", pic:"💨", mean:"一下子吹過來的風。", ex:"一陣風吹過，花兒輕輕搖動。" },
+    { word:"追趕", py:"zhuīgǎn", pic:"🏃‍♀️", mean:"跟在後面努力跑，想追上前面的人或東西。", ex:"小狗追趕小球。" },
+    { word:"碰", py:"pèng", pic:"✋", mean:"身體或東西輕輕撞到或接觸到。", ex:"小心走路，不要碰到桌子。" }
+  ];
+  var ACTIONS = [
+    { word:"扭扭腰", pic:"🐍", say:"像小蛇，扭扭腰。" },
+    { word:"蹦蹦跳", pic:"🐰", say:"像兔子，蹦蹦跳。" },
+    { word:"動一動", pic:"🐛", say:"像小蟲，動一動。" },
+    { word:"追趕跑跳碰", pic:"💨", say:"像一陣風，追趕跑跳碰！" },
+    { word:"做體操", pic:"🤸", say:"運動會，做體操。" }
+  ];
+  var CHARS = ["運","動","會","體","操","像","蛇","扭","腰","兔","蹦","跳","蟲","陣","風","追","趕","跑","碰"];
+
+  function $(id){ return document.getElementById(id); }
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  /* ---------- 語音 ---------- */
+  var voices = [];
+  function loadVoices(){ try{ voices = window.speechSynthesis.getVoices() || []; }catch(e){ voices=[]; } }
+  if("speechSynthesis" in window){ loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+  function pickVoice(){
+    var i, v;
+    if(lang === "yue"){
+      var yueTags = ["yue-hant-hk","yue-hk","zh-hk","yue"];
+      for(var t=0;t<yueTags.length;t++){
+        for(i=0;i<voices.length;i++){ v=voices[i]; if(v.lang && v.lang.toLowerCase().indexOf(yueTags[t])===0) return v; }
+      }
+      for(i=0;i<voices.length;i++){ v=voices[i]; if(/cantonese|粵|廣東/i.test(v.name||"")) return v; }
+      return null;
+    }
+    var putTags = ["zh-tw","zh-cn","zh-hans","zh"];
+    for(var t2=0;t2<putTags.length;t2++){
+      for(i=0;i<voices.length;i++){ v=voices[i]; if(v.lang && v.lang.toLowerCase().indexOf(putTags[t2])===0 && v.lang.toLowerCase().indexOf("hk")===-1) return v; }
+    }
+    return null;
+  }
+  var speakToken = 0;
+  function speak(text, onend){
+    if(!("speechSynthesis" in window)){ if(onend) onend(); return; }
+    var token = ++speakToken;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = (lang === "yue") ? "yue-Hant-HK" : "zh-TW";
+    var v = pickVoice(); if(v) u.voice = v;
+    u.rate = 0.82; u.pitch = 1.1;
+    var done = false;
+    function finish(){ if(done || token !== speakToken) return; done = true; if(onend) onend(); }
+    u.onend = finish; u.onerror = finish;
+    // Safety: some browsers never fire onend after cancel().
+    setTimeout(finish, Math.max(2500, text.length * 650));
+    window.speechSynthesis.speak(u);
+  }
+  function stopSpeaking(){
+    speakToken++;
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    clearPlaying();
+  }
+  function clearPlaying(){
+    var els = document.querySelectorAll(".playing");
+    for(var i=0;i<els.length;i++) els[i].classList.remove("playing");
+  }
+
+  /* ---------- 課文 ---------- */
+  var linesBox = $("lines");
+  var lineEls = [];
+  LINES.forEach(function(line, idx){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "line";
+    var html = '<span class="pic' + (idx % 2 ? " wig" : "") + '">' + line.pic + '</span><span class="txt">';
+    line.chars.forEach(function(c){ html += "<ruby>" + c[0] + "<rt>" + c[1] + "</rt></ruby>"; });
+    html += line.punct + '</span><span class="speaker">🔊</span>';
+    btn.innerHTML = html;
+    btn.setAttribute("aria-label", "聽讀音：" + line.chars.map(function(c){return c[0];}).join(""));
+    btn.addEventListener("click", function(){
+      clearPlaying(); btn.classList.add("playing");
+      speak(line.chars.map(function(c){return c[0];}).join(""), function(){ btn.classList.remove("playing"); });
+    });
+    linesBox.appendChild(btn);
+    lineEls.push(btn);
+  });
+
+  $("btn-playall").addEventListener("click", function(){
+    var i = 0;
+    function next(){
+      clearPlaying();
+      if(i >= SENTENCES.length) return;
+      lineEls[i*2].classList.add("playing");
+      lineEls[i*2+1].classList.add("playing");
+      lineEls[i*2].scrollIntoView({ behavior:"smooth", block:"center" });
+      speak(SENTENCES[i], function(){ i++; next(); });
+    }
+    next();
+  });
+  $("btn-stop").addEventListener("click", stopSpeaking);
+
+  /* ---------- 語言切換 ---------- */
+  function setLang(next){
+    lang = next;
+    $("btn-yue").classList.toggle("active", lang === "yue");
+    $("btn-putonghua").classList.toggle("active", lang === "putonghua");
+    speak(lang === "yue" ? "運動會" : "運動會");
+  }
+  $("btn-yue").addEventListener("click", function(){ setLang("yue"); });
+  $("btn-putonghua").addEventListener("click", function(){ setLang("putonghua"); });
+
+  /* ---------- 拼音開關 ---------- */
+  var pinyinOn = true;
+  $("btn-pinyin").addEventListener("click", function(){
+    pinyinOn = !pinyinOn;
+    document.body.classList.toggle("no-pinyin", !pinyinOn);
+    this.textContent = pinyinOn ? "拼音：顯示" : "拼音：隱藏";
+    this.classList.toggle("off", !pinyinOn);
+  });
+
+  /* ---------- 詞語解釋 ---------- */
+  var vocabBox = $("vocab");
+  VOCAB.forEach(function(item){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "vocab";
+    btn.innerHTML =
+      '<span class="v-head"><span class="v-pic">' + item.pic + '</span>' +
+      '<span><span class="v-word">' + item.word + '</span><br><span class="v-py">' + item.py + '</span></span>' +
+      '<span class="v-speaker">🔊</span></span>' +
+      '<span class="v-mean" style="display:block">' + item.mean + '</span>' +
+      '<span class="v-ex" style="display:block">例句：' + item.ex + '</span>';
+    btn.setAttribute("aria-label", "聽詞語：" + item.word);
+    btn.addEventListener("click", function(){
+      clearPlaying(); btn.classList.add("playing");
+      speak(item.word + "。" + item.ex, function(){ btn.classList.remove("playing"); });
+    });
+    vocabBox.appendChild(btn);
+  });
+
+  /* ---------- 星星 ---------- */
+  function showStars(id, n, total){
+    var s = "";
+    for(var i=0;i<total;i++) s += (i < n ? "⭐" : "☆");
+    $(id).textContent = s;
+  }
+
+  /* ---------- 遊戲一：聽一聽，選一選 ---------- */
+  var quiz = { round:0, total:5, stars:0, answer:null, locked:false, pool:[] };
+  function quizNext(){
+    if(quiz.round >= quiz.total){
+      $("quiz-q").textContent = "🎉 遊戲完成！你得到 " + quiz.stars + " 顆星星！";
+      $("quiz-options").innerHTML = "";
+      $("quiz-feedback").textContent = quiz.stars === quiz.total ? "全部答對，真厲害！🏆" : "做得很好，再玩一次吧！";
+      $("quiz-start").textContent = "🔁 再玩一次";
+      speak("遊戲完成，你得到" + quiz.stars + "顆星星。");
+      return;
+    }
+    quiz.locked = false;
+    var answer = quiz.pool[quiz.round];
+    quiz.answer = answer;
+    var others = shuffle(VOCAB.filter(function(v){ return v.word !== answer.word; })).slice(0,2);
+    var options = shuffle([answer].concat(others));
+    $("quiz-q").textContent = "第 " + (quiz.round+1) + " 題：請聽讀音，選出正確答案";
+    $("quiz-feedback").textContent = "";
+    var box = $("quiz-options"); box.innerHTML = "";
+    options.forEach(function(opt){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt";
+      b.innerHTML = '<span class="o-pic">' + opt.pic + '</span><span class="o-word">' + opt.word + '</span>';
+      b.addEventListener("click", function(){
+        if(quiz.locked) return;
+        if(opt.word === quiz.answer.word){
+          quiz.locked = true; quiz.stars++;
+          b.classList.add("right");
+          showStars("quiz-stars", quiz.stars, quiz.total);
+          $("quiz-feedback").textContent = "✅ 答對了！「" + opt.word + "」";
+          speak("答對了，" + opt.word, function(){ quiz.round++; quizNext(); });
+        } else {
+          b.classList.add("wrong");
+          $("quiz-feedback").textContent = "再想一想，聽多次讀音吧！";
+          speak(quiz.answer.word);
+        }
+      });
+      box.appendChild(b);
+    });
+    var replay = document.createElement("button");
+    replay.type = "button"; replay.className = "opt";
+    replay.innerHTML = '<span class="o-pic">🔊</span><span class="o-word">再聽一次</span>';
+    replay.addEventListener("click", function(){ speak(quiz.answer.word); });
+    box.appendChild(replay);
+    setTimeout(function(){ speak(answer.word); }, 350);
+  }
+  $("quiz-start").addEventListener("click", function(){
+    quiz.round = 0; quiz.stars = 0; quiz.pool = shuffle(VOCAB).slice(0, quiz.total);
+    showStars("quiz-stars", 0, quiz.total);
+    this.textContent = "🔁 重新開始";
+    quizNext();
+  });
+
+  /* ---------- 遊戲二：跟我做 ---------- */
+  var action = { idx:0, timer:null, stars:0 };
+  function actionStep(){
+    if(action.idx >= ACTIONS.length){
+      $("action-pic").textContent = "🏆";
+      $("action-pic").classList.remove("go");
+      $("action-word").textContent = "做得真好！";
+      $("action-count").textContent = "";
+      $("action-progress").textContent = "你完成了全部動作！";
+      showStars("action-stars", ACTIONS.length, ACTIONS.length);
+      $("action-start").textContent = "🔁 再做一次";
+      speak("做得真好，你完成了全部動作。");
+      return;
+    }
+    var item = ACTIONS[action.idx];
+    $("action-pic").textContent = item.pic;
+    $("action-pic").classList.add("go");
+    $("action-word").textContent = item.word;
+    $("action-progress").textContent = "第 " + (action.idx+1) + " 個動作，共 " + ACTIONS.length + " 個";
+    speak(item.say);
+    var left = 5;
+    $("action-count").textContent = "⏰ " + left;
+    clearInterval(action.timer);
+    action.timer = setInterval(function(){
+      left--;
+      if(left > 0){ $("action-count").textContent = "⏰ " + left; }
+      else{
+        clearInterval(action.timer);
+        action.stars++;
+        showStars("action-stars", action.stars, ACTIONS.length);
+        action.idx++;
+        actionStep();
+      }
+    }, 1000);
+  }
+  $("action-start").addEventListener("click", function(){
+    clearInterval(action.timer);
+    action.idx = 0; action.stars = 0;
+    showStars("action-stars", 0, ACTIONS.length);
+    this.textContent = "🔁 重新開始";
+    actionStep();
+  });
+
+  /* ---------- 遊戲三：認字小遊戲 ---------- */
+  var charGame = { round:0, total:5, stars:0, answer:"", locked:false, pool:[] };
+  function charNext(){
+    if(charGame.round >= charGame.total){
+      $("char-q").textContent = "🎉 遊戲完成！你得到 " + charGame.stars + " 顆星星！";
+      $("char-options").innerHTML = "";
+      $("char-feedback").textContent = charGame.stars === charGame.total ? "全部答對，真厲害！🏆" : "做得很好，再玩一次吧！";
+      $("char-start").textContent = "🔁 再玩一次";
+      speak("遊戲完成，你得到" + charGame.stars + "顆星星。");
+      return;
+    }
+    charGame.locked = false;
+    var answer = charGame.pool[charGame.round];
+    charGame.answer = answer;
+    var others = shuffle(CHARS.filter(function(c){ return c !== answer; })).slice(0,2);
+    var options = shuffle([answer].concat(others));
+    $("char-q").textContent = "第 " + (charGame.round+1) + " 題：請找出「" + answer + "」字";
+    $("char-feedback").textContent = "";
+    var box = $("char-options"); box.innerHTML = "";
+    options.forEach(function(ch){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt char";
+      b.innerHTML = '<span class="o-word">' + ch + '</span>';
+      b.addEventListener("click", function(){
+        if(charGame.locked) return;
+        if(ch === charGame.answer){
+          charGame.locked = true; charGame.stars++;
+          b.classList.add("right");
+          showStars("char-stars", charGame.stars, charGame.total);
+          $("char-feedback").textContent = "✅ 答對了！這是「" + ch + "」字";
+          speak("答對了，" + ch, function(){ charGame.round++; charNext(); });
+        } else {
+          b.classList.add("wrong");
+          $("char-feedback").textContent = "再看清楚一點吧！";
+          speak("請找出" + charGame.answer + "字");
+        }
+      });
+      box.appendChild(b);
+    });
+    setTimeout(function(){ speak("請找出" + answer + "字"); }, 350);
+  }
+  $("char-start").addEventListener("click", function(){
+    charGame.round = 0; charGame.stars = 0; charGame.pool = shuffle(CHARS).slice(0, charGame.total);
+    showStars("char-stars", 0, charGame.total);
+    this.textContent = "🔁 重新開始";
+    charNext();
+  });
+})();
+</script>
+</body>
+</html>
