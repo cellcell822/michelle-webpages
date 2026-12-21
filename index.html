@@ -660,7 +660,7 @@
   }
 
 
-  /* ---------- Classic Piano: 20 public-domain favourites ---------- */
+  /* ---------- Classic Piano: 30 public-domain favourites ---------- */
   var NOTE_PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
   function nameToMidi(n){
     var m=/^([A-G])(#|b)?(\d)$/.exec(n); if(!m) return 60;
@@ -741,7 +741,17 @@
    ["Arabesque, Op. 100 No. 2","Burgmüller 布格繆勒",{b:0.42,bar:4,rep:3,acc:0.5,mel:"(A4:.5 C5:.5 E5:.5 A5:.5)x2 (G5:.5 E5:.5 C5:.5 E5:.5)x2 (F5:.5 D5:.5 B4:.5 D5:.5)x2 E5:1 D5:1 C5:1 B4:1 A4:2 E5:2 A5:4",ch:"Am Am F E7 Am Am"}],
    ["Sonatina in C Major, Op. 36 No. 1","Clementi 克萊門蒂 · 小奏鳴曲",{b:0.45,bar:4,rep:3,mel:"C5:1 D5:.5 E5:.5 F5:1 G5:1 E5:1 F5:1 D5:1 E5:1 C5:1 G4:1 C5:2 R:2 E5:1 F5:.5 G5:.5 A5:1 G5:1 F5:1 E5:1 D5:1 C5:1 D5:1 C5:4",ch:"C C G7 C C G7 C C F G7 C"}],
    ["Sonata in C Major, K. 545","Mozart 莫札特 · 奏鳴曲",{b:0.48,bar:4,rep:3,mel:"C5:1 D5:.5 E5:.5 F5:1 G5:1 A5:1 G5:.5 F5:.5 E5:1 F5:1 D5:1 E5:1 C5:2 R:2 G4:1 A4:.5 B4:.5 C5:1 D5:1 E5:1 D5:.5 C5:.5 B4:1 C5:1 A4:1 B4:1 C5:4",ch:"C C F C G7 C C G7 C F G7 C"}],
-   ["Prelude in C Major, BWV 846","Bach 巴哈 · 前奏曲",{b:0.55,bar:4,rep:2,acc:0,mel:"(C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5) (C4:.5 D4:.5 A4:.5 D5:.5 F5:.5 A4:.5 D5:.5 F5:.5) (B3:.5 D4:.5 G4:.5 D5:.5 F5:.5 G4:.5 D5:.5 F5:.5) (C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5) (C4:.5 F4:.5 A4:.5 C5:.5 F5:.5 A4:.5 C5:.5 F5:.5) (B3:.5 D4:.5 G4:.5 B4:.5 D5:.5 G4:.5 B4:.5 D5:.5) (C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5) C3+E3+G3+C4+E4:4",ch:"C"}]
+   ["Prelude in C Major, BWV 846","Bach 巴哈 · 前奏曲",{b:0.55,bar:4,rep:2,acc:0,mel:"(C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5) (C4:.5 D4:.5 A4:.5 D5:.5 F5:.5 A4:.5 D5:.5 F5:.5) (B3:.5 D4:.5 G4:.5 D5:.5 F5:.5 G4:.5 D5:.5 F5:.5) (C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5) (C4:.5 F4:.5 A4:.5 C5:.5 F5:.5 A4:.5 C5:.5 F5:.5) (B3:.5 D4:.5 G4:.5 B4:.5 D5:.5 G4:.5 B4:.5 D5:.5) (C4:.5 E4:.5 G4:.5 C5:.5 E5:.5 G4:.5 C5:.5 E5:.5) C3+E3+G3+C4+E4:4",ch:"C"}],
+   ["Pathétique Sonata, 2nd Movement","Beethoven 貝多芬 · 悲愴奏鳴曲",{b:0.75,bar:4,rep:3,mel:"Eb5:2 Db5:1 C5:1 Bb4:2 Ab4:2 Bb4:1 C5:1 Db5:2 Eb5:2 F5:1 Eb5:1 Db5:2 C5:2 Ab4:4",ch:"Ab Fm Db Eb7 Fm Ab"}],
+   ["Waltz in A Minor, B. 150","Chopin 蕭邦 · A小調圓舞曲",{b:0.5,bar:3,rep:3,mel:"A4:1 B4:1 C5:1 B4:2 G#4:1 A4:3 E5:1 D5:1 C5:1 B4:2 A4:1 G#4:3 F5:1 E5:1 D5:1 C5:2 B4:1 A4:3 G#4:1 B4:1 E5:1 D5:2 B4:1 A4:3",ch:"Am E7 Am E7 Am F E7 Am Am F E7 Am"}],
+   ["Raindrop Prelude, Op. 28 No. 15","Chopin 蕭邦 · 雨滴前奏曲",{b:0.8,bar:4,rep:3,mel:"F4:1 Ab4:1 Ab4:1 Ab4:1 Eb5:2 Db5:1 C5:1 Db5:2 Ab4:2 Bb4:1 C5:1 Db5:2 Ab4:1 Ab4:1 Gb4:1 F4:1 Eb4:4",ch:"Db Ab7 Db Gb Db Ab7"}],
+   ["Liebesträume No. 3","Liszt 李斯特 · 愛之夢",{b:0.75,bar:4,rep:3,mel:"Ab4:1 C5:1 Eb5:2 Db5:1 C5:1 Bb4:2 Ab4:1 G4:1 Ab4:2 Eb5:2 Db5:1 C5:1 Bb4:2 Ab4:2 Ab4:4",ch:"Ab Fm Eb7 Db Eb7 Ab"}],
+   ["Moment Musical No. 3","Schubert 舒伯特 · 音樂瞬間",{b:0.5,bar:4,rep:3,mel:"F4:1 Ab4:1 C5:1 F5:1 Eb5:1 Db5:1 C5:2 Bb4:1 Ab4:1 G4:1 Ab4:1 F4:4 Ab4:1 C5:1 F5:1 Ab5:1 G5:1 F5:1 Eb5:2 Db5:1 C5:1 Bb4:1 C5:1 F4:4",ch:"Fm Db Fm C7 Fm Db C7 Fm"}],
+   ["Spring Song, Op. 62 No. 6","Mendelssohn 孟德爾頌 · 春之歌",{b:0.55,bar:4,rep:3,mel:"E5:1 C#5:1 A4:1 B4:1 C#5:2 D5:1 E5:1 F#5:2 E5:1 D5:1 C#5:2 B4:1 A4:1 B4:2 E5:1 F#5:1 G#5:2 A5:1 G#5:1 F#5:1 E5:1 D5:1 C#5:1 B4:1 A4:4",ch:"A E7 A D A E7 A E7 A"}],
+   ["Gnossienne No. 1","Satie 薩蒂",{b:0.9,bar:4,rep:2,mel:"F4:2 Ab4:1 G4:1 F4:2 Eb4:1 Db4:1 C4:2 Db4:1 Eb4:1 F4:4 Ab4:2 G4:1 F4:1 Eb4:2 Db4:1 C4:1 F4:4",ch:"Fm Fm Db C7 Fm Db Fm"}],
+   ["Musette in D Major, BWV Anh. 126","Bach 巴哈 · 風笛舞曲",{b:0.45,bar:4,rep:4,mel:"D5:1 F#5:1 A5:2 G5:1 F#5:1 E5:1 D5:1 C#5:1 D5:1 E5:2 F#5:2 D5:4 A4:1 B4:1 C#5:1 D5:1 E5:2 F#5:1 G5:1 A5:2 G5:1 F#5:1 E5:1 D5:4",ch:"D D A7 D D G A7 D"}],
+   ["Sarabande in D Minor","Handel 韓德爾 · 薩拉邦德舞曲",{b:0.8,bar:3,rep:4,mel:"D5:2 A4:1 F5:2 E5:1 D5:2 C#5:1 D5:3 A4:2 Bb4:1 C5:2 D5:1 E5:2 F5:1 E5:3",ch:"Dm A7 Dm A7 Dm Gm A7 Dm"}],
+   ["Morning Mood","Grieg 葛利格 · 晨歌",{b:0.6,bar:4,rep:3,mel:"E5:1 G#5:1 B5:2 A5:1 G#5:1 F#5:1 E5:1 D#5:1 E5:2 B4:2 E5:1 G#5:1 B5:2 C#6:1 B5:1 A5:1 G#5:1 F#5:1 E5:4",ch:"E E A B7 E E A B7 E"}]
   ];
   function classicTracks(){
     return CLASSIC.map(function(c,i){
