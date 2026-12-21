@@ -494,5 +494,327 @@
 
       render();
     </script>
+  <!-- MIDI PLAYLIST PLAYER -->
+<style>
+  body{padding-bottom:248px}
+  body.mp-collapsed{padding-bottom:76px}
+  #mp{position:fixed;left:0;right:0;bottom:0;z-index:9999;font-family:"Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;background:linear-gradient(135deg,rgba(255,245,249,.97),rgba(253,238,245,.97));border-top:2px solid #f3c6da;box-shadow:0 -6px 24px rgba(190,90,130,.18);backdrop-filter:blur(8px)}
+  #mp .mp-inner{max-width:920px;margin:0 auto;padding:8px 14px 10px}
+  #mp .mp-head{display:flex;align-items:center;gap:10px}
+  #mp .mp-title{font-weight:800;color:#a45f7d;white-space:nowrap}
+  #mp .mp-now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+  #mp button{cursor:pointer;border:1px solid #eec9da;background:#fff;color:#a45f7d;border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:700}
+  #mp button:hover{background:#fdeef5}
+  #mp button.mp-main{background:#d77da3;color:#fff;border-color:#d77da3;min-width:44px}
+  #mp .mp-body{margin-top:8px}
+  #mp.mp-closed .mp-body{display:none}
+  #mp .mp-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  #mp .mp-track{text-align:left;font-weight:600}
+  #mp .mp-track.mp-active{background:#d77da3;color:#fff;border-color:#d77da3}
+  #mp .mp-track small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+  #mp .mp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  #mp .mp-controls label{font-size:.85rem;display:flex;align-items:center;gap:5px}
+  #mp input[type=range]{accent-color:#d77da3}
+  #mp #mp-progress{flex:1;min-width:120px}
+  #mp .mp-time{font-size:.82rem;color:#776b78;white-space:nowrap}
+  #mp .mp-hint{font-size:.8rem;color:#776b78;margin-top:5px}
+  @media(max-width:640px){body{padding-bottom:300px}body.mp-collapsed{padding-bottom:76px}#mp .mp-title{display:none}#mp .mp-track{flex:1 1 45%}}
+</style>
+<div id="mp" role="region" aria-label="MIDI 音樂播放器">
+  <div class="mp-inner">
+    <div class="mp-head">
+      <span class="mp-title">🎹 音樂播放器</span>
+      <span class="mp-now" id="mp-now">Canon in D — Pachelbel</span>
+      <button type="button" class="mp-main" id="mp-play-head" aria-label="播放或暫停">▶</button>
+      <button type="button" id="mp-toggle" aria-label="展開或收起播放器">收起 ▾</button>
+    </div>
+    <div class="mp-body" id="mp-body">
+      <div class="mp-list" id="mp-list"></div>
+      <div class="mp-controls">
+        <button type="button" id="mp-prev" aria-label="上一首">⏮ 上一首</button>
+        <button type="button" class="mp-main" id="mp-play" aria-label="播放或暫停">▶ 播放</button>
+        <button type="button" id="mp-stop" aria-label="停止">⏹ 停止</button>
+        <button type="button" id="mp-next" aria-label="下一首">下一首 ⏭</button>
+        <input type="range" id="mp-progress" min="0" max="1000" value="0" aria-label="播放進度">
+        <span class="mp-time" id="mp-time">0:00 / 0:00</span>
+        <label>音量 <input type="range" id="mp-vol" min="0" max="100" value="70" aria-label="音量"></label>
+        <label><input type="checkbox" id="mp-loop"> 循環播放</label>
+      </div>
+      <div class="mp-hint" id="mp-hint">Canon in D 為內置樂曲，可直接播放。其餘曲目請選擇你裝置上的 MIDI 檔案播放，檔案只會在本機讀取，不會上傳。</div>
+    </div>
+  </div>
+  <input type="file" id="mp-file" accept=".mid,.midi,audio/midi" hidden>
+</div>
+<script>
+(function(){
+  "use strict";
+  /* ---------- Canon in D (Pachelbel, public domain) ---------- */
+  function buildCanon(){
+    var beat=0.62, half=beat*2, ev=[];
+    var bass=[50,45,47,42,43,50,43,45]; /* D A B F# G D G A */
+    var chords=[[62,66,69],[57,61,64],[59,62,66],[54,57,61],[55,59,62],[62,66,69],[55,59,62],[57,61,64]];
+    var mel1=[78,76,74,73,71,69,71,73];
+    var mel2=[74,73,71,69,67,66,67,64];
+    function add(t,m,d,v){ev.push({t:t,m:m,d:d,v:v});}
+    for(var cyc=0;cyc<12;cyc++){
+      var base=cyc*8*half;
+      for(var i=0;i<8;i++){
+        var t=base+i*half, ch=chords[i];
+        add(t,bass[i],half*0.95,0.50);
+        add(t,bass[i]+12,half*0.9,0.20);
+        /* chord arpeggio, eighth notes */
+        var arp=[ch[0],ch[1],ch[2],ch[1]];
+        for(var a=0;a<4;a++) add(t+a*beat/2,arp[a],beat*0.55,0.22);
+        /* melody variations */
+        if(cyc===0){ add(t,mel1[i],half*0.95,0.55); }
+        else if(cyc===1){ add(t,mel2[i],half*0.95,0.55); }
+        else if(cyc===2||cyc===3){
+          var q=[ch[2]+12,ch[1]+12,ch[0]+12,ch[1]+12];
+          for(var k=0;k<4;k++) add(t+k*beat/2,q[k],beat*0.55,0.42);
+        } else if(cyc===4||cyc===5){
+          var s=[ch[0]+12,ch[1]+12,ch[2]+12,ch[2]+14,ch[2]+12,ch[1]+12,ch[0]+12,ch[1]+12];
+          for(var j=0;j<8;j++) add(t+j*beat/4,s[j],beat*0.32,0.36);
+        } else if(cyc===6||cyc===7){
+          var q2=[ch[1]+12,ch[2]+12,ch[1]+12,ch[0]+12];
+          for(var k2=0;k2<4;k2++) add(t+k2*beat/2,q2[k2],beat*0.55,0.44);
+          add(t,mel1[i],half*0.9,0.30);
+        } else if(cyc===8||cyc===9){
+          var s2=[ch[2]+12,ch[1]+12,ch[0]+12,ch[1]+12,ch[2]+12,ch[2]+14,ch[2]+12,ch[1]+12];
+          for(var j2=0;j2<8;j2++) add(t+j2*beat/4,s2[j2],beat*0.32,0.38);
+        } else if(cyc===10){
+          add(t,mel1[i],half*0.95,0.55);
+          var q3=[ch[0]+12,ch[1]+12,ch[2]+12,ch[1]+12];
+          for(var k3=0;k3<4;k3++) add(t+k3*beat/2,q3[k3],beat*0.5,0.30);
+        } else {
+          add(t,mel2[i]+12>84?mel2[i]:mel2[i],half*0.95,0.52);
+        }
+      }
+    }
+    var end=12*8*half;
+    add(end,50,beat*4,0.55); add(end,62,beat*4,0.45); add(end,66,beat*4,0.45); add(end,74,beat*4,0.50);
+    ev.sort(function(x,y){return x.t-y.t;});
+    return {events:ev,duration:end+beat*4};
+  }
+
+  /* ---------- Standard MIDI File parser ---------- */
+  function parseMidi(buf){
+    var d=new DataView(buf), pos=0;
+    function str(n){var s="";for(var i=0;i<n;i++)s+=String.fromCharCode(d.getUint8(pos++));return s;}
+    function u32(){var v=d.getUint32(pos);pos+=4;return v;}
+    function u16(){var v=d.getUint16(pos);pos+=2;return v;}
+    if(str(4)!=="MThd") throw new Error("not midi");
+    var hlen=u32(); var format=u16(), ntrk=u16(), division=u16();
+    pos+=hlen-6;
+    if(division&0x8000) throw new Error("smpte unsupported");
+    var notes=[], tempos=[{tick:0,us:500000}];
+    for(var tr=0;tr<ntrk;tr++){
+      if(pos+8>d.byteLength) break;
+      var type=str(4), len=u32(), end=Math.min(pos+len,d.byteLength);
+      if(type!=="MTrk"){pos=end;continue;}
+      var tick=0, running=0, open={};
+      function vlq(){var v=0,b;do{b=d.getUint8(pos++);v=(v<<7)|(b&0x7f);}while(b&0x80);return v;}
+      while(pos<end){
+        tick+=vlq();
+        var st=d.getUint8(pos);
+        if(st&0x80){pos++;running=st;} else st=running;
+        if(st===0xff){
+          var meta=d.getUint8(pos++), mlen=vlq();
+          if(meta===0x51&&mlen===3){
+            tempos.push({tick:tick,us:(d.getUint8(pos)<<16)|(d.getUint8(pos+1)<<8)|d.getUint8(pos+2)});
+          }
+          pos+=mlen;
+        } else if(st===0xf0||st===0xf7){
+          pos+=vlq();
+        } else {
+          var hi=st&0xf0, ch=st&0x0f, n1=d.getUint8(pos++);
+          var n2=(hi===0xc0||hi===0xd0)?0:d.getUint8(pos++);
+          if(ch===9) continue;
+          var key=ch+"-"+n1;
+          if(hi===0x90&&n2>0){ (open[key]=open[key]||[]).push({tick:tick,vel:n2}); }
+          else if(hi===0x80||(hi===0x90&&n2===0)){
+            var q=open[key];
+            if(q&&q.length){var o=q.shift();notes.push({tick:o.tick,endTick:Math.max(tick,o.tick+1),m:n1,vel:o.vel});}
+          }
+        }
+      }
+      pos=end;
+    }
+    tempos.sort(function(a,b){return a.tick-b.tick;});
+    function tickToSec(tick){
+      var sec=0,last=0,us=500000;
+      for(var i=0;i<tempos.length;i++){
+        if(tempos[i].tick>=tick) break;
+        sec+=(tempos[i].tick-last)*us/1e6/division; last=tempos[i].tick; us=tempos[i].us;
+      }
+      sec+=(tick-last)*us/1e6/division; return sec;
+    }
+    var events=notes.map(function(n){
+      var t=tickToSec(n.tick);
+      return {t:t,m:n.m,d:Math.max(0.08,tickToSec(n.endTick)-t),v:0.15+0.6*(n.vel/127)};
+    }).sort(function(a,b){return a.t-b.t;});
+    var dur=events.reduce(function(mx,e){return Math.max(mx,e.t+e.d);},0);
+    if(!events.length) throw new Error("no notes");
+    return {events:events,duration:dur};
+  }
+
+  /* ---------- Player ---------- */
+  var tracks=[
+    {title:"Canon in D",sub:"Pachelbel · 內置樂曲",builtin:true,data:buildCanon()},
+    {title:"夢中的婚禮 Mariage d'Amour",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""},
+    {title:"哈爾移動城堡 Howl's Moving Castle",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""},
+    {title:"My Heart Will Go On",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""},
+    {title:"Let It Be",sub:"選擇你裝置上的 MIDI 檔案播放",data:null,fileName:""}
+  ];
+  var cur=0, ctx=null, master=null, playing=false, timer=null, uiTimer=null;
+  var startCtx=0, offset=0, nextIdx=0, active=[];
+  var $=function(id){return document.getElementById(id);};
+  var listEl=$("mp-list"), nowEl=$("mp-now"), hintEl=$("mp-hint");
+
+  tracks.forEach(function(tr,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="mp-track"; b.dataset.i=i;
+    b.innerHTML=(i+1)+". "+tr.title+"<small>"+tr.sub+"</small>";
+    b.addEventListener("click",function(){select(i,true);});
+    listEl.appendChild(b);
+  });
+  function refreshList(){
+    Array.prototype.forEach.call(listEl.children,function(b,i){
+      b.classList.toggle("mp-active",i===cur);
+      var tr=tracks[i];
+      b.innerHTML=(i+1)+". "+tr.title+"<small>"+(tr.fileName?("已載入："+tr.fileName):tr.sub)+"</small>";
+    });
+    nowEl.textContent=tracks[cur].title+(tracks[cur].fileName?" — "+tracks[cur].fileName:"");
+  }
+  function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+  function duration(){return tracks[cur].data?tracks[cur].data.duration:0;}
+  function position(){
+    if(!playing||!ctx) return offset;
+    return Math.min(duration(),offset+(ctx.currentTime-startCtx));
+  }
+  function updateUI(){
+    var dur=duration(), pos=position();
+    $("mp-time").textContent=fmt(pos)+" / "+fmt(dur);
+    if(document.activeElement!==$("mp-progress"))
+      $("mp-progress").value=dur?Math.round(pos/dur*1000):0;
+    $("mp-play").textContent=playing?"⏸ 暫停":"▶ 播放";
+    $("mp-play-head").textContent=playing?"⏸":"▶";
+  }
+  function ensureCtx(){
+    if(!ctx){
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      master=ctx.createGain();
+      master.gain.value=$("mp-vol").value/100*0.9;
+      var comp=ctx.createDynamicsCompressor();
+      master.connect(comp); comp.connect(ctx.destination);
+    }
+    if(ctx.state==="suspended") ctx.resume();
+  }
+  function noteOn(e,when){
+    var f=440*Math.pow(2,(e.m-69)/12);
+    var g=ctx.createGain(), o1=ctx.createOscillator(), o2=ctx.createOscillator();
+    o1.type="triangle"; o1.frequency.value=f;
+    o2.type="sine"; o2.frequency.value=f*2;
+    var g2=ctx.createGain(); g2.gain.value=0.25;
+    var peak=Math.min(0.5,e.v*0.55), dur=Math.max(0.25,e.d+0.35);
+    g.gain.setValueAtTime(0,when);
+    g.gain.linearRampToValueAtTime(peak,when+0.012);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.001,peak*0.35),when+Math.min(0.6,dur*0.6));
+    g.gain.exponentialRampToValueAtTime(0.0008,when+dur);
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+    o1.start(when); o2.start(when); o1.stop(when+dur+0.05); o2.stop(when+dur+0.05);
+    var rec={o1:o1,o2:o2}; active.push(rec);
+    o1.onended=function(){var i=active.indexOf(rec);if(i>=0)active.splice(i,1);};
+  }
+  function schedule(){
+    var data=tracks[cur].data; if(!data) return;
+    var ahead=position()+0.35;
+    while(nextIdx<data.events.length&&data.events[nextIdx].t<ahead){
+      var e=data.events[nextIdx++];
+      var when=startCtx+(e.t-offset);
+      if(when>=ctx.currentTime-0.05) noteOn(e,Math.max(when,ctx.currentTime));
+    }
+    if(position()>=duration()-0.05&&nextIdx>=data.events.length) onEnded();
+  }
+  function startAt(pos){
+    ensureCtx();
+    stopOsc();
+    offset=pos; startCtx=ctx.currentTime+0.06;
+    var ev=tracks[cur].data.events;
+    nextIdx=0; while(nextIdx<ev.length&&ev[nextIdx].t<pos) nextIdx++;
+    playing=true;
+    clearInterval(timer); timer=setInterval(schedule,90); schedule();
+    clearInterval(uiTimer); uiTimer=setInterval(updateUI,250); updateUI();
+  }
+  function stopOsc(){
+    active.slice().forEach(function(r){try{r.o1.stop();}catch(e){}try{r.o2.stop();}catch(e){}});
+    active=[];
+  }
+  function pause(){
+    offset=position(); playing=false;
+    clearInterval(timer); stopOsc(); updateUI();
+  }
+  function stopAll(){
+    playing=false; offset=0; nextIdx=0;
+    clearInterval(timer); stopOsc(); updateUI();
+  }
+  function onEnded(){
+    if($("mp-loop").checked){ startAt(0); return; }
+    stopAll();
+    for(var step=1;step<=tracks.length;step++){
+      var n=(cur+step)%tracks.length;
+      if(n===0&&step>1) break;
+      if(tracks[n].data){ cur=n; refreshList(); startAt(0); return; }
+      if(n<cur) break;
+    }
+  }
+  function select(i,autoplay){
+    stopAll(); cur=i; refreshList(); updateUI();
+    if(!tracks[i].data){
+      hintEl.textContent="「"+tracks[i].title+"」尚未載入檔案，請選擇你裝置上的 MIDI 檔案播放。";
+      if(autoplay) $("mp-file").click();
+      return;
+    }
+    hintEl.textContent="正在播放："+tracks[i].title+"。可隨時暫停、停止或選擇其他曲目。";
+    if(autoplay) startAt(0);
+  }
+  function togglePlay(){
+    if(!tracks[cur].data){ $("mp-file").click(); return; }
+    if(playing) pause(); else startAt(offset>=duration()-0.1?0:offset);
+  }
+  $("mp-play").addEventListener("click",togglePlay);
+  $("mp-play-head").addEventListener("click",togglePlay);
+  $("mp-stop").addEventListener("click",function(){stopAll();hintEl.textContent="已停止播放。";});
+  $("mp-prev").addEventListener("click",function(){select((cur+tracks.length-1)%tracks.length,true);});
+  $("mp-next").addEventListener("click",function(){select((cur+1)%tracks.length,true);});
+  $("mp-vol").addEventListener("input",function(){if(master)master.gain.value=this.value/100*0.9;});
+  $("mp-progress").addEventListener("change",function(){
+    if(!tracks[cur].data) return;
+    var pos=this.value/1000*duration();
+    if(playing) startAt(pos); else {offset=pos;updateUI();}
+  });
+  $("mp-file").addEventListener("change",function(){
+    var f=this.files&&this.files[0]; this.value="";
+    if(!f) return;
+    f.arrayBuffer().then(function(buf){
+      try{
+        tracks[cur].data=parseMidi(buf);
+        tracks[cur].fileName=f.name;
+        refreshList();
+        hintEl.textContent="已載入「"+f.name+"」，正在播放。";
+        startAt(0);
+      }catch(err){
+        hintEl.textContent="無法讀取此檔案，請選擇有效的 .mid 或 .midi 檔案。";
+      }
+    });
+  });
+  $("mp-toggle").addEventListener("click",function(){
+    var mp=$("mp"), closed=mp.classList.toggle("mp-closed");
+    document.body.classList.toggle("mp-collapsed",closed);
+    this.textContent=closed?"展開 ▴":"收起 ▾";
+  });
+  refreshList(); updateUI();
+})();
+</script>
+<!-- /MIDI PLAYLIST PLAYER -->
   </body>
 </html>
