@@ -33,7 +33,23 @@ a{color:var(--rose)}
 .ref-answer.open{display:block}.ref-answer h4{margin:0 0 6px;color:var(--rose);font-size:16px}
 .voice-bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:10px}
 .voice-bar .lbl{font-weight:bold;color:var(--rose)}
-@media print{.nav,.btn{display:none}.ref-answer{display:none}.ref-answer.open{display:block}}
+.stop-float{position:fixed;right:16px;bottom:18px;z-index:50;background:#c2185b;color:#fff;border:2px solid #fff;border-radius:999px;padding:14px 22px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 6px 20px rgba(194,24,91,.45);min-height:52px;font-family:inherit}
+.stop-float:active{transform:scale(.97)}
+.btn.stop-btn{background:#c2185b;color:#fff;font-weight:bold;border:2px solid #c2185b}
+.word-bank{background:var(--soft);border:1.5px dashed var(--pink);border-radius:12px;padding:10px 14px;margin:10px 0}
+.word-bank b{color:var(--rose)}
+.bank-word{display:inline-block;background:#fff;border:1.5px solid var(--pink);color:var(--rose);border-radius:999px;padding:2px 14px;margin:3px;font-weight:bold}
+.cloze-input{width:9.5em;max-width:55vw;font:inherit;font-size:17px;color:var(--rose);font-weight:bold;text-align:center;background:#fffafc;border:0;border-bottom:3px solid var(--pink);border-radius:6px 6px 0 0;padding:0 4px;outline:none}
+.cloze-input:focus{background:var(--soft2)}
+.cloze-input.correct{border-bottom-color:#2e9e5b;background:#e9f8ef;color:#1c6b3c}
+.cloze-input.incorrect{border-bottom-color:#d32f2f;background:#fdecec;color:#b71c1c}
+.blank-no{color:var(--rose);font-weight:bold;font-size:14px;vertical-align:super}
+.feedback{font-size:15px;font-weight:bold;margin-left:4px}
+.feedback.ok{color:#1c6b3c}.feedback.no{color:#b71c1c}
+.cloze-result{font-weight:bold;color:var(--rose);margin:8px 0}
+.suggest-answer{display:none;background:linear-gradient(135deg,#fff0f5,#fffafc);border:1.5px solid var(--pink);border-radius:14px;padding:12px 16px;margin-top:10px}
+.suggest-answer.open{display:block}
+@media print{.nav,.btn,.stop-float{display:none}.ref-answer{display:none}.ref-answer.open{display:block}}
 </style></head><body>
 <div class="nav"><a href="index.html">← 選校比較</a><a href="#chinese">中文訓練十題</a><a href="#english">English</a><a href="#readaloud">Read Aloud</a><a href="#qa">English Q&amp;A</a></div>
 <div class="wrap">
@@ -45,7 +61,7 @@ a{color:var(--rose)}
 <button class="btn voice-toggle zh-voice alt" data-zh="mandarin">普通話</button>
 <button class="btn voice-toggle en-voice on" data-voice="en-GB">🇬🇧 UK English</button>
 <button class="btn voice-toggle en-voice alt" data-voice="en-US">🇺🇸 US English</button>
-<button class="btn alt" id="stopBtn">⏹ 停止朗讀</button></div>
+<button class="btn stop-btn stop-all" id="stopBtn">⏹ 停止朗讀 STOP</button></div>
 <p class="small">中文參考答案會以所選粵語或普通話朗讀；英文參考答案及 Read Aloud 會以所選 UK 或 US 英語朗讀。</p>
 <p><button class="btn alt show-all">顯示全部參考答案</button><button class="btn alt hide-all">隱藏全部參考答案</button></p>
 </header>
@@ -164,41 +180,53 @@ a{color:var(--rose)}
 <p><b>Scoring points:</b> Clear pronunciation, natural pace, correct grammar in simple sentences, confident attitude.</p></div>
 
 <h2 id="readaloud">📖 English Read Aloud</h2>
-<p class="small">按整段 🔊 聽全段，或按任何一句聽該句。先聆聽，再跟讀，最後計時朗讀。注意停頓、重音與尾音。</p>
+<p class="small">每篇文章留有兩個空格（填空練習）：先聆聽完整文章，再從詞語庫選詞填入空格，按「檢查答案」核對；建議答案預設隱藏。按任何一句可聽該句原句（包含答案詞語）。朗讀時可隨時按右下角「⏹ 停止朗讀」停止。注意停頓、重音與尾音。</p>
 
 <div class="card"><h3>Passage 1 — My School Life</h3>
 <p class="passage" data-passage>
 <span class="sent">I enjoy my school life very much.</span>
 <span class="sent">Every morning, I greet my teachers and friends with a smile.</span>
-<span class="sent">My favourite subjects are English and science because they help me understand the world.</span>
+<span class="sent" data-text="My favourite subjects are English and science because they help me understand the world.">My favourite subjects are English and science because they help me <span class="blank-no">(1)</span><input class="cloze-input" data-answer="understand" data-alt="learn about|know" aria-label="Passage 1 blank 1" placeholder="u______" autocomplete="off"> the world.<span class="feedback"></span></span>
 <span class="sent">During recess, I play with my classmates and share snacks with them.</span>
-<span class="sent">Although homework is sometimes difficult, I try my best and ask questions when I need help.</span>
+<span class="sent" data-text="Although homework is sometimes difficult, I try my best and ask questions when I need help.">Although homework is sometimes <span class="blank-no">(2)</span><input class="cloze-input" data-answer="difficult" data-alt="hard|challenging|tough" aria-label="Passage 1 blank 2" placeholder="d______" autocomplete="off">, I try my best and ask questions when I need help.<span class="feedback"></span></span>
 <span class="sent">School is not only a place for learning knowledge, but also a place for learning how to be kind and responsible.</span>
 </p>
-<button class="btn say-passage">🔊 Listen to whole passage</button>
+<button class="btn say-passage">🔊 聆聽完整文章 Listen to whole passage</button>
+<div class="word-bank"><b>詞語庫 Word Bank：</b><span class="bank-word">understand</span><span class="bank-word">difficult</span><span class="bank-word">favourite</span><span class="bank-word">smile</span><br><span class="small">提示：(1) u 開頭，意思是「明白」；(2) d 開頭，意思是「困難的」。</span></div>
+<p><button class="btn check-cloze">✓ 檢查答案</button><button class="btn alt suggest-toggle" aria-expanded="false">顯示建議答案</button></p>
+<p class="cloze-result" aria-live="polite"></p>
+<div class="suggest-answer" hidden><b>✅ 建議答案：</b>(1) <b>understand</b>（明白；也可接受 learn about / know）　(2) <b>difficult</b>（困難的；也可接受 hard / challenging）</div>
 <p><b>Pronunciation tips:</b> “favourite” 重音在第一音節；“although” 尾音要清楚；長句在逗號處稍停。</p></div>
 
 <div class="card"><h3>Passage 2 — Food and Family</h3>
 <p class="passage" data-passage>
 <span class="sent">Food brings my family together.</span>
 <span class="sent">On Sundays, we often cook at home or try a new restaurant in our neighbourhood.</span>
-<span class="sent">My father loves spicy food, while my mother prefers light and healthy dishes.</span>
+<span class="sent" data-text="My father loves spicy food, while my mother prefers light and healthy dishes.">My father loves spicy food, while my mother prefers light and <span class="blank-no">(1)</span><input class="cloze-input" data-answer="healthy" data-alt="nutritious|wholesome" aria-label="Passage 2 blank 1" placeholder="h______" autocomplete="off"> dishes.<span class="feedback"></span></span>
 <span class="sent">I enjoy tasting different kinds of food because every dish tells a story.</span>
-<span class="sent">Sharing a meal is more than eating; it is a time to talk, laugh and care for one another.</span>
+<span class="sent" data-text="Sharing a meal is more than eating; it is a time to talk, laugh and care for one another.">Sharing a meal is more than eating; it is a time to talk, laugh and <span class="blank-no">(2)</span><input class="cloze-input" data-answer="care" data-alt="look after" aria-label="Passage 2 blank 2" placeholder="c______" autocomplete="off"> for one another.<span class="feedback"></span></span>
 <span class="sent">That is why I believe good food makes a happy family.</span>
 </p>
-<button class="btn say-passage">🔊 Listen to whole passage</button>
+<button class="btn say-passage">🔊 聆聽完整文章 Listen to whole passage</button>
+<div class="word-bank"><b>詞語庫 Word Bank：</b><span class="bank-word">healthy</span><span class="bank-word">care</span><span class="bank-word">spicy</span><span class="bank-word">story</span><br><span class="small">提示：(1) h 開頭，意思是「健康的」；(2) c 開頭，意思是「關心」。</span></div>
+<p><button class="btn check-cloze">✓ 檢查答案</button><button class="btn alt suggest-toggle" aria-expanded="false">顯示建議答案</button></p>
+<p class="cloze-result" aria-live="polite"></p>
+<div class="suggest-answer" hidden><b>✅ 建議答案：</b>(1) <b>healthy</b>（健康的；也可接受 nutritious）　(2) <b>care</b>（關心；care for one another＝互相關心）</div>
 <p><b>Pronunciation tips:</b> “neighbourhood” 慢慢讀清音節；“while” 與 “will” 要分清；句末語調下降。</p></div>
 
 <div class="card"><h3>Passage 3 — Protecting Our Environment</h3>
 <p class="passage" data-passage>
 <span class="sent">Our Earth is beautiful, but it needs our protection.</span>
 <span class="sent">We can save water, recycle paper and plastic, and bring our own bags when we go shopping.</span>
-<span class="sent">Trees give us fresh air and homes for animals, so we should not waste paper.</span>
-<span class="sent">If everyone does a little, together we can make a big difference.</span>
+<span class="sent" data-text="Trees give us fresh air and homes for animals, so we should not waste paper.">Trees give us fresh <span class="blank-no">(1)</span><input class="cloze-input" data-answer="air" data-alt="" aria-label="Passage 3 blank 1" placeholder="a__" autocomplete="off"> and homes for animals, so we should not waste paper.<span class="feedback"></span></span>
+<span class="sent" data-text="If everyone does a little, together we can make a big difference.">If everyone does a little, together we can make a big <span class="blank-no">(2)</span><input class="cloze-input" data-answer="difference" data-alt="change|impact" aria-label="Passage 3 blank 2" placeholder="d______" autocomplete="off">.<span class="feedback"></span></span>
 <span class="sent">I hope children in the future can still enjoy blue skies, green hills and clean rivers.</span>
 </p>
-<button class="btn say-passage">🔊 Listen to whole passage</button>
+<button class="btn say-passage">🔊 聆聽完整文章 Listen to whole passage</button>
+<div class="word-bank"><b>詞語庫 Word Bank：</b><span class="bank-word">air</span><span class="bank-word">difference</span><span class="bank-word">plastic</span><span class="bank-word">beautiful</span><br><span class="small">提示：(1) a 開頭，意思是「空氣」；(2) d 開頭，make a big ______＝帶來很大的改變。</span></div>
+<p><button class="btn check-cloze">✓ 檢查答案</button><button class="btn alt suggest-toggle" aria-expanded="false">顯示建議答案</button></p>
+<p class="cloze-result" aria-live="polite"></p>
+<div class="suggest-answer" hidden><b>✅ 建議答案：</b>(1) <b>air</b>（空氣；fresh air＝清新空氣）　(2) <b>difference</b>（分別／改變；也可接受 change / impact）</div>
 <p><b>Pronunciation tips:</b> “environment” 重音在第二音節；“recycle” 讀清 r 音；列舉時每項稍停。</p></div>
 
 <h2 id="qa">💬 Common English Q&amp;A (10 Questions)</h2>
@@ -226,6 +254,7 @@ a{color:var(--rose)}
 
 <footer>S1 Admission 面試訓練・參考答案請按自己的真實經歷修改，切勿逐字背誦他人經歷。語音由裝置內置 AI 語音朗讀，粵語／普通話／英文效果視乎裝置語音而定；若裝置沒有粵語語音，可在裝置設定下載，或改用普通話聆聽。</footer>
 </div>
+<button class="stop-float stop-all" id="stopBtnFloat" aria-label="停止朗讀">⏹ 停止朗讀</button>
 <script>
 (function(){
 var enVoice='en-GB',zhVoice='yue',timer=null,remain=60;
@@ -257,12 +286,27 @@ document.querySelectorAll('.show-all').forEach(function(b){b.addEventListener('c
 document.querySelectorAll('.ref-wrap').forEach(function(w){setRef(w,true);});});});
 document.querySelectorAll('.hide-all').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.ref-wrap').forEach(function(w){setRef(w,false);});});});
-document.querySelectorAll('.sent').forEach(function(s){s.addEventListener('click',function(){speak(s.textContent.trim(),'en',s);});});
+document.querySelectorAll('.sent').forEach(function(s){s.addEventListener('click',function(e){if(e.target.classList.contains('cloze-input'))return;speak((s.dataset.text||s.textContent).trim(),'en',s);});});
 document.querySelectorAll('.say-passage').forEach(function(b){b.addEventListener('click',function(){
 var p=b.parentElement.querySelector('[data-passage]');var sents=p.querySelectorAll('.sent');speechSynthesis.cancel();
-sents.forEach(function(s){var u=new SpeechSynthesisUtterance(s.textContent.trim());u.lang=enVoice;var v=pick(enVoice);if(v){u.voice=v;u.lang=v.lang;}u.rate=0.88;
+sents.forEach(function(s){var u=new SpeechSynthesisUtterance((s.dataset.text||s.textContent).trim());u.lang=enVoice;var v=pick(enVoice);if(v){u.voice=v;u.lang=v.lang;}u.rate=0.88;
 u.onstart=function(){s.classList.add('playing');};u.onend=u.onerror=function(){s.classList.remove('playing');};speechSynthesis.speak(u);});});});
-document.getElementById('stopBtn').addEventListener('click',function(){speechSynthesis.cancel();document.querySelectorAll('.playing').forEach(function(e){e.classList.remove('playing');});});
+function stopAll(){speechSynthesis.cancel();document.querySelectorAll('.playing').forEach(function(e){e.classList.remove('playing');});}
+document.querySelectorAll('.stop-all').forEach(function(b){b.addEventListener('click',stopAll);});
+document.querySelectorAll('.check-cloze').forEach(function(btn){btn.addEventListener('click',function(){
+var card=btn.closest('.card');var inputs=card.querySelectorAll('.cloze-input');var score=0;
+inputs.forEach(function(inp){var val=inp.value.trim().toLowerCase().replace(/\s+/g,' ');
+var ok=val===inp.dataset.answer||(inp.dataset.alt&&inp.dataset.alt.split('|').indexOf(val)>-1);
+inp.classList.toggle('correct',ok);inp.classList.toggle('incorrect',!ok);
+var fb=inp.parentElement.querySelector('.feedback');
+if(fb){fb.textContent=ok?' ✓ 答對了！':' ✗ 再想一想';fb.className='feedback '+(ok?'ok':'no');}
+if(ok)score++;});
+var res=card.querySelector('.cloze-result');
+res.textContent=score===inputs.length?'🎉 全部答對！做得好！':'你答對了 '+score+' / '+inputs.length+' 題，再試一次，或按「顯示建議答案」查看。';});});
+document.querySelectorAll('.suggest-toggle').forEach(function(btn){btn.addEventListener('click',function(){
+var box=btn.closest('.card').querySelector('.suggest-answer');var open=box.hidden;
+box.hidden=!open;box.classList.toggle('open',open);
+btn.textContent=open?'隱藏建議答案':'顯示建議答案';btn.setAttribute('aria-expanded',open?'true':'false');});});
 var disp=document.getElementById('timerDisplay');
 function show(){disp.textContent=String(Math.floor(remain/60)).padStart(2,'0')+':'+String(remain%60).padStart(2,'0');}
 document.querySelectorAll('[data-timer]').forEach(function(b){b.addEventListener('click',function(){clearInterval(timer);remain=+b.dataset.timer;show();
