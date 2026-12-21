@@ -273,7 +273,7 @@
       }
     </style>
   </head>
-  <body>
+  <body class="mp-collapsed">
     <div class="wrap">
       <header>
         <div class="ornament" aria-hidden="true"><span class="rule"></span><span class="diamond"></span><span class="rule r"></span></div>
@@ -523,13 +523,13 @@
   #mp .mp-hint{font-size:.8rem;color:#776b78;margin-top:5px}
   @media(max-width:640px){body{padding-bottom:420px}body.mp-collapsed{padding-bottom:76px}#mp .mp-title{display:none}#mp .mp-track{flex:1 1 45%}}
 </style>
-<div id="mp" role="region" aria-label="MIDI 音樂播放器">
+<div id="mp" class="mp-closed" role="region" aria-label="MIDI 音樂播放器">
   <div class="mp-inner">
     <div class="mp-head">
       <span class="mp-title">🎹 音樂播放器</span>
       <span class="mp-now" id="mp-now">Canon in D — Pachelbel 巴哈貝爾（忠於原版）</span>
       <button type="button" class="mp-main" id="mp-play-head" aria-label="播放或暫停">▶</button>
-      <button type="button" id="mp-toggle" aria-label="展開或收起播放器">收起 ▾</button>
+      <button type="button" id="mp-toggle" aria-label="展開或收起播放器">展開 ▴</button>
     </div>
     <div class="mp-body" id="mp-body">
       <div class="mp-list" id="mp-list"></div>
