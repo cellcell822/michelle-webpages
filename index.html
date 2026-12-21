@@ -526,7 +526,7 @@
   <div class="mp-inner">
     <div class="mp-head">
       <span class="mp-title">🎹 音樂播放器</span>
-      <span class="mp-now" id="mp-now">Canon in D — Pachelbel</span>
+      <span class="mp-now" id="mp-now">Canon in D — Pachelbel 巴哈貝爾（忠於原版）</span>
       <button type="button" class="mp-main" id="mp-play-head" aria-label="播放或暫停">▶</button>
       <button type="button" id="mp-toggle" aria-label="展開或收起播放器">收起 ▾</button>
     </div>
@@ -550,52 +550,98 @@
 <script>
 (function(){
   "use strict";
-  /* ---------- Canon in D (Pachelbel, public domain) ---------- */
+  /* ---------- Canon in D (Pachelbel, public domain) ----------
+     Faithful piano transcription of the original score structure:
+     ground bass D A B F# G D G A in half notes, three canon voices
+     entering 8 and 16 quarter-notes apart (as the three violins do),
+     melody variations in score order. Quarter note = 72. */
   function buildCanon(){
-    var beat=0.62, half=beat*2, ev=[];
-    var bass=[50,45,47,42,43,50,43,45]; /* D A B F# G D G A */
-    var chords=[[62,66,69],[57,61,64],[59,62,66],[54,57,61],[55,59,62],[62,66,69],[55,59,62],[57,61,64]];
-    var mel1=[78,76,74,73,71,69,71,73];
-    var mel2=[74,73,71,69,67,66,67,64];
-    function add(t,m,d,v){ev.push({t:t,m:m,d:d,v:v});}
-    for(var cyc=0;cyc<12;cyc++){
-      var base=cyc*8*half;
-      for(var i=0;i<8;i++){
-        var t=base+i*half, ch=chords[i];
-        add(t,bass[i],half*0.95,0.50);
-        add(t,bass[i]+12,half*0.9,0.20);
-        /* chord arpeggio, eighth notes */
-        var arp=[ch[0],ch[1],ch[2],ch[1]];
-        for(var a=0;a<4;a++) add(t+a*beat/2,arp[a],beat*0.55,0.22);
-        /* melody variations */
-        if(cyc===0){ add(t,mel1[i],half*0.95,0.55); }
-        else if(cyc===1){ add(t,mel2[i],half*0.95,0.55); }
-        else if(cyc===2||cyc===3){
-          var q=[ch[2]+12,ch[1]+12,ch[0]+12,ch[1]+12];
-          for(var k=0;k<4;k++) add(t+k*beat/2,q[k],beat*0.55,0.42);
-        } else if(cyc===4||cyc===5){
-          var s=[ch[0]+12,ch[1]+12,ch[2]+12,ch[2]+14,ch[2]+12,ch[1]+12,ch[0]+12,ch[1]+12];
-          for(var j=0;j<8;j++) add(t+j*beat/4,s[j],beat*0.32,0.36);
-        } else if(cyc===6||cyc===7){
-          var q2=[ch[1]+12,ch[2]+12,ch[1]+12,ch[0]+12];
-          for(var k2=0;k2<4;k2++) add(t+k2*beat/2,q2[k2],beat*0.55,0.44);
-          add(t,mel1[i],half*0.9,0.30);
-        } else if(cyc===8||cyc===9){
-          var s2=[ch[2]+12,ch[1]+12,ch[0]+12,ch[1]+12,ch[2]+12,ch[2]+14,ch[2]+12,ch[1]+12];
-          for(var j2=0;j2<8;j2++) add(t+j2*beat/4,s2[j2],beat*0.32,0.38);
-        } else if(cyc===10){
-          add(t,mel1[i],half*0.95,0.55);
-          var q3=[ch[0]+12,ch[1]+12,ch[2]+12,ch[1]+12];
-          for(var k3=0;k3<4;k3++) add(t+k3*beat/2,q3[k3],beat*0.5,0.30);
-        } else {
-          add(t,mel2[i]+12>84?mel2[i]:mel2[i],half*0.95,0.52);
-        }
-      }
+    var q=60/72, ev=[];
+    /* Ground bass: D3 A2 B2 F#2 G2 D2 G2 A2, half notes (2 quarters each) */
+    var bass=[50,45,47,42,43,50,43,45];
+    /* Chord tones (third / fifth) above each bass note: D A Bm F#m G D G A */
+    var chordTones=[[54,57],[52,57],[54,59],[54,57],[55,59],[54,57],[55,59],[52,57]];
+    function add(t,m,d,v){ev.push({t:t*q,m:m,d:d*q*0.96,v:v});}
+    function N(name){return nameToMidi(name);}
+    /* Melody variations, each one ground-bass cycle = 16 quarters.
+       Durations in quarter notes: half=2, quarter=1, eighth=0.5, sixteenth=0.25. */
+    function half(notes){return notes.map(function(n){return [N(n),2];});}
+    function eighth(notes){return notes.map(function(n){return [N(n),0.5];});}
+    function sixteenth(notes){return notes.map(function(n){return [N(n),0.25];});}
+    function pairs(list){return list.map(function(p){return [N(p[0]),p[1]];});}
+    var groups=[
+      /* 1: opening melody, half notes (score bars 3-4) */
+      half(["F#5","E5","D5","C#5","B4","A4","B4","C#5"]),
+      /* 2: opening melody continued, half notes (bars 5-6) */
+      half(["D5","C#5","B4","A4","G4","F#4","G4","E4"]),
+      /* 3: eighth notes (bars 7-8) */
+      eighth(["D4","F#4","A4","G4","F#4","D4","F#4","E4",
+              "D4","B3","D4","A4","G4","B4","A4","G4",
+              "F#4","D4","E4","C#5","D5","F#5","A5","A4",
+              "B4","G4","A4","F#4","D4","D5","D5","C#5"]),
+      /* 4: sixteenth notes (bars 11-14) */
+      sixteenth(["D5","C#5","D5","D4","C#4","A4","E4","F#4",
+                 "D4","D5","C#5","B4","C#5","F#5","A5","B5",
+                 "G5","F#5","E5","G5","F#5","E5","D5","C#5",
+                 "B4","A4","G4","F#4","E4","G4","F#4","E4",
+                 "D4","E4","F#4","G4","A4","E4","A4","G4",
+                 "F#4","B4","A4","G4","A4","G4","F#4","E4",
+                 "D4","B3","B4","C#5","D5","C#5","B4","A4",
+                 "G4","F#4","E4","B4","A4","B4","A4","G4"]),
+      /* 5: jumping high variation (bars 15-16, dotted rhythm) */
+      pairs([["F#4",1],["F#5",2],["E5",1],["D5",2],["F#5",2],
+             ["B5",2],["A5",2],["B5",2],["C#6",2]]),
+      /* 6: high register answer, half notes */
+      half(["D6","C#6","B5","A5","G5","F#5","G5","E5"]),
+      /* 7: repeated eighth notes on the opening melody notes */
+      eighth(["F#5","F#5","F#5","F#5","E5","E5","E5","E5",
+              "D5","D5","D5","D5","C#5","C#5","C#5","C#5",
+              "B4","B4","B4","B4","A4","A4","A4","A4",
+              "B4","B4","B4","B4","C#5","C#5","C#5","C#5"]),
+      /* 8: dotted rhythm variation */
+      pairs([["F#5",3],["E5",1],["D5",3],["C#5",1],
+             ["B4",3],["A4",1],["B4",2],["C#5",2]]),
+      /* 9: dotted and syncopated variation */
+      pairs([["D5",1],["C#5",2],["B4",1],["A4",1],["G4",2],
+             ["F#4",1],["G4",1],["E4",2],["F#4",2],["E4",3]]),
+      /* 10: octave-leap eighth notes */
+      eighth(["F#4","F#5","E4","E5","D4","D5","C#4","C#5",
+              "B3","B4","A3","A4","B3","B4","C#4","C#5",
+              "D4","D5","C#4","C#5","B3","B4","A3","A4",
+              "G3","G4","F#3","F#4","G3","G4","E3","E4"]),
+      /* 11: eighth-note variation returns */
+      eighth(["D4","F#4","A4","G4","F#4","D4","F#4","E4",
+              "D4","B3","D4","A4","G4","B4","A4","G4",
+              "F#4","D4","E4","C#5","D5","F#5","A5","A4",
+              "B4","G4","A4","F#4","D4","D5","D5","C#5"]),
+      /* 12: opening melody returns, half notes, to close */
+      half(["F#5","E5","D5","C#5","B4","A4","B4","C#5"])
+    ];
+    /* Flatten melody with start times (in quarters), after 16-quarter bass intro */
+    var mel=[], t=16;
+    groups.forEach(function(g){
+      g.forEach(function(n){ mel.push({t:t,m:n[0],d:n[1]}); t+=n[1]; });
+    });
+    var melEnd=t; /* 16 + 12*16 = 208 quarters */
+    /* Three canon voices: entries 8 and 16 quarters apart, as the violins */
+    var voices=[{delay:0,v:0.56},{delay:8,v:0.37},{delay:16,v:0.27}];
+    voices.forEach(function(voice){
+      mel.forEach(function(n){
+        add(n.t+voice.delay,n.m,Math.max(n.d,0.24),voice.v);
+      });
+    });
+    /* Ground bass throughout, including canon tail, plus soft chord tones */
+    var totalQ=melEnd+16; /* third voice finishes the last variation */
+    for(var bt=0;bt<totalQ;bt+=2){
+      var i=(bt/2)%8;
+      add(bt,bass[i],2,0.44);
+      add(bt+1,chordTones[i][0],1,0.10);
+      add(bt+1,chordTones[i][1],1,0.08);
     }
-    var end=12*8*half;
-    add(end,50,beat*4,0.55); add(end,62,beat*4,0.45); add(end,66,beat*4,0.45); add(end,74,beat*4,0.50);
+    /* Final D major chord */
+    [38,50,54,57,62,66].forEach(function(m){add(totalQ,m,8,0.42);});
     ev.sort(function(x,y){return x.t-y.t;});
-    return {events:ev,duration:end+beat*4};
+    return {events:ev,duration:(totalQ+8)*q};
   }
 
   /* ---------- Standard MIDI File parser ---------- */
@@ -761,7 +807,7 @@
 
   /* ---------- Player ---------- */
   var tracks=[
-    {title:"Canon in D",sub:"Pachelbel · 內置樂曲",builtin:true,group:"original",data:buildCanon()},
+    {title:"Canon in D — Pachelbel 巴哈貝爾（忠於原版）",sub:"三聲部卡農 · 內置樂曲",builtin:true,group:"original",data:buildCanon()},
   ].concat(classicTracks());
   var cur=0, ctx=null, master=null, playing=false, timer=null, uiTimer=null;
   var startCtx=0, offset=0, nextIdx=0, active=[];
