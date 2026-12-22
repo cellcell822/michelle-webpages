@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P1 English — Clothes at our home 👗</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI",system-ui,sans-serif;background:linear-gradient(180deg,#ffe4f1,#fff5fa 40%,#e8f6ff);color:#5b2a4a;min-height:100vh;padding:14px 12px 60px}
+.wrap{max-width:760px;margin:0 auto}
+header{text-align:center;padding:18px 10px 8px}
+h1{font-size:clamp(28px,7vw,44px);color:#d63384;line-height:1.15}
+.by{font-size:20px;color:#8a5a7d;margin-top:6px}
+.line-deco{font-size:30px;letter-spacing:8px;margin:10px 0}
+.card{background:#fff;border:3px solid #ffd1e8;border-radius:24px;padding:18px 16px;margin:16px 0;box-shadow:0 6px 18px rgba(214,51,132,.10)}
+h2{font-size:26px;color:#d63384;margin-bottom:6px}
+.sub{font-size:16px;color:#8a5a7d;margin-bottom:12px;line-height:1.5}
+.voicebar{position:sticky;top:8px;z-index:20;background:#fff;border:3px solid #ffb3d9;border-radius:999px;padding:8px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 6px 16px rgba(214,51,132,.18)}
+.voicebar span{font-weight:700;font-size:16px}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:999px;font-weight:700;transition:transform .1s}
+button:active{transform:scale(.96)}
+.vbtn{background:#ffe4f1;color:#a61e6b;padding:10px 18px;font-size:17px;border:2px solid #ffb3d9}
+.vbtn.on{background:#ff5fa8;color:#fff;border-color:#ff5fa8}
+.bigbtn{background:#ff5fa8;color:#fff;padding:13px 24px;font-size:19px;box-shadow:0 4px 0 #d63384}
+.stopbtn{background:#fff0f6;color:#c2255c;padding:13px 20px;font-size:17px;border:2px solid #ffb3d9}
+.sent{display:block;width:100%;text-align:left;background:#fff5fa;border:2px solid #ffd1e8;border-radius:16px;padding:13px 15px;margin:9px 0;font-size:clamp(19px,5vw,24px);line-height:1.45;color:#5b2a4a;font-weight:600}
+.sent .spk{float:right;font-size:20px}
+.sent.playing{background:#ffe0ef;border-color:#ff5fa8;outline:3px solid #ffc2dd}
+.hl{color:#e8590c;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.vocab{background:#fff5fa;border:2px solid #ffd1e8;border-radius:20px;padding:14px 12px;text-align:center}
+.vocab .pic{font-size:56px;line-height:1.15;min-height:68px;display:flex;align-items:center;justify-content:center}
+.vocab .word{font-size:24px;font-weight:800;color:#c2255c}
+.vocab .zh{font-size:17px;color:#7a4a68;margin:2px 0}
+.vocab .exp{font-size:15px;line-height:1.45;color:#5b2a4a}
+.vocab .ex{font-size:15px;line-height:1.45;background:#fff;border-radius:12px;padding:8px;margin-top:8px;color:#38618c;font-weight:600}
+.hear{margin-top:9px;background:#ff5fa8;color:#fff;padding:8px 16px;font-size:15px}
+.swatch{width:58px;height:58px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #ffd1e8}
+.gram{background:#f3f0ff;border:2px solid #d0bfff;border-radius:18px;padding:14px;margin:11px 0;font-size:18px;line-height:1.55}
+.gram b{color:#7048e8}
+.gram .zh{color:#6b5b8f;font-size:16px}
+.game-q{font-size:clamp(20px,5.5vw,26px);font-weight:800;text-align:center;margin:12px 0;line-height:1.4}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:12px 0}
+.opt{background:#fff5fa;border:3px solid #ffd1e8;border-radius:20px;padding:16px 8px;font-size:22px;font-weight:800;color:#5b2a4a;min-height:96px}
+.opt .pic{font-size:54px;display:block;line-height:1.2}
+.opt.right{background:#d3f9d8;border-color:#51cf66}
+.opt.wrong{background:#ffe3e3;border-color:#ff8787;opacity:.75}
+.feedback{text-align:center;font-size:21px;font-weight:800;min-height:32px;margin:8px 0}
+.stars{text-align:center;font-size:24px;letter-spacing:3px;margin:6px 0}
+.center{text-align:center}
+.micword{font-size:clamp(26px,7vw,38px);font-weight:800;text-align:center;color:#c2255c;background:#fff5fa;border:3px dashed #ffb3d9;border-radius:20px;padding:18px 10px;margin:12px 0;line-height:1.35}
+.micbtn{background:#ff5fa8;color:#fff;font-size:22px;padding:16px 30px;box-shadow:0 5px 0 #d63384}
+.micbtn.listening{background:#e8590c;box-shadow:0 5px 0 #d9480f;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+footer{text-align:center;color:#a97a99;font-size:15px;margin-top:24px;line-height:1.6}
+svg.cloth{width:72px;height:72px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.vocab .pic{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="line-deco">👖 👕 🧦 👗 🩳</div>
+<h1>Clothes at our home</h1>
+<p class="by">By Macy · P1 English 小一英文</p>
+</header>
+
+<div class="voicebar" role="group" aria-label="Voice choice 選擇語音">
+<span>🔊 Voice 語音：</span>
+<button class="vbtn on" id="vUS" onclick="setVoice('en-US')">🇺🇸 US</button>
+<button class="vbtn" id="vUK" onclick="setVoice('en-GB')">🇬🇧 UK</button>
+</div>
+
+<section class="card">
+<h2>📖 Read with me 一起朗讀</h2>
+<p class="sub">Tap a sentence to hear it. 點按句子即可聆聽朗讀。</p>
+<div id="passage"></div>
+<div class="center" style="margin-top:14px">
+<button class="bigbtn" onclick="readAll()">▶️ Read all 朗讀全文</button>
+<button class="stopbtn" onclick="stopSpeak()">⏹ Stop 停止</button>
+</div>
+</section>
+
+<section class="card">
+<h2>👗 Clothes 衣物詞語</h2>
+<p class="sub">Tap 🔊 to hear the word and example sentence. 點按喇叭聆聽詞語及例句。</p>
+<div class="grid" id="clothesGrid"></div>
+</section>
+
+<section class="card">
+<h2>🎨 Colours 顏色詞語</h2>
+<p class="sub">Look at the colour, then tap 🔊. 先看顏色，再點按喇叭聆聽。</p>
+<div class="grid" id="colourGrid"></div>
+</section>
+
+<section class="card">
+<h2>⭐ Grammar 小文法</h2>
+<div class="gram"><b>my</b> = mine 我的 &nbsp;·&nbsp; <b>his</b> = Ken's 他的 &nbsp;·&nbsp; <b>our</b> = Macy and Ken's 我們的<br>
+<span class="zh">例：<b>My</b> skirt is yellow. <b>His</b> T-shirt is red. <b>Our</b> socks are grey.</span>
+<br><button class="hear" onclick="speak('My skirt is yellow. His T-shirt is red. Our socks are grey.')">🔊 Hear examples</button></div>
+<div class="gram"><b>is</b> for ONE thing 一件衣物用 <b>is</b>：My shirt <b>is</b> pink. My skirt <b>is</b> yellow.<br>
+<b>are</b> for MANY things 多件衣物用 <b>are</b>：trousers, shorts and socks always use <b>are</b>!<br>
+<span class="zh">例：My trousers <b>are</b> blue. His shorts <b>are</b> white. Our socks <b>are</b> grey.</span>
+<br><button class="hear" onclick="speak('My shirt is pink. My trousers are blue. Our socks are grey.')">🔊 Hear examples</button></div>
+<div class="gram"><b>because</b> = the reason 因為（說明原因）<br>
+Ken does not have a skirt <b>because</b> he is a boy!<br>
+<span class="zh">Ken 沒有裙子，因為他是男孩子。</span>
+<br><button class="hear" onclick="speak('Ken does not have a skirt because he is a boy!')">🔊 Hear it</button></div>
+</section>
+
+<section class="card">
+<h2>🎮 Game 1: Listen and Choose 聆聽選圖</h2>
+<p class="sub">Listen, then tap the right picture. 先聆聽，再點按正確的圖畫。</p>
+<div class="stars" id="g1stars"></div>
+<div class="center"><button class="bigbtn" onclick="g1Play()">🔊 Listen 聆聽</button></div>
+<div class="opts" id="g1opts"></div>
+<div class="feedback" id="g1fb"></div>
+<div class="center"><button class="vbtn" onclick="g1Next()">Next 下一題 ➡️</button></div>
+</section>
+
+<section class="card">
+<h2>🎮 Game 2: Colour Match 顏色配對</h2>
+<p class="sub">Read and listen, then tap the right clothes. 閱讀並聆聽，再點按正確的衣物。</p>
+<div class="stars" id="g2stars"></div>
+<div class="game-q" id="g2q"></div>
+<div class="opts" id="g2opts"></div>
+<div class="feedback" id="g2fb"></div>
+<div class="center"><button class="vbtn" onclick="g2Next()">Next 下一題 ➡️</button></div>
+</section>
+
+<section class="card">
+<h2>🎮 Game 3: Fill in the Blank 填空遊戲</h2>
+<p class="sub">Choose the missing word. 選擇缺少的詞語。</p>
+<div class="stars" id="g3stars"></div>
+<div class="game-q" id="g3q"></div>
+<div class="opts" id="g3opts"></div>
+<div class="feedback" id="g3fb"></div>
+<div class="center"><button class="vbtn" onclick="g3Next()">Next 下一題 ➡️</button></div>
+</section>
+
+<section class="card">
+<h2>🎤 Mic Quiz 朗讀小測驗</h2>
+<p class="sub">Tap the microphone and read the word or sentence aloud. 點按麥克風，大聲朗讀詞語或句子。</p>
+<div class="stars" id="micstars"></div>
+<div class="micword" id="micword"></div>
+<div class="center">
+<button class="vbtn" onclick="speak(micItems[micIdx])">🔊 Hear it first 先聆聽</button>
+</div>
+<div class="center" style="margin-top:12px">
+<button class="micbtn" id="micbtn" onclick="micStart()">🎤 Tap and read 點按朗讀</button>
+</div>
+<div class="feedback" id="micfb"></div>
+<div class="center"><button class="vbtn" onclick="micNext()">Next 下一題 ➡️</button></div>
+<p class="sub" id="micnote" style="margin-top:12px"></p>
+</section>
+
+<footer>🌸 P1 English · Clothes at our home 🌸<br>Keep practising every day! 每天練習，英文進步！</footer>
+</div>
+
+<script>
+var voiceLang='en-US';
+function setVoice(l){voiceLang=l;document.getElementById('vUS').classList.toggle('on',l==='en-US');document.getElementById('vUK').classList.toggle('on',l==='en-GB');speak(l==='en-US'?'Hello! I am the US voice.':'Hello! I am the UK voice.');}
+function pickVoice(){var vs=speechSynthesis.getVoices();var v=vs.filter(function(x){return x.lang===voiceLang;})[0]||vs.filter(function(x){return x.lang&&x.lang.indexOf(voiceLang.slice(0,2))===0;})[0];return v||null;}
+function speak(text,onend){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.replace(/T-shirt/g,'T shirt'));u.lang=voiceLang;u.rate=0.82;var v=pickVoice();if(v)u.voice=v;if(onend)u.onend=onend;speechSynthesis.speak(u);}
+function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.sent').forEach(function(e){e.classList.remove('playing');});}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+
+/* ---------- Passage ---------- */
+var sentences=[
+"My trousers are blue and my shorts are purple.",
+"Ken's shorts are white.",
+"His trousers are green.",
+"I like my shirt.",
+"It is pink and blue.",
+"My T-shirt is black.",
+"Ken's shirt is brown.",
+"His T-shirt is red.",
+"Our socks are grey.",
+"My skirt is yellow.",
+"Ken does not have a skirt because he is a boy!"
+];
+var passageEl=document.getElementById('passage');
+sentences.forEach(function(s,i){
+  var b=document.createElement('button');b.className='sent';b.id='sent'+i;
+  b.innerHTML=s.replace(/\btrousers\b/g,'<span class="hl">trousers</span>').replace(/\bgrey\b/g,'<span class="hl">grey</span>').replace(/\bbecause\b/g,'<span class="hl">because</span>')+'<span class="spk">🔊</span>';
+  b.onclick=function(){document.querySelectorAll('.sent').forEach(function(e){e.classList.remove('playing');});b.classList.add('playing');speak(s,function(){b.classList.remove('playing');});};
+  passageEl.appendChild(b);
+});
+function readAll(){stopSpeak();var i=0;function next(){if(i>=sentences.length)return;var el=document.getElementById('sent'+i);document.querySelectorAll('.sent').forEach(function(e){e.classList.remove('playing');});el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'center'});var u=new SpeechSynthesisUtterance(sentences[i].replace(/T-shirt/g,'T shirt'));u.lang=voiceLang;u.rate=0.82;var v=pickVoice();if(v)u.voice=v;u.onend=function(){el.classList.remove('playing');i++;next();};speechSynthesis.speak(u);}next();}
+
+/* ---------- Vocabulary (picture checked item by item) ---------- */
+function skirtSVG(color){return '<svg class="cloth" viewBox="0 0 100 100"><path d="M35 15 h30 l18 60 a50 14 0 0 1 -66 0 z" fill="'+color+'" stroke="#d63384" stroke-width="3"/><rect x="33" y="10" width="34" height="12" rx="4" fill="#ff5fa8"/></svg>';}
+var clothes=[
+{w:'trousers',pic:'👖',zh:'長褲',exp:'Long clothes for your legs.',ex:'My trousers are blue.'},
+{w:'shorts',pic:'🩳',zh:'短褲',exp:'Short clothes for your legs.',ex:"Ken's shorts are white."},
+{w:'shirt',pic:'👔',zh:'恤衫',exp:'Clothes for the top of your body, with buttons.',ex:'I like my shirt.'},
+{w:'T-shirt',pic:'👕',zh:'T恤',exp:'A soft top with short sleeves.',ex:'His T-shirt is red.'},
+{w:'socks',pic:'🧦',zh:'襪子',exp:'Clothes you wear on your feet.',ex:'Our socks are grey.'},
+{w:'skirt',pic:skirtSVG('#ffd43b'),zh:'裙子',exp:'Clothes girls wear round the waist.',ex:'My skirt is yellow.'},
+{w:'because',pic:'💡',zh:'因為',exp:'It tells the reason why.',ex:'Ken does not have a skirt because he is a boy!'}
+];
+var colours=[
+{w:'blue',c:'#339af0',zh:'藍色',ex:'My trousers are blue.'},
+{w:'purple',c:'#9775fa',zh:'紫色',ex:'My shorts are purple.'},
+{w:'white',c:'#ffffff',zh:'白色',ex:"Ken's shorts are white."},
+{w:'green',c:'#51cf66',zh:'綠色',ex:'His trousers are green.'},
+{w:'pink',c:'#ff8fab',zh:'粉紅色',ex:'It is pink and blue.'},
+{w:'black',c:'#343a40',zh:'黑色',ex:'My T-shirt is black.'},
+{w:'brown',c:'#a9744f',zh:'啡色',ex:"Ken's shirt is brown."},
+{w:'red',c:'#fa5252',zh:'紅色',ex:'His T-shirt is red.'},
+{w:'grey',c:'#adb5bd',zh:'灰色',ex:'Our socks are grey.'},
+{w:'yellow',c:'#ffd43b',zh:'黃色',ex:'My skirt is yellow.'}
+];
+function vocabCard(item,picHTML){
+  var d=document.createElement('div');d.className='vocab';
+  d.innerHTML='<div class="pic">'+picHTML+'</div><div class="word">'+item.w+'</div><div class="zh">'+item.zh+'</div>'+(item.exp?'<div class="exp">'+item.exp+'</div>':'')+'<div class="ex">'+item.ex+'</div>';
+  var b=document.createElement('button');b.className='hear';b.textContent='🔊 Hear 聆聽';
+  b.onclick=function(){speak(item.w+'. '+item.ex);};
+  d.appendChild(b);return d;
+}
+var cg=document.getElementById('clothesGrid');
+clothes.forEach(function(it){cg.appendChild(vocabCard(it,it.pic));});
+var colg=document.getElementById('colourGrid');
+colours.forEach(function(it){colg.appendChild(vocabCard(it,'<div class="swatch" style="background:'+it.c+'"></div>'));});
+
+/* ---------- Helpers ---------- */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function stars(id,n,total){document.getElementById(id).textContent='⭐'.repeat(n)+'☆'.repeat(Math.max(0,total-n));}
+function praise(){return shuffle(['Great job! 🎉','Well done! 🌟','Super! 🎈','You did it! 🏆'])[0];}
+
+/* ---------- Game 1: listen & choose (clothes pictures only) ---------- */
+var g1Items=clothes.slice(0,6),g1Idx=0,g1Score=0,g1Done=false;
+function g1Render(){
+  g1Done=false;document.getElementById('g1fb').textContent='';
+  stars('g1stars',g1Score,g1Items.length);
+  var ans=g1Items[g1Idx];
+  var opts=shuffle([ans].concat(shuffle(g1Items.filter(function(x){return x!==ans;})).slice(0,3)));
+  var box=document.getElementById('g1opts');box.innerHTML='';
+  opts.forEach(function(it){
+    var b=document.createElement('button');b.className='opt';b.innerHTML='<span class="pic">'+it.pic+'</span>';
+    b.setAttribute('aria-label',it.w);
+    b.onclick=function(){if(g1Done)return;
+      if(it===ans){g1Done=true;b.classList.add('right');g1Score++;stars('g1stars',g1Score,g1Items.length);document.getElementById('g1fb').textContent=praise()+' '+ans.w;speak('Yes! '+ans.w+'. '+ans.ex);}
+      else{b.classList.add('wrong');document.getElementById('g1fb').textContent='Try again! 再試一次 💪';speak('Try again. Listen. '+ans.w);}
+    };
+    box.appendChild(b);
+  });
+}
+function g1Play(){speak(g1Items[g1Idx].w);}
+function g1Next(){g1Idx=(g1Idx+1)%g1Items.length;if(g1Idx===0)g1Score=0;g1Render();g1Play();}
+g1Render();
+
+/* ---------- Game 2: colour match (coloured clothes SVG) ---------- */
+function clothSVG(kind,color){
+  var s='stroke="#8a5a7d" stroke-width="3"';
+  if(kind==='trousers')return '<svg class="cloth" viewBox="0 0 100 100"><path d="M30 12 h40 l6 76 h-20 l-6-52 -6 52 h-20 z" fill="'+color+'" '+s+'/></svg>';
+  if(kind==='shorts')return '<svg class="cloth" viewBox="0 0 100 100"><path d="M28 18 h44 l6 44 h-24 l-4-26 -4 26 h-24 z" fill="'+color+'" '+s+'/></svg>';
+  if(kind==='T-shirt')return '<svg class="cloth" viewBox="0 0 100 100"><path d="M38 16 q12 10 24 0 l24 16 -12 16 -6-6 v46 h-36 v-46 l-6 6 -12-16 z" fill="'+color+'" '+s+'/></svg>';
+  if(kind==='skirt')return skirtSVG(color);
+  if(kind==='socks')return '<svg class="cloth" viewBox="0 0 100 100"><path d="M35 12 h22 v34 l16 16 a13 13 0 0 1 -18 18 l-20-18 z" fill="'+color+'" '+s+'/></svg>';
+  return '';
+}
+var colourHex={blue:'#339af0',purple:'#9775fa',white:'#ffffff',green:'#51cf66',pink:'#ff8fab',black:'#343a40',brown:'#a9744f',red:'#fa5252',grey:'#adb5bd',yellow:'#ffd43b'};
+var g2Rounds=[
+{kind:'trousers',colour:'blue'},{kind:'shorts',colour:'purple'},{kind:'trousers',colour:'green'},
+{kind:'T-shirt',colour:'red'},{kind:'skirt',colour:'yellow'},{kind:'socks',colour:'grey'},
+{kind:'T-shirt',colour:'black'},{kind:'shorts',colour:'white'}
+];
+var g2Idx=0,g2Score=0,g2Done=false;
+function g2Render(){
+  g2Done=false;document.getElementById('g2fb').textContent='';
+  stars('g2stars',g2Score,g2Rounds.length);
+  var r=g2Rounds[g2Idx];
+  document.getElementById('g2q').innerHTML='Tap the <span style="color:'+colourHex[r.colour]+'">'+r.colour+'</span> '+r.kind+' 🔊';
+  document.getElementById('g2q').onclick=function(){speak('Tap the '+r.colour+' '+r.kind);};
+  var others=shuffle(Object.keys(colourHex).filter(function(c){return c!==r.colour;})).slice(0,3);
+  var opts=shuffle([r.colour].concat(others));
+  var box=document.getElementById('g2opts');box.innerHTML='';
+  opts.forEach(function(c){
+    var b=document.createElement('button');b.className='opt';b.innerHTML='<span class="pic">'+clothSVG(r.kind,colourHex[c])+'</span>';
+    b.setAttribute('aria-label',c+' '+r.kind);
+    b.onclick=function(){if(g2Done)return;
+      if(c===r.colour){g2Done=true;b.classList.add('right');g2Score++;stars('g2stars',g2Score,g2Rounds.length);document.getElementById('g2fb').textContent=praise();speak('Yes! The '+r.colour+' '+r.kind+'.');}
+      else{b.classList.add('wrong');document.getElementById('g2fb').textContent='That is '+c+'. Try again! 再試一次 💪';speak('That is '+c+'. Try again.');}
+    };
+    box.appendChild(b);
+  });
+}
+function g2Next(){g2Idx=(g2Idx+1)%g2Rounds.length;if(g2Idx===0)g2Score=0;g2Render();}
+g2Render();
+
+/* ---------- Game 3: fill in the blank ---------- */
+var g3Rounds=[
+{q:'My trousers are ____.',ans:'blue',opts:['blue','red','yellow']},
+{q:"Ken's shorts are ____.",ans:'white',opts:['black','white','pink']},
+{q:'His trousers are ____.',ans:'green',opts:['green','grey','brown']},
+{q:'My T-shirt is ____.',ans:'black',opts:['purple','black','white']},
+{q:"Ken's shirt is ____.",ans:'brown',opts:['brown','blue','green']},
+{q:'His T-shirt is ____.',ans:'red',opts:['yellow','red','grey']},
+{q:'Our socks are ____.',ans:'grey',opts:['grey','pink','black']},
+{q:'My skirt is ____.',ans:'yellow',opts:['red','yellow','purple']},
+{q:'My ____ is yellow.',ans:'skirt',opts:['skirt','shirt','socks']},
+{q:'Ken does not have a skirt ____ he is a boy!',ans:'because',opts:['and','because','my']}
+];
+var g3Idx=0,g3Score=0,g3Done=false;
+function g3Render(){
+  g3Done=false;document.getElementById('g3fb').textContent='';
+  stars('g3stars',g3Score,g3Rounds.length);
+  var r=g3Rounds[g3Idx];
+  document.getElementById('g3q').textContent=r.q;
+  var box=document.getElementById('g3opts');box.innerHTML='';
+  shuffle(r.opts).forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o;b.style.minHeight='70px';
+    b.onclick=function(){if(g3Done)return;
+      if(o===r.ans){g3Done=true;b.classList.add('right');g3Score++;stars('g3stars',g3Score,g3Rounds.length);var full=r.q.replace('____',r.ans);document.getElementById('g3fb').textContent=praise()+' '+full;speak('Yes! '+full);}
+      else{b.classList.add('wrong');document.getElementById('g3fb').textContent='Try again! 再試一次 💪';}
+    };
+    box.appendChild(b);
+  });
+}
+function g3Next(){g3Idx=(g3Idx+1)%g3Rounds.length;if(g3Idx===0)g3Score=0;g3Render();}
+g3Render();
+
+/* ---------- Mic quiz ---------- */
+var micItems=['trousers','shorts','shirt','T-shirt','socks','skirt','grey','because',
+'My trousers are blue.','His T-shirt is red.','Our socks are grey.','My skirt is yellow.'];
+var micIdx=0,micScore=0;
+function micRender(){document.getElementById('micword').textContent=micItems[micIdx];document.getElementById('micfb').textContent='';stars('micstars',micScore,micItems.length);}
+function micNext(){micIdx=(micIdx+1)%micItems.length;if(micIdx===0)micScore=0;micRender();}
+function norm(s){return s.toLowerCase().replace(/gray/g,'grey').replace(/t[\s-]?shirt/g,'tshirt').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){document.getElementById('micnote').textContent='🎤 This browser cannot use the microphone quiz. Please try Safari or Chrome, and allow the microphone. 此瀏覽器未能使用麥克風測驗，請使用 Safari 或 Chrome，並允許使用麥克風。';}
+function micStart(){
+  var fb=document.getElementById('micfb'),btn=document.getElementById('micbtn');
+  if(!SR){fb.textContent='🎤 Microphone quiz is not supported here. 此瀏覽器不支援麥克風測驗。';return;}
+  stopSpeak();
+  var rec=new SR();rec.lang=voiceLang;rec.interimResults=false;rec.maxAlternatives=3;
+  btn.classList.add('listening');btn.textContent='🎤 Listening… 聆聽中…';fb.textContent='';
+  rec.onresult=function(e){
+    var target=norm(micItems[micIdx]),heard=[];
+    for(var i=0;i<e.results[0].length;i++)heard.push(e.results[0][i].transcript);
+    var ok=heard.some(function(h){var n=norm(h);return n===target||n.indexOf(target)>=0||target.indexOf(n)>=0&&n.length>2;});
+    if(ok){micScore++;stars('micstars',micScore,micItems.length);fb.textContent=praise()+' I heard: “'+heard[0]+'”';speak('Great job!');}
+    else{fb.textContent='I heard: “'+heard[0]+'”. Try again! 再試一次 💪';}
+  };
+  rec.onerror=function(e){fb.textContent='🎤 Please allow the microphone and try again. 請允許使用麥克風，再試一次。';};
+  rec.onend=function(){btn.classList.remove('listening');btn.textContent='🎤 Tap and read 點按朗讀';};
+  try{rec.start();}catch(err){btn.classList.remove('listening');btn.textContent='🎤 Tap and read 點按朗讀';}
+}
+micRender();
+</script>
+</body>
+</html>
