@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health Season Three Lesson 14 — Endothelium, HDL Cholesterol Efflux and How Walking Shapes LDL Pattern 從血管內皮與 HDL 膽固醇外流，看步行如何影響 LDL 粒子分型</title><style>
+:root{--pink:#d77da3;--pale:#fff0f6;--lav:#f2edfa;--ink:#392f39;--muted:#776b78;--line:#eedde6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:linear-gradient(#fff5f9,#fff 42%,#fff9f5);font:16px/1.72 "Segoe UI",Arial,"Noto Sans TC",sans-serif}
+header{padding:48px 18px 38px;text-align:center;background:linear-gradient(130deg,#f4c4d8,#f8eaf1 55%,#e9e2f5)}
+header h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.12;margin:12px auto;color:#593e50}header p{max-width:790px;margin:10px auto;color:#6b5261}.kicker,.tag{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#a45f7d}.pill{display:inline-block;border:1px solid white;background:#ffffffa8;padding:5px 12px;border-radius:30px;margin:4px;font-size:.8rem}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);display:flex;gap:5px;overflow:auto;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}nav a{font-size:.82rem;font-weight:700;color:#79566d;text-decoration:none;padding:5px 9px;border-radius:20px}nav a:hover{background:var(--pale)}
+main{max-width:1030px;margin:auto;padding:20px 16px 55px}section{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,31px);margin:20px 0;box-shadow:0 8px 25px #7044550b}
+h2{font-size:1.55rem;color:#70465e;margin:0 0 8px}h3{font-size:1.12rem;color:#79546d;margin:19px 0 7px}.cn{color:#695667;margin-top:4px}.lead{font-size:1.08rem}.small{font-size:.87rem;color:var(--muted)}
+.callout{background:var(--pale);border-left:5px solid var(--pink);padding:14px 17px;border-radius:11px;margin:14px 0}.lav{background:var(--lav);border-color:#947ab6}.green{background:#edf7f0;border-color:#72a989}.gold{background:#fff6df;border-color:#d2a44b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:13px 0}.card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fffafd}.card h3{margin:0 0 6px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.flow div{flex:1;min-width:125px;text-align:center;background:#fff1f6;border:1px solid #efcada;border-radius:12px;padding:11px;font-weight:700}.arrow{font-size:1.3rem;color:#b36c8d;font-weight:900}
+table{border-collapse:collapse;width:100%;margin:13px 0;font-size:.91rem}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#fff0f5;color:#70465e}tr:nth-child(even) td{background:#fffafd}
+.diagram{background:linear-gradient(135deg,#fff5f8,#f8f4ff);border:1px dashed #d9b5c8;border-radius:14px;padding:16px;margin:14px 0;text-align:center}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;align-items:center}.loop div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:650}.loop b{color:#a45f7d}
+.bar{height:14px;background:#f1e6ec;border-radius:99px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#efa9c4,#a28ac4);border-radius:99px}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px}.term{background:#fff8fb;border:1px solid var(--line);border-radius:10px;padding:10px}
+.quiz-q{border:1px solid var(--line);background:#fffafd;border-radius:12px;padding:13px;margin:11px 0}.quiz-q label{display:block;margin:6px 0;cursor:pointer}input{accent-color:#bd6e95}
+button{border:0;border-radius:99px;background:#96617f;color:white;padding:11px 18px;font-weight:800;cursor:pointer}button:hover{background:#754a64}#result{margin-top:12px;font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px}
+@media(max-width:650px){.loop{grid-template-columns:1fr 1fr}table{font-size:.82rem}th,td{padding:7px}}
+.cn{display:block;line-height:1.75}.prevnext{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:22px 0}.prevnext a{flex:1;min-width:200px;text-align:center;background:#fff0f6;border:1px solid #eedde6;border-radius:14px;padding:13px;color:#79566d;text-decoration:none;font-weight:700}.prevnext a:hover{background:#fde3ef}ul.check li{margin:7px 0;line-height:1.75}
+
+.cn{display:block;line-height:1.75}
+main p{line-height:1.75}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:22px 0}
+.pager a{flex:1;min-width:180px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;color:#79566d;font-weight:700;text-decoration:none}
+.pager a:hover{background:var(--pale)}
+.check{list-style:none;padding:0}.check li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.check li:before{content:"☐";position:absolute;left:2px;color:#b36c8d;font-weight:900}
+blockquote{margin:14px 0;padding:13px 17px;background:#fff8fb;border-left:5px solid #e5b7cb;border-radius:11px;line-height:1.75}
+.srcnote{background:#fff6df;border:1px solid #ecd9a8;border-radius:12px;padding:12px 16px;font-size:.9rem;line-height:1.75}
+</style></head><body>
+<header><div class="kicker">Health Season Three · Lesson 14</div>
+<h1>Endothelium, HDL Cholesterol Efflux and How Walking Shapes LDL Pattern<br>從血管內皮與 HDL 膽固醇外流，看步行如何影響 LDL 粒子分型</h1>
+<p>One cholesterol reading, several explanations. The endothelium is HDL&#x27;s workplace, and where triglyceride goes decides LDL pattern.</p><p class="cn">同一個膽固醇讀數，可以有幾種解釋。血管內皮是 HDL 的工作地點，三酸甘油酯的去向決定 LDL 分型。</p>
+<span class="pill">Bilingual 雙語</span><span class="pill">Simple examples 簡單例子</span><span class="pill">Revision notes 溫習筆記</span></header>
+<nav><a href="../index.html">← Health Index 健康索引</a><a href="lesson-13.html">← Lesson 13 上一課</a><a href="#s1">1. Several Explanations</a><a href="#s2">2. Endothelium</a><a href="#s3">3. Help HDL Work</a><a href="#s4">4. TG Destination</a><a href="#s5">5. Activity Division</a><a href="#s6">6. Medical Boundaries</a><a href="#summary">Summary 總結</a><a href="lesson-15.html">Lesson 15 下一課 →</a></nav><main>
+<section id="s1"><div class="tag">Section 1 · 第1節</div>
+<h2>One Cholesterol Reading, Several Explanations</h2><p class="cn">同一個膽固醇讀數，可以有幾種解釋？</p>
+<p>Equal LDL-C can mean fewer large particles or many small ones carrying the same cargo — from &#x27;how much on the trucks&#x27; to &#x27;how many trucks&#x27;. TG/HDL-C is a first clue to pattern. For HDL, ask whether particles can work: ApoA-I is the main structural protein, efflux capacity is receiving cholesterol from cells, and HDL-C only shows cargo at test time. A full dust bag may mean much collected or never emptied.</p>
+<p class="cn">假設兩人的 <strong>LDL-C</strong> 相同，一人用較少的大顆粒運送膽固醇，另一人用較多的小顆粒運送同一分量。兩份報告的數字相同，血管壁接觸到的粒子數目卻可以不同。匯君把問題由「車上有多少貨」推進一步，問「路上有多少輛車」。課堂用三酸甘油脂與高密度脂蛋白膽固醇的比值（TG/HDL-C）作為了解粒子分型的初步線索。</p><p class="cn">換到 <strong>HDL</strong>，還要問這批粒子能否工作。匯君把 HDL 比作吸塵機，ApoA-I 是它的主要結構蛋白，<strong>膽固醇外流能力</strong>（cholesterol efflux capacity）則關乎它能否從細胞接收膽固醇。化驗當刻的 HDL-C 只顯示這批粒子載有多少膽固醇。集塵袋裝得滿，可能是吸得多，也可能是一直沒有清空。</p>
+<div class="callout lav"><b>In simple words 簡單來說：</b>Numbers need a mechanism before they mean anything.<p class="cn">數字要有機制解釋，才有意思。</p>
+<b>Example 例子：</b>Two identical LDL-C reports can hide fleets of very different sizes.<p class="cn">兩份相同的 LDL-C 報告，可以藏著大小很不同的車隊。</p></div></section><section id="s2"><div class="tag">Section 2 · 第2節</div>
+<h2>The Endothelium Is HDL&#x27;s Workplace</h2><p class="cn">血管內皮是 HDL 工作的地方</p>
+<p>Past vessel injury shapes today&#x27;s response: scar-like endothelium and calcification reduce elasticity, while nitric oxide supports dilation, so care means both fewer new injuries and preserving widening function. Nose and mouth both play roles — nasal breathing involves nasal NO, oral bacteria convert dietary nitrate — which is why long-acting antibacterial mouthwashes such as chlorhexidine are discussed for their effect on oral flora.</p>
+<p class="cn">過往的血管損傷會影響今天的反應。課堂以皮膚結疤比喻受傷後的內皮，再以鈣化說明血管彈性為何可能下降。<strong>一氧化氮（Nitric Oxide，NO）</strong>參與血管舒張。從這個角度看，照顧血管既包括減少新損傷，也包括保留現有的舒張功能。</p><ul><li><strong>鼻腔與口腔</strong>都有角色。鼻呼吸涉及鼻腔產生的 NO，口腔細菌則參與食物中硝酸鹽的轉化。課堂以 chlorhexidine 和 cetylpyridinium chloride 為例，解釋為何要留意長效抗菌漱口水對菌群的影響。</li><li><strong>戶外步行</strong>同時涉及兩個刺激。走路使血流加快，刺激內皮產生 NO。陽光中的 UVA 亦可促使皮膚釋放儲存的含氮化合物。這是課堂把戶外活動、低升糖指數（低 GI）飲食和血壓變化放在一起討論的原因。</li><li><strong>戒煙與減少高糖飲食</strong>有助減輕內皮負擔。匯君以受體 SR-BI 比喻 HDL 的「泊位」。即使有足夠的粒子，接收和轉移膽固醇仍要有合適的接觸位置。</li></ul>
+<div class="callout lav"><b>In simple words 簡單來說：</b>Protect the lining where clean-up happens.<p class="cn">保護清理工作發生的內壁。</p>
+<b>Example 例子：</b>A scratched non-stick pan collects residue where the coating is damaged.<p class="cn">刮花的易潔鑊，會在塗層受損處積聚殘渣。</p></div></section><section id="s3"><div class="tag">Section 3 · 第3節</div>
+<h2>Give HDL Material, Opportunity and a Way to Unload</h2><p class="cn">讓 HDL 有材料、有機會工作，也能卸貨</p>
+<p>Foods listed include quality extra-virgin olive oil, small oily fish, egg yolk and greens, minding mercury in large tuna and red-meat portion, quality and cooking; 16:8 timing is discussed for low-insulin periods, fat use and liver ApoA-I production. On the loss side, long-term high TG drives VLDL–HDL exchange and remodelling, ApoA-I is cleared more easily, and post-meal walking plus bodyweight training raise muscle energy demand to influence HDL from the loss end. Rising HDL-C still needs its reason asked.</p>
+<h3>從生成與流失兩端入手</h3><p class="cn">課堂列出的食物包括優質特級初榨橄欖油（EVOO）、小型油脂魚、蛋黃及綠葉蔬菜。選魚時兼顧大型吞拿魚累積汞的問題，吃紅肉則留意分量、品質與烹調方法。匯君另以 16:8 限時進食為例，討論低胰島素時段、脂肪利用和肝臟製造 ApoA-I 的關係。</p><p class="cn">另一方面，血中 <strong>TG</strong> 長期偏高 → 富含 TG 的極低密度脂蛋白（VLDL）與 HDL 交換脂質 → HDL 經脂解重塑，部分 ApoA-I 較易被清除。飯後走路和自體重量訓練都增加肌肉的能量需求，因而有機會從減少流失的一端影響 HDL。</p><h3>為何 HDL-C 上升仍要追問原因？</h3><p class="cn">膽固醇酯轉移蛋白（CETP）平日也參與 HDL 的「卸貨」。課堂以 CETP 抑制劑 <strong>torcetrapib</strong> 為例，藥物令 HDL-C 明顯上升，試驗中的心血管事件和死亡卻增加。回到吸塵機的比喻，評估清潔成效，還要看塵袋能否清空、機器能否繼續運作，以及最後房間是否真的乾淨了。</p>
+<div class="callout lav"><b>In simple words 簡單來說：</b>Build HDL, use HDL, and stop losing HDL too fast.<p class="cn">建立 HDL、使用 HDL，並避免 HDL 流失太快。</p>
+<b>Example 例子：</b>More vacuum cleaners help only if they can pick up and empty properly.<p class="cn">吸塵機更多，只在能吸入並妥善清空時才有幫助。</p></div></section><section id="s4"><div class="tag">Section 4 · 第4節</div>
+<h2>Where TG Goes Decides LDL Pattern</h2><p class="cn">TG 的去向如何影響 LDL 分型？</p>
+<p>Pattern A is larger, buoyant LDL; Pattern B small dense LDL, retained by vessel-wall proteoglycans and harder to clear after oxidation. With glycogen stores full and little activity, continued excess carbohydrate, fructose or alcohol raises liver TG synthesis and export through DNL — path one, liver exports much and muscle receives little, toward Pattern B. Path two: muscle promptly uses fuel, TG is cleared into work, and pattern stays closer to A.</p>
+<p class="cn"><strong>Pattern A</strong> 以較大、較浮的 LDL 為主，<strong>Pattern B</strong> 則以小而密的 LDL（small dense LDL）為主。課堂用血管壁的蛋白聚醣（proteoglycans）解釋粒子滯留，再談氧化如何增加清理難度。接下來要追問，小而密的粒子是怎樣形成的？</p><h3>路徑一：肝臟輸出多，肌肉接收少</h3><p class="cn">把肝糖原想成燃料箱。活動少、糖原儲備充足時，持續攝取過量碳水化合物、果糖或酒精，便可能增加肝臟合成及輸出 TG 的負擔。課堂以<strong>新生脂肪生成（de novo lipogenesis，DNL）</strong>解釋其中一條途徑。</p><p class="cn">肝臟輸出富含 TG 的 VLDL → 周邊組織未及利用，血中 TG 持續偏高 → CETP 促進 VLDL 與 LDL 交換 TG 和膽固醇酯 → 肝脂酶（hepatic lipase）分解粒子內的 TG → 粒子縮小，較容易形成 Pattern B。課堂把後兩步稱為先「交換」（swap），再「修剪」（trim）。</p><h3>路徑二：肌肉及時取用燃料</h3><p class="cn">膳食脂肪經腸道吸收後，先包裝成<strong>乳糜微粒（chylomicrons）</strong>，沿途把燃料送給肌肉等組織，剩餘的殘粒才回到肝臟。肝臟也會把脂質包裝成 VLDL 再輸出。所以兩條路徑都見到 VLDL，分別在於每粒所載的 TG，以及送出的燃料有多快被取用。</p><p class="cn">運動增加肌肉對燃料的需求 → 肌肉微血管處的脂蛋白脂酶（LPL）分解 VLDL 的 TG，供組織利用 → 粒子逐漸成為中密度脂蛋白（IDL）→ 部分 IDL 經肝脂酶進一步重塑成 LDL。按課堂模型，當 TG 及時被利用，過度交換減少，較有利於保留較大的 Pattern A 粒子。</p>
+<div class="callout lav"><b>In simple words 簡單來說：</b>TG burned by muscle cannot shrink LDL particles.<p class="cn">被肌肉燃燒的 TG，不能令 LDL 顆粒縮小。</p>
+<b>Example 例子：</b>Fuel delivered to a running engine differs from fuel flooding a parked car.<p class="cn">燃料送到運轉中的引擎，與淹沒停泊汽車並不相同。</p></div></section><section id="s5"><div class="tag">Section 5 · 第5節</div>
+<h2>Divide Labour: Before Meals, After Meals, Evening</h2><p class="cn">把飯前、飯後和晚間活動分工</p>
+<p>Pre-meal walking spends glycogen so meal carbohydrate can refill stores, keeping moderate carbohydrate from whole foods. Post-meal walking keeps muscle using glucose; on workdays, walk out to lunch, wait briefly, walk back, then stand and move a little to break sitting. Evening bodyweight training extends work to upper-body muscles, completing the division across the day.</p>
+<ul><li><strong>飯前走路</strong>先消耗部分糖原，讓下一餐的碳水化合物有補充儲備的空間。課程仍保留適量碳水化合物，優先選擇原形食物。</li><li><strong>飯後走路</strong>讓肌肉繼續利用葡萄糖。工作日午休時間有限，可步行外出用餐，吃完稍候再走回辦公室，回去後以站立和小幅活動減少連續久坐。</li><li><strong>晚間自體重量訓練</strong>補足步行較少用到的上身和部分下肢肌群，增加利用葡萄糖及脂肪的機會，也讓蛋白質有更多修復和建造肌肉的用途。</li></ul><p class="cn">若數月後 TG 仍偏高，匯君建議先回看醬汁等隱藏糖分，再核對肉類分量與訓練量是否相稱。這個例子把兩條路徑合起來看，既留意肝臟送出多少燃料，也檢視肌肉有多少機會使用它。</p>
+<div class="callout lav"><b>In simple words 簡單來說：</b>Each walk has a job; together they cover the day.<p class="cn">每次步行都有工作；合起來覆蓋全日。</p>
+<b>Example 例子：</b>Walking to lunch, back after lunch, and squats at night form one system.<p class="cn">步行去午餐、午餐後步行回來、晚上深蹲，組成一個系統。</p></div></section><section id="s6"><div class="tag">Section 6 · 第6節</div>
+<h2>Notes and Medical Boundaries</h2><p class="cn">備註與醫療界線</p>
+<p>Personal research for generally healthy 30- to 50-year-olds; chronic disease, medication or changing meal timing needs a doctor, and particle pattern or a single test never justifies stopping lipid or pressure drugs. TG/HDL-C cannot directly measure LDL size or count, ApoA-I is not HDL particle number, Pattern A can still participate in atherosclerosis, and lower pressure or higher HDL-C does not prove NO recovery, plaque clearance or lower personal risk; several class mechanisms remain hypotheses.</p>
+<ul><li>本課屬個人研究與經驗分享，原為 30 至 50 歲一般健康人士設計。有慢性病、正服藥或打算改變進食時段者，應先與醫生商量。不可依據粒子分型或單一試驗自行停用降脂、降壓等藥物。</li><li>TG/HDL-C 不能直接測出 LDL 粒徑或數量，ApoA-I 也不等於 HDL 粒子數。Pattern A 仍可參與動脈粥樣硬化。血壓下降、HDL-C 上升均不能證明 NO 已恢復、斑塊已清除或個人風險已降低。SR-BI「泊位」、斷食促進 ApoA-I、蛋白質過量導致 Pattern B 及 torcetrapib 的「卸貨」解釋，均屬簡化模型或機制假說。</li><li>睡時張口或鼻塞須先找出原因，疑有睡眠窒息應求醫，勿自行封口。漱口水按牙醫指示使用，不自行調配過氧化氫。戶外活動仍須按紫外線強度適當防曬。</li><li>原稿 把 Pattern B 說成 HDL，按下文指 LDL。原稿 對留在粒子內的脂質說法不一，按其後更正採用「保留膽固醇」。原稿的密度描述與 small dense 相反。原稿 的試驗年份亦有疑點，故只保留事件結果。</li></ul>
+<div class="callout lav"><b>In simple words 簡單來說：</b>A clue about pattern is not a licence to change treatment.<p class="cn">分型的線索，並非改變治療的許可。</p>
+<b>Example 例子：</b>A better TG/HDL-C ratio alone does not prove plaque has disappeared.<p class="cn">TG/HDL-C 比值改善，本身不能證明斑塊已消失。</p></div></section><section id="summary"><div class="tag">Summary · 總結</div>
+<h2>Summary &amp; Revision Checklist</h2><p class="cn">總結與溫習清單</p>
+<p>Read cholesterol by vehicles and function, protect the endothelium and oral-nasal NO pathways, support HDL production and unloading, and send TG into muscle through timed activity.</p><p class="cn">以車輛與功能閱讀膽固醇，保護內皮與口鼻一氧化氮路徑，支援 HDL 生成與卸貨，並以定時活動把 TG 送進肌肉。</p>
+<ul class="check"><li>I ask vehicle count and HDL function behind readings.<span class="cn">我在讀數背後追問車輛數目與 HDL 功能。</span></li><li>I protect endothelium: nasal breathing, oral care, no smoking, less sugar.<span class="cn">我保護內皮：鼻呼吸、口腔護理、不吸煙、少糖。</span></li><li>I know both TG paths toward Pattern A and B.<span class="cn">我知道走向 Pattern A 與 B 的兩條 TG 路徑。</span></li><li>I divide pre-meal, post-meal and evening activity.<span class="cn">我分工飯前、飯後與晚間活動。</span></li></ul></section>
+<div class="pager"><a href="lesson-13.html">← Lesson 13 上一課</a><a href="../index.html">Health Index 健康索引</a><a href="lesson-15.html">Lesson 15 下一課 →</a></div>
+<footer style="text-align:center;color:#776b78;font-size:.87rem;padding:10px">Health Season Three · Lesson 14 · Michelle's revision page 🌸<br>Educational only, not medical advice. 只供教育用途，並非醫療建議。</footer>
+</main><!-- AI VOICE READER -->
+<style>
+#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:22px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#aiVoiceBar button{border:0;background:#fdeef5;color:#a45f7d;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer}
+#aiVoiceBar button.on{background:#d77da3;color:#fff}
+#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff;max-width:180px}
+#aiVoiceBar .lbl{color:#a45f7d}
+.aiReading{background:#fdeef5!important;border-radius:8px;box-shadow:0 0 0 6px #fdeef5}
+.aiTap{cursor:pointer}
+</style>
+<div id="aiVoiceBar" role="region" aria-label="AI voice reader">
+<span class="lbl">🎧 AI朗讀（點按任何一段，即由該段開始朗讀）</span>
+<button data-lang="en-GB">🇬🇧 UK</button>
+<button data-lang="en-US">🇺🇸 US</button>
+<button data-lang="zh-HK">廣東話</button>
+<button data-lang="zh-CN">普通話</button>
+<select id="aiVoice" aria-label="Choose voice 選擇語音"></select>
+<button id="aiTest">試聽</button>
+<button id="aiPlay">▶ 讀</button>
+<button id="aiPause">⏸</button>
+<button id="aiStop">⏹</button>
+<select id="aiRate" aria-label="Speed"><option value="0.75">慢</option><option value="0.9" selected>正常</option><option value="1.1">快</option></select>
+</div>
+<script>
+(function(){
+var lang='en-GB',chunks=[],idx=0,playing=false;
+var bar=document.getElementById('aiVoiceBar'),sel=document.getElementById('aiVoice');
+function voicesFor(l){var vs=speechSynthesis.getVoices();var out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.toLowerCase())===0;});
+if(!out.length&&l==='zh-HK')out=vs.filter(function(v){return /yue|hk/i.test(v.lang+' '+v.name);});
+if(!out.length)out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.slice(0,2))===0;});
+return out;}
+function fillVoices(){var vs=voicesFor(lang);sel.innerHTML='';
+if(!vs.length){var o=document.createElement('option');o.textContent='(沒有此語音)';sel.appendChild(o);return;}
+vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |Apple /g,'')+(v.default?' ★':'');sel.appendChild(o);});
+try{var saved=localStorage.getItem('aiVoice-'+lang);if(saved&&vs.some(function(v){return v.name===saved;}))sel.value=saved;}catch(e){}}
+function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].name===sel.value)return vs[i];}
+var f=voicesFor(lang);return f.length?f[0]:null;}
+sel.onchange=function(){try{localStorage.setItem('aiVoice-'+lang,sel.value);}catch(e){}};
+document.getElementById('aiTest').onclick=function(){speechSynthesis.cancel();playing=false;
+var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，這是廣東話語音。','zh-CN':'你好 Michelle，這是普通話語音。'}[lang];
+var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
+var readEls=[],readPos=0;
+function collectEls(){readEls=[];document.querySelectorAll('h1,h2,h3,p,li,td,th').forEach(function(e){
+if(bar.contains(e))return;var t=(e.innerText||'').trim();if(!t)return;
+if(lang.indexOf('en')===0){if(e.classList&&e.classList.contains('cn'))return;}
+else{if(!(e.classList&&e.classList.contains('cn'))&&/[\u4e00-\u9fff]/.test(t)===false&&e.tagName==='P')return;}
+e.classList.add('aiTap');readEls.push(e);});}
+function clearHi(){document.querySelectorAll('.aiReading').forEach(function(e){e.classList.remove('aiReading');});}
+function speakEl(){if(readPos>=readEls.length){playing=false;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';return;}
+var el=readEls[readPos];clearHi();el.classList.add('aiReading');
+el.scrollIntoView({block:'center',behavior:'smooth'});
+var u=new SpeechSynthesisUtterance((el.innerText||'').trim());u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);
+u.onend=function(){readPos++;if(playing)speakEl();};
+u.onerror=function(){readPos++;if(playing)speakEl();};
+speechSynthesis.speak(u);}
+function startFrom(el){collectEls();var i=readEls.indexOf(el);if(i<0)return;
+speechSynthesis.cancel();readPos=i;playing=true;document.getElementById('aiPlay').textContent='🔊 朗讀中';speakEl();}
+document.addEventListener('click',function(ev){var el=ev.target.closest('h1,h2,h3,p,li,td,th');
+if(!el||bar.contains(el))return;startFrom(el);});
+bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
+bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
+speechSynthesis.cancel();playing=false;readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';fillVoices();collectEls();};});
+bar.querySelector('button[data-lang="en-GB"]').classList.add('on');
+document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
+if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 朗讀中';return;}
+collectEls();if(readPos>=readEls.length)readPos=0;speechSynthesis.cancel();playing=true;this.textContent='🔊 朗讀中';speakEl();};
+document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
+document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';};
+if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;collectEls();}
+})();
+</script>
+<!-- /AI VOICE READER -->
+</body></html>

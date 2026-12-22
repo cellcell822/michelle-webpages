@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health Season Two Lesson 5 — Post-Meal Walking, GABA, Sleep Rhythm and Heat Adaptation 餐後散步、GABA、睡眠節律與熱適應</title><style>
+:root{--pink:#d77da3;--pale:#fff0f6;--lav:#f2edfa;--ink:#392f39;--muted:#776b78;--line:#eedde6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:linear-gradient(#fff5f9,#fff 42%,#fff9f5);font:16px/1.72 "Segoe UI",Arial,"Noto Sans TC",sans-serif}
+header{padding:48px 18px 38px;text-align:center;background:linear-gradient(130deg,#f4c4d8,#f8eaf1 55%,#e9e2f5)}
+header h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.12;margin:12px auto;color:#593e50}header p{max-width:790px;margin:10px auto;color:#6b5261}.kicker,.tag{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#a45f7d}.pill{display:inline-block;border:1px solid white;background:#ffffffa8;padding:5px 12px;border-radius:30px;margin:4px;font-size:.8rem}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);display:flex;gap:5px;overflow:auto;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}nav a{font-size:.82rem;font-weight:700;color:#79566d;text-decoration:none;padding:5px 9px;border-radius:20px}nav a:hover{background:var(--pale)}
+main{max-width:1030px;margin:auto;padding:20px 16px 55px}section{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,31px);margin:20px 0;box-shadow:0 8px 25px #7044550b}
+h2{font-size:1.55rem;color:#70465e;margin:0 0 8px}h3{font-size:1.12rem;color:#79546d;margin:19px 0 7px}.cn{color:#695667;margin-top:4px}.lead{font-size:1.08rem}.small{font-size:.87rem;color:var(--muted)}
+.callout{background:var(--pale);border-left:5px solid var(--pink);padding:14px 17px;border-radius:11px;margin:14px 0}.lav{background:var(--lav);border-color:#947ab6}.green{background:#edf7f0;border-color:#72a989}.gold{background:#fff6df;border-color:#d2a44b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:13px 0}.card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fffafd}.card h3{margin:0 0 6px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.flow div{flex:1;min-width:125px;text-align:center;background:#fff1f6;border:1px solid #efcada;border-radius:12px;padding:11px;font-weight:700}.arrow{font-size:1.3rem;color:#b36c8d;font-weight:900}
+table{border-collapse:collapse;width:100%;margin:13px 0;font-size:.91rem}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#fff0f5;color:#70465e}tr:nth-child(even) td{background:#fffafd}
+.diagram{background:linear-gradient(135deg,#fff5f8,#f8f4ff);border:1px dashed #d9b5c8;border-radius:14px;padding:16px;margin:14px 0;text-align:center}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;align-items:center}.loop div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:650}.loop b{color:#a45f7d}
+.bar{height:14px;background:#f1e6ec;border-radius:99px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#efa9c4,#a28ac4);border-radius:99px}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px}.term{background:#fff8fb;border:1px solid var(--line);border-radius:10px;padding:10px}
+.quiz-q{border:1px solid var(--line);background:#fffafd;border-radius:12px;padding:13px;margin:11px 0}.quiz-q label{display:block;margin:6px 0;cursor:pointer}input{accent-color:#bd6e95}
+button{border:0;border-radius:99px;background:#96617f;color:white;padding:11px 18px;font-weight:800;cursor:pointer}button:hover{background:#754a64}#result{margin-top:12px;font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px}
+@media(max-width:650px){.loop{grid-template-columns:1fr 1fr}table{font-size:.82rem}th,td{padding:7px}}
+
+/* Season 2 additions: Chinese lines as separate blocks, no overlap */
+.cn{display:block;line-height:1.75}
+li.cn{display:list-item;line-height:1.75}
+.callout .cn{margin:4px 0 10px}
+.prevnext{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0}
+.prevnext a{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:#70465e;font-weight:700}
+.prevnext a:hover{background:var(--pale)}
+.prevnext .mid{text-align:center}.prevnext .nxt{text-align:right}
+@media(max-width:650px){.prevnext{grid-template-columns:1fr}.prevnext .nxt{text-align:left}}
+</style></head><body>
+<header><div class="kicker">Health Season Two · Lesson 5</div>
+<h1>Post-Meal Walking, GABA, Sleep Rhythm and Heat Adaptation<br>餐後散步、GABA、睡眠節律與熱適應</h1><p>A calm walk after meals, a slower brain before sleep, and gradual heat adaptation: small rhythms that protect recovery.</p><p class="cn">餐後平靜散步、睡前讓大腦慢下來、逐步適應炎熱：以小節奏保護恢復。</p>
+<span class="pill">Bilingual 雙語</span><span class="pill">Simple examples 簡單例子</span><span class="pill">Revision notes 溫習筆記</span></header>
+<nav><a href="../index.html">← Health Index 健康目錄</a><a href="#core">Core 核心</a><a href="#s1">1. Where Does Stress Come From?</a><a href="#s2">2. Why Need a Walk Not End in Excitem</a><a href="#s3">3. Slowing the Brain Before Sleep</a><a href="#s4">4. Six to Eight Hours, Still Tired</a><a href="#s5">5. Heat Adaptation</a><a href="#s6">6. Notes and Medical Boundaries</a><a href="#checklist">Checklist 溫習清單</a><a href="lesson-04.html">← Prev 上一課</a><a href="lesson-06.html">Next 下一課 →</a></nav><main><section id="core"><div class="tag">Core idea · 核心概念</div><h2>Post-Meal Walking, GABA, Sleep Rhythm and Heat Adaptation</h2><p class="cn">餐後散步、GABA、睡眠節律與熱適應</p><p class="lead">A calm walk after meals, a slower brain before sleep, and gradual heat adaptation: small rhythms that protect recovery.</p><p class="cn">餐後平靜散步、睡前讓大腦慢下來、逐步適應炎熱：以小節奏保護恢復。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Season One stopped the harm; Season Two makes room for recovery.<p class="cn">第一季停止傷害，第二季騰出恢復的空間。</p><b>Example 例子：</b>Fixing a leaking roof matters, but the house also needs dry, quiet days to dry out.<p class="cn">修理漏水的屋頂固然重要，房屋也需要乾爽安靜的日子來晾乾。</p></div></section><section id="s1"><div class="tag">Section 1 · 第1節</div><h2>Where Does Stress Come From?</h2><p class="cn">壓力從哪裏來？</p><p>If nine of ten subjects are excellent, fixing the tenth lifts the whole result; if several are failing, fixing one changes less. Work, relationships and money burdens can keep a person on guard. Pain makes mood irritable, relaxation and sleep harder, and the next day harder still; even after improvement, fear of relapse becomes its own stress. So the course views activity, emotion, relationships and sleep together, and asks which of your subjects most need work.</p><p class="cn">十科成績有九科優良，補好餘下一科，整體成績就會明顯改善。如果有幾科同時不及格，只補一科又如何？</p><ul><li class="cn">工作、人際關係、經濟負擔，都可能令人長期處於戒備狀態</li><li class="cn">身體痛楚 → 心情煩躁 → 更難放鬆入睡 → 翌日更難應付不適</li><li class="cn">即使病情好轉，擔心復發也可以成為另一種壓力</li></ul><p class="cn">所以課程把<strong>活動、情緒、人際關係和睡眠</strong>放在一起看。先找出自己哪幾科最需要改善。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Find your weakest subjects before adding more effort everywhere.<p class="cn">先找出最弱的科目，不要到處盲目加力。</p><b>Example 例子：</b>Repairing one leaking tap helps little if three pipes are leaking.<p class="cn">三條水管漏水，只修理一個水龍頭幫助有限。</p></div></section><section id="s2"><div class="tag">Section 2 · 第2節</div><h2>Why Need a Walk Not End in Excitement?</h2><p class="cn">散步後為甚麼不一定要很興奮？</p><p>After a meal, hat on, an easy walk in daylight can end in a clear, settled mood still able to work quietly. The class calls this Walker&#x27;s Glow, contrasting it with a runner&#x27;s strong rush. Six signals frame emotion and rest: serotonin in mood regulation; oxytocin in intimate contact and connection; endorphin in pain regulation and possible post-exercise pleasure; GABA as the brain&#x27;s brake on overactive signals; melatonin carrying the night signal as light changes; dopamine in reward, motivation and learning. Dopamine helps skill practice when progress is visible, while short videos shrink anticipation and answer to tens of seconds. A phone charging by the bed keeps clips coming until 4 a.m.</p><h3 class="cn">Walker’s Glow</h3><p class="cn">飯後戴上帽子，在日光下輕鬆走一圈。回來時心情舒暢，仍然可以安靜下來工作。課堂把這種感覺稱為 <strong>Walker’s Glow</strong>，與跑步後一陣強烈的興奮作比較。</p><h3 class="cn">六種與情緒和休息有關的訊號</h3><ul><li class="cn"><strong>Serotonin（血清素）</strong>：參與情緒調節</li><li class="cn"><strong>Oxytocin（催產素）</strong>：與親密接觸、人際連結有關</li><li class="cn"><strong>Endorphin（內啡肽）</strong>：參與痛覺調節，運動後也可能有愉悅感</li><li class="cn"><strong>GABA</strong>：好比大腦的煞車，抑制過度活躍的神經訊號</li><li class="cn"><strong>Melatonin（褪黑激素）</strong>：隨明暗變化，向身體傳遞夜晚來臨的訊號</li><li class="cn"><strong>Dopamine（多巴胺）</strong>：參與獎賞、動機和學習，推動我們繼續追求目標</li></ul><h3 class="cn">Dopamine 有甚麼好處？</h3><p class="cn">學習一項技能，看到自己有進步，自然有動力繼續練習。短片則把期待和得到答案的時間縮短至數十秒。</p><p class="cn">手機放在床邊充電 → 看完一段又有下一段 → 電量充足，不用停下來 → 原本只想看一會，轉眼已是凌晨四時。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Calm after walking is a result, not a failure to feel excited.<p class="cn">散步後平靜是成果，不是興奮不足。</p><b>Example 例子：</b>A warm drink can comfort without the jolt of strong coffee.<p class="cn">暖飲可以令人舒適，不需要濃咖啡的刺激。</p></div></section><section id="s3"><div class="tag">Section 3 · 第3節</div><h2>Slowing the Brain Before Sleep</h2><p class="cn">睡前如何讓大腦慢下來？</p><p>Four habits are easily missed: new clips keep anticipation running after lying down; evening screen light may delay melatonin and sleepiness; daytime stress continues into night readiness; and ride-hailing and takeaway quietly remove walking and daylight. On a stressful day, walk outdoors for 10 minutes, noticing steps or listening to waves and surroundings. Take natural light by day, dim lights at night, and move the phone away from the bed. If high-intensity interval training leaves you wired, move it earlier. For fermented foods, plain Greek yoghurt, kefir and fermented kimchi are examples; sour-sweet taste alone does not prove fermentation, since vinegar-and-sugar pickles can taste similar.</p><h3 class="cn">四個容易忽略的習慣</h3><ul><li class="cn">短片不斷帶來新刺激，躺下來仍在期待下一段內容</li><li class="cn">晚間螢幕光可能延遲 Melatonin 分泌，睡意也推遲了</li><li class="cn">日間壓力延續至晚上，身體仍在準備應付下一件事</li><li class="cn">出門叫車、吃飯叫外賣，原本可以走動和接觸日光的機會逐漸減少</li></ul><h3 class="cn">先試十分鐘</h3><ul><li class="cn">壓力大的日子，到戶外走 <strong>10 分鐘</strong>，留意每一步，或聽海浪和周圍的聲音</li><li class="cn">日間接觸自然光，晚上調暗燈光，把手機移離床邊</li><li class="cn">如果做完高強度間歇訓練仍久久不能平靜，可把訓練時間移前</li></ul><h3 class="cn">發酵食物怎樣選？</h3><p class="cn">原味希臘乳酪、Kefir（克菲爾）和發酵泡菜都是課堂例子。<strong>酸甜味不代表經過發酵</strong>，用醋和糖調味的醃菜也可以有相似味道。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Dim the evening so the brain can slow down.<p class="cn">調暗晚間光線，讓大腦慢下來。</p><b>Example 例子：</b>A train needs braking distance before the station.<p class="cn">火車到站前需要減速距離。</p></div></section><section id="s4"><div class="tag">Section 4 · 第4節</div><h2>Six to Eight Hours, Still Tired: Why?</h2><p class="cn">睡了六至八小時，為甚麼仍然疲倦？</p><p>Start from a dry mouth in the morning and trace the night: mouth breathing, or nasal congestion worse after lying down? If fresh sheets help for a night or two, consider pillow, mattress, dust mites and indoor air, and clean bedding in daytime rather than raising dust before bed. Night cough may involve post-nasal drip or reflux; a wedge pillow or adjustable bed raising the upper body was mentioned. Partners need not share one duvet: separate single duvets of suitable thickness help when one kicks covers off and the other wakes cold, and two mattresses side by side are an option where space and budget allow.</p><h3 class="cn">從早上口乾追查前一晚</h3><ul><li class="cn">夜間有沒有張口呼吸？鼻塞是否在上床後特別明顯？</li><li class="cn">換床單後首一兩晚睡得較舒服？可以再留意枕頭、床褥、塵蟎和室內空氣</li><li class="cn"><strong>清潔寢具安排在日間</strong>，避免臨睡前才揚起灰塵</li><li class="cn">夜咳可留意有沒有鼻水倒流或胃酸倒流。課堂提到用楔形枕或可調校床架墊高上身</li></ul><h3 class="cn">兩個人不一定要蓋同一張被</h3><p class="cn">一人怕熱踢被，另一人受冷醒來。先分用兩張厚薄合適的單人被；若翻身也會互相干擾，空間和預算許可時可並排放兩張獨立床褥。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Sleep length is not the same as sleep quality.<p class="cn">睡眠時間長，不等於睡眠質素好。</p><b>Example 例子：</b>Eight hours in a noisy room is not eight hours of rest.<p class="cn">在嘈雜房間躺八小時，不等於休息八小時。</p></div></section><section id="s5"><div class="tag">Section 5 · 第5節</div><h2>Heat Adaptation: Preparing for Travel</h2><p class="cn">熱適應：旅行前如何準備？</p><p>From air-conditioned rooms straight to an office is one life; walking for hours under strong sun on holiday is another. Besides walking heat, sweating and circulation must regulate temperature, and higher humidity makes sweat evaporate less easily. Begin regular post-meal walks in spring and adapt as weather warms, rather than suddenly adding outdoor volume. On hot days move outdoor walks to morning or evening and walk or stand indoors after lunch. Under a heat warning, shorten the route, drink, rest, and do not force the planned steps.</p><p class="cn">平日從冷氣房直接走進辦公室，旅行時卻要在烈日下連走幾小時。身體除了應付步行產生的熱力，還要靠排汗和循環調節體溫。<strong>濕度愈高，汗水愈難蒸發散熱。</strong></p><ul><li class="cn">春天開始規律餐後散步，隨天氣轉暖逐步適應，避免突然增加戶外活動量</li><li class="cn">炎熱日子把戶外散步移至早晚，午飯後改在室內走動或站立</li><li class="cn">遇上酷熱警告，縮短路程、補水、休息，毋須為了步數勉強完成原定路線</li></ul><div class="callout lav"><b>In simple words 簡單來說：</b>Train for heat gradually, like training for distance.<p class="cn">適應炎熱需要逐步進行，就像訓練步行距離。</p><b>Example 例子：</b>A first swim should not be across the harbour.<p class="cn">第一次游泳，不應挑戰橫渡海港。</p></div></section><section id="s6"><div class="tag">Section 6 · 第6節</div><h2>Notes and Medical Boundaries</h2><p class="cn">備註與醫療界線</p><p>The &#x27;nasal breathing patch&#x27; in the source means a mouth-sealing patch: never seal the mouth with nasal congestion, poor nasal breathing or suspected sleep apnoea. Repeated night cough, snoring or breathing pauses need medical care. The six signals are a classroom framework; anxiety cannot prove GABA lack, and sleep feelings cannot reveal brain concentrations. Ask a clinician before long-term melatonin or magnesium glycinate. Dizziness or weakness in heat means stop, cool down in shade, and suspected heatstroke needs immediate help.</p><ul><li class="cn">原稿的「鼻呼吸貼」指<strong>封口貼</strong>。鼻塞、鼻呼吸不暢或懷疑睡眠窒息時，切勿自行封口。反覆夜咳、打鼾或呼吸停頓應求醫</li><li class="cn">六種訊號是課堂的理解框架。不能單憑焦慮判斷缺乏 GABA，也不能從睡眠感受推斷腦內濃度。長期使用 Melatonin 或補充甘胺酸鎂前，先向醫護人員查詢</li><li class="cn">天熱時頭暈、乏力，立即停止活動，到涼處降溫。<strong>懷疑中暑須立即求助</strong></li><li class="cn"><strong>2025 Summer</strong>：第 39–45、51–67、75；67–97；99–117；119–131；131–149；149–177、199–201；179–201；203–247 行</li><li class="cn"><strong>2026 Pro</strong>：第 46–68、82–90；68–80、300–304；214–252；28–32、172–176、206、218–234 行</li></ul><div class="callout gold"><b>In simple words 簡單來說：</b>Never seal the mouth to force nasal breathing.<p class="cn">切勿封口強迫用鼻呼吸。</p><b>Example 例子：</b>Blocking a doorway does not repair the road outside.<p class="cn">封住門口，不能修理外面的道路。</p></div></section><section id="checklist"><div class="tag">Revision · 溫習</div><h2>Summary and Revision Checklist</h2><p class="cn">總結與溫習清單</p><p>A calm walk after meals, a slower brain before sleep, and gradual heat adaptation: small rhythms that protect recovery. Tick each line only when you can explain it in your own words, in English and in Chinese.</p><p class="cn">餐後平靜散步、睡前讓大腦慢下來、逐步適應炎熱：以小節奏保護恢復。每一項都要能夠用自己的說話，以英文和中文各解釋一次，才算完成溫習。</p><ul><li>Where Does Stress Come From?</li><li class="cn">壓力從哪裏來？</li><li>Why Need a Walk Not End in Excitement?</li><li class="cn">散步後為甚麼不一定要很興奮？</li><li>Slowing the Brain Before Sleep</li><li class="cn">睡前如何讓大腦慢下來？</li><li>Six to Eight Hours, Still Tired: Why?</li><li class="cn">睡了六至八小時，為甚麼仍然疲倦？</li><li>Heat Adaptation: Preparing for Travel</li><li class="cn">熱適應：旅行前如何準備？</li><li>Notes and Medical Boundaries</li><li class="cn">備註與醫療界線</li></ul><div class="callout green"><b>One small step this week:</b> choose the single section above that matches your life most closely, and practise only that for seven days.<p class="cn">本週一小步：選出上文最貼近自己生活的一節，只實踐該項七天。</p></div></section><div class="prevnext"><a href="lesson-04.html">← Previous 上一課<br>Phone Stimulation, Small Rests and Three Less, Three More<span class="cn">手機刺激、日常小休與三減三加</span></a><a class="mid" href="../index.html">Health Index<span class="cn">健康目錄</span></a><a class="nxt" href="lesson-06.html">Next 下一課 →<br>AI Companionship, Deep Sleep, REM and Recovery<span class="cn">AI 陪伴、Deep Sleep、REM 與運動後恢復</span></a></div>
+<footer style="text-align:center;color:#776b78;font-size:.87rem;padding:10px">Health Season Two · Lesson 5 · Michelle's revision page 🌸<br>Educational only, not medical advice. 只供教育用途，並非醫療建議。</footer>
+</main>
+<!-- AI VOICE READER -->
+<style>
+#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:22px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#aiVoiceBar button{border:0;background:#fdeef5;color:#a45f7d;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer}
+#aiVoiceBar button.on{background:#d77da3;color:#fff}
+#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff;max-width:180px}
+#aiVoiceBar .lbl{color:#a45f7d}
+.aiReading{background:#fdeef5!important;border-radius:8px;box-shadow:0 0 0 6px #fdeef5}
+.aiTap{cursor:pointer}
+</style>
+<div id="aiVoiceBar" role="region" aria-label="AI voice reader">
+<span class="lbl">🎧 AI朗讀（點按任何一段，即由該段開始朗讀）</span>
+<button data-lang="en-GB">🇬🇧 UK</button>
+<button data-lang="en-US">🇺🇸 US</button>
+<button data-lang="zh-HK">廣東話</button>
+<button data-lang="zh-CN">普通話</button>
+<select id="aiVoice" aria-label="Choose voice 選擇語音"></select>
+<button id="aiTest">試聽</button>
+<button id="aiPlay">▶ 讀</button>
+<button id="aiPause">⏸</button>
+<button id="aiStop">⏹</button>
+<select id="aiRate" aria-label="Speed"><option value="0.75">慢</option><option value="0.9" selected>正常</option><option value="1.1">快</option></select>
+</div>
+<script>
+(function(){
+var lang='en-GB',chunks=[],idx=0,playing=false;
+var bar=document.getElementById('aiVoiceBar'),sel=document.getElementById('aiVoice');
+function voicesFor(l){var vs=speechSynthesis.getVoices();var out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.toLowerCase())===0;});
+if(!out.length&&l==='zh-HK')out=vs.filter(function(v){return /yue|hk/i.test(v.lang+' '+v.name);});
+if(!out.length)out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.slice(0,2))===0;});
+return out;}
+function fillVoices(){var vs=voicesFor(lang);sel.innerHTML='';
+if(!vs.length){var o=document.createElement('option');o.textContent='(沒有此語音)';sel.appendChild(o);return;}
+vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |Apple /g,'')+(v.default?' ★':'');sel.appendChild(o);});
+try{var saved=localStorage.getItem('aiVoice-'+lang);if(saved&&vs.some(function(v){return v.name===saved;}))sel.value=saved;}catch(e){}}
+function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].name===sel.value)return vs[i];}
+var f=voicesFor(lang);return f.length?f[0]:null;}
+sel.onchange=function(){try{localStorage.setItem('aiVoice-'+lang,sel.value);}catch(e){}};
+document.getElementById('aiTest').onclick=function(){speechSynthesis.cancel();playing=false;
+var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，這是廣東話語音。','zh-CN':'你好 Michelle，這是普通話語音。'}[lang];
+var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
+var readEls=[],readPos=0;
+function collectEls(){readEls=[];document.querySelectorAll('h1,h2,h3,p,li,td,th').forEach(function(e){
+if(bar.contains(e))return;var t=(e.innerText||'').trim();if(!t)return;
+if(lang.indexOf('en')===0){if(e.classList&&e.classList.contains('cn'))return;}
+else{if(!(e.classList&&e.classList.contains('cn'))&&/[\u4e00-\u9fff]/.test(t)===false&&e.tagName==='P')return;}
+e.classList.add('aiTap');readEls.push(e);});}
+function clearHi(){document.querySelectorAll('.aiReading').forEach(function(e){e.classList.remove('aiReading');});}
+function speakEl(){if(readPos>=readEls.length){playing=false;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';return;}
+var el=readEls[readPos];clearHi();el.classList.add('aiReading');
+el.scrollIntoView({block:'center',behavior:'smooth'});
+var u=new SpeechSynthesisUtterance((el.innerText||'').trim());u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);
+u.onend=function(){readPos++;if(playing)speakEl();};
+u.onerror=function(){readPos++;if(playing)speakEl();};
+speechSynthesis.speak(u);}
+function startFrom(el){collectEls();var i=readEls.indexOf(el);if(i<0)return;
+speechSynthesis.cancel();readPos=i;playing=true;document.getElementById('aiPlay').textContent='🔊 朗讀中';speakEl();}
+document.addEventListener('click',function(ev){var el=ev.target.closest('h1,h2,h3,p,li,td,th');
+if(!el||bar.contains(el))return;startFrom(el);});
+bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
+bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
+speechSynthesis.cancel();playing=false;readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';fillVoices();collectEls();};});
+bar.querySelector('button[data-lang="en-GB"]').classList.add('on');
+document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
+if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 朗讀中';return;}
+collectEls();if(readPos>=readEls.length)readPos=0;speechSynthesis.cancel();playing=true;this.textContent='🔊 朗讀中';speakEl();};
+document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
+document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';};
+if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;collectEls();}
+})();
+</script>
+<!-- /AI VOICE READER -->
+</body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health Season One Lesson 10.5 — Deep Sleep in Depth 深度睡眠詳解</title><style>
+:root{--pink:#d77da3;--pale:#fff0f6;--lav:#f2edfa;--ink:#392f39;--muted:#776b78;--line:#eedde6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:linear-gradient(#fff5f9,#fff 42%,#fff9f5);font:16px/1.72 "Segoe UI",Arial,"Noto Sans TC",sans-serif}
+header{padding:48px 18px 38px;text-align:center;background:linear-gradient(130deg,#f4c4d8,#f8eaf1 55%,#e9e2f5)}
+header h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.12;margin:12px auto;color:#593e50}header p{max-width:790px;margin:10px auto;color:#6b5261}.kicker,.tag{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#a45f7d}.pill{display:inline-block;border:1px solid white;background:#ffffffa8;padding:5px 12px;border-radius:30px;margin:4px;font-size:.8rem}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);display:flex;gap:5px;overflow:auto;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}nav a{font-size:.82rem;font-weight:700;color:#79566d;text-decoration:none;padding:5px 9px;border-radius:20px}nav a:hover{background:var(--pale)}
+main{max-width:1030px;margin:auto;padding:20px 16px 55px}section{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,31px);margin:20px 0;box-shadow:0 8px 25px #7044550b}
+h2{font-size:1.55rem;color:#70465e;margin:0 0 8px}h3{font-size:1.12rem;color:#79546d;margin:19px 0 7px}.cn{color:#695667;margin-top:4px}.lead{font-size:1.08rem}.small{font-size:.87rem;color:var(--muted)}
+.callout{background:var(--pale);border-left:5px solid var(--pink);padding:14px 17px;border-radius:11px;margin:14px 0}.lav{background:var(--lav);border-color:#947ab6}.green{background:#edf7f0;border-color:#72a989}.gold{background:#fff6df;border-color:#d2a44b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:13px 0}.card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fffafd}.card h3{margin:0 0 6px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}.flow div{flex:1;min-width:125px;text-align:center;background:#fff1f6;border:1px solid #efcada;border-radius:12px;padding:11px;font-weight:700}.arrow{font-size:1.3rem;color:#b36c8d;font-weight:900}
+table{border-collapse:collapse;width:100%;margin:13px 0;font-size:.91rem}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#fff0f5;color:#70465e}tr:nth-child(even) td{background:#fffafd}
+.diagram{background:linear-gradient(135deg,#fff5f8,#f8f4ff);border:1px dashed #d9b5c8;border-radius:14px;padding:16px;margin:14px 0;text-align:center}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;align-items:center}.loop div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:650}.loop b{color:#a45f7d}
+.bar{height:14px;background:#f1e6ec;border-radius:99px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#efa9c4,#a28ac4);border-radius:99px}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px}.term{background:#fff8fb;border:1px solid var(--line);border-radius:10px;padding:10px}
+.quiz-q{border:1px solid var(--line);background:#fffafd;border-radius:12px;padding:13px;margin:11px 0}.quiz-q label{display:block;margin:6px 0;cursor:pointer}input{accent-color:#bd6e95}
+button{border:0;border-radius:99px;background:#96617f;color:white;padding:11px 18px;font-weight:800;cursor:pointer}button:hover{background:#754a64}#result{margin-top:12px;font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px}
+@media(max-width:650px){.loop{grid-template-columns:1fr 1fr}table{font-size:.82rem}th,td{padding:7px}}
+
+.cn{display:block;line-height:1.75}.prevnext{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:22px 0}.prevnext a{flex:1;min-width:200px;text-align:center;background:#fff0f6;border:1px solid #eedde6;border-radius:14px;padding:13px;color:#79566d;text-decoration:none;font-weight:700}.prevnext a:hover{background:#fde3ef}ul.check li{margin:7px 0;line-height:1.75}
+</style></head><body>
+<header><div class="kicker">Health Season One · Lesson 10.5</div>
+<h1>Deep Sleep in Depth<br>深度睡眠詳解</h1><p>Light stages, deep sleep, night waking, hormones, posture and magnesium.</p><p class="cn">光線階段、深度睡眠、夜間醒來、荷爾蒙、姿勢與鎂。</p>
+<span class="pill">Bilingual 雙語</span><span class="pill">Simple examples 簡單例子</span><span class="pill">Revision notes 溫習筆記</span></header>
+<nav><a href="#light">Six Stages of Light</a><a href="#deep">What Deep Sleep Is</a><a href="#night">Night Urination and Protecti</a><a href="#orexin">Orexin</a><a href="#hormones">Sleep, Leptin, Ghrelin and W</a><a href="#immune">Deep Sleep and the Immune Sy</a><a href="#posture">Neck, Pillow and Desk Setup</a><a href="#magnesium">Magnesium</a><a href="#checklist">Checklist 清單</a></nav><main><section id="light"><div class="tag">Light · 光線</div><h2>Six Stages of Light</h2><p class="cn">光線的六個階段</p><p>The lesson divides light into six roles: strong morning light that resets the clock, midday ultraviolet light, afternoon light, sunset's red-orange signal, indoor artificial light after sunset — especially screen blue light — and waking light reaching the eyelids. The suggested combination is a fully dark bedroom plus gentle waking light from a smart bulb, dawn clock or curtains.</p><p class="cn">本課把光線分為六個角色：重設生理時鐘的強烈晨光、正午紫外光、下午光線、日落的紅橙色訊號、日落後的室內人造光（尤其屏幕藍光），以及到達眼皮的起床光。建議組合是全黑睡房，加上智能燈泡、晨光鬧鐘或窗簾帶來的柔和起床光。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Bright days and dark nights teach the body clock what time it is.<p class="cn">明亮的白天和黑暗的夜晚，教導生理時鐘辨認時間。</p><b>Example 例子：</b>Blue light at midnight tells the brain it is daytime, so sleep becomes confused.<p class="cn">午夜的藍光告訴大腦現在是白天，睡眠便會混亂。</p></div></section><section id="deep"><div class="tag">Deep sleep · 深度睡眠</div><h2>What Deep Sleep Is</h2><p class="cn">甚麼是深度睡眠</p><p>In deep sleep, brain and muscles quieten greatly while breathing and circulation continue; in REM sleep the brain is active while muscles stay still, so dreams do not become movement. The course notes deep sleep concentrates in the first 90 minutes and first three hours, an evolutionary safety pattern, and that sleeping beside a trusted partner can help some people settle.</p><p class="cn">深度睡眠時，大腦和肌肉大幅安靜下來，呼吸和血液循環則繼續；快速眼動睡眠時大腦活躍，肌肉保持靜止，夢境才不會變成動作。課程指出深睡集中在首90分鐘和首三小時，屬於進化的安全模式；身旁有可信任的伴侶，亦有助部分人安睡。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Deep sleep is the body's deepest repair shift, mostly early in the night.<p class="cn">深度睡眠是身體最深層的修復班次，主要在夜晚較早時段進行。</p><b>Example 例子：</b>Roadworks happen when traffic is lowest — early, planned, and protected.<p class="cn">道路維修在車流最少時進行，時間較早、有計劃並受保護。</p></div></section><section id="night"><div class="tag">Night waking · 夜間醒來</div><h2>Night Urination and Protecting the First Hours</h2><p class="cn">夜尿與保護首三小時</p><p>The lesson's guide is zero night-time toilet trips ideally, one acceptable, more than one worth attention. Waking in the first three hours costs the most deep sleep. Practical steps: a double void before bed, fluids earlier in the day, a dim motion-sensor night light instead of bright light, and no phone checking. Persistent night urination, snoring or apnoea needs medical assessment.</p><p class="cn">本課的指引是夜間如廁零次最理想，一次可以接受，多於一次值得留意。首三小時醒來的深睡損失最大。實際做法包括睡前二次排尿、日間較早補充水分、使用柔和的感應夜燈而非強光，以及不查看電話。持續夜尿、鼻鼾或睡眠窒息需要醫療評估。</p><div class="callout gold"><b>Do not stop CPAP or prescribed treatment for sleep apnoea or prostate/bladder conditions. Use this lesson alongside, not instead of, medical care.</b><p class="cn">請勿停止睡眠窒息、前列腺或膀胱問題的CPAP或處方治療。本課應與醫療護理並行，不能取代醫療護理。</p></div><div class="callout lav"><b>In simple words 簡單來說：</b>Protect the first three hours like the foundation of the night.<p class="cn">保護首三小時，就像保護夜晚的地基。</p><b>Example 例子：</b>Going to the toilet, waiting a minute, then going again often empties the bladder more fully.<p class="cn">先如廁一次，等待一分鐘再如廁一次，通常能更完全排空膀胱。</p></div></section><section id="orexin"><div class="tag">Wake hormone · 清醒荷爾蒙</div><h2>Orexin: The Wakefulness Switch</h2><p class="cn">清醒素：清醒開關</p><p>Hypocretin, also called orexin, is presented as a wakefulness switch triggered by danger signals and large glucose swings. Horror films, arguments, vigorous late exercise, and late-night eating all keep the switch on. A very high-GI dinner can spike then crash glucose, waking hunger and pushing a late snack, which further reduces deep sleep.</p><p class="cn">課程形容清醒素（hypocretin／orexin）是清醒開關，會被危險訊號和血糖大幅波動觸發。恐怖片、爭吵、深夜劇烈運動和宵夜都會令開關保持開啟。升糖指數很高的晚餐會令血糖先升後跌，喚醒飢餓感並促使進食宵夜，進一步減少深睡。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Calm evenings and steady glucose let the wake switch turn off.<p class="cn">平靜的晚上和穩定的血糖，讓清醒開關能夠關閉。</p><b>Example 例子：</b>A thriller at 11 p.m. is a fire alarm; a calm book is a dimmer switch.<p class="cn">晚上十一時看驚慄片相等於火警警報；平靜閱讀則像調光開關。</p></div></section><section id="hormones"><div class="tag">Leptin and ghrelin · 瘦素與飢餓素</div><h2>Sleep, Leptin, Ghrelin and Weight</h2><p class="cn">睡眠、瘦素、飢餓素與體重</p><p>Leptin signals sufficient energy reserves and supports fat oxidation and metabolic rate; ghrelin increases appetite, especially for high-GI food. Poor deep sleep lowers leptin signalling and raises ghrelin, creating a cycle of craving, late eating and worse sleep. The course links better sleep with eating-window practice so leptin can be heard again.</p><p class="cn">瘦素發出能量儲備充足的訊號，支援脂肪氧化和代謝率；飢餓素增加食慾，尤其渴求高升糖食物。深睡不足會削弱瘦素訊號並提高飢餓素，形成渴求、宵夜和睡眠更差的循環。課程把改善睡眠與進食窗口練習連繫起來，讓瘦素訊號重新被聽見。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Sleep well, and tomorrow's appetite is easier to manage.<p class="cn">睡得好，明天的食慾較容易管理。</p><b>Example 例子：</b>After a short night, biscuits call louder than after a full night's sleep.<p class="cn">睡眠不足後，餅乾的誘惑比睡足一晚後更強。</p></div></section><section id="immune"><div class="tag">Immunity · 免疫</div><h2>Deep Sleep and the Immune System</h2><p class="cn">深度睡眠與免疫系統</p><p>Deep sleep is presented as one of two great immune inputs, alongside light and vitamin D. It supports cytokine production, strengthens T cells, NK cells and neutrophils, and builds immune memory so a second encounter is answered faster. In the course framework, chronic deep-sleep loss therefore weakens cancer surveillance as well as everyday defence.</p><p class="cn">課程認為深度睡眠是免疫系統兩大重要輸入之一，另一項是光線與維他命D。深睡支援細胞因子產生、強化T細胞、自然殺手細胞和中性粒細胞，並建立免疫記憶，令第二次接觸時反應更快。在課程框架中，長期深睡不足會削弱癌症監察和日常防禦。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Sleep is when the immune army trains, repairs and remembers.<p class="cn">睡眠是免疫軍隊訓練、修復和記憶的時間。</p><b>Example 例子：</b>A team that never rests cannot guard the goal for a whole season.<p class="cn">從不休息的球隊，無法守護龍門一整個球季。</p></div></section><section id="posture"><div class="tag">Posture · 姿勢</div><h2>Neck, Pillow and Desk Setup</h2><p class="cn">頸部、枕頭與書桌設置</p><p>Neck, shoulders and lower back suffer from looking down at desks, on toilets and while walking. The lesson recommends raising the monitor to eye level, a split keyboard at shoulder width, a contoured pillow pulled to the shoulders without a gap, and a half-moon cushion under the knees. Daytime posture, it argues, matters more than the pillow alone.</p><p class="cn">頸、肩和腰部會因在書桌、低頭使用電話和步行時看電話而受損。本課建議把顯示屏升至視線水平、使用肩寬的分體鍵盤、選用貼合頸部的枕頭並拉至肩膀不留空隙，以及在膝下放置半月形墊。課程認為日間姿勢比單靠枕頭更重要。</p><div class="callout lav"><b>In simple words 簡單來說：</b>Fix the daytime angle, and the night has less to repair.<p class="cn">修正日間的角度，夜晚需要修復的便較少。</p><b>Example 例子：</b>Raising a laptop on books can lift the screen closer to eye level today.<p class="cn">用書本墊高手提電腦，今天便可把屏幕升近視線水平。</p></div></section><section id="magnesium"><div class="tag">Magnesium · 鎂</div><h2>Magnesium: An Optional Support</h2><p class="cn">鎂：可選的支援</p><p>Magnesium is presented as calming the wake switch and relaxing muscles, reducing night cramps. The lesson names magnesium glycinate and magnesium taurate, taken around dinner rather than late, and adds that good sleepers may not need extra supplements. Dose, kidney health and drug interactions require professional advice.</p><p class="cn">課程認為鎂有助安撫清醒開關和放鬆肌肉，減少夜間抽筋。本課提及甘氨酸鎂和牛磺酸鎂，建議在晚餐前後服用而非深夜，並指出睡眠良好者未必需要額外補充。劑量、腎臟健康和藥物相互作用需要專業意見。</p><div class="callout lav"><b>In simple words 簡單來說：</b>A supplement is a support, never a substitute for light, timing and calm.<p class="cn">補充品只是支援，永遠不能取代光線、時間安排和平靜。</p><b>Example 例子：</b>Good shoes help a walk; they do not walk for you.<p class="cn">好鞋有助步行，但不能代替你步行。</p></div></section><section id="checklist"><div class="tag">Revision checklist · 溫習清單</div><h2>Summary and Revision Checklist</h2><p class="cn">總結與溫習清單</p><ul class="check"><li>List the six light roles.<span class="cn">列出光線的六個角色。</span></li><li>Explain deep sleep versus REM and the first three hours.<span class="cn">解釋深睡與快速眼動睡眠的分別，以及首三小時的重要性。</span></li><li>State night-urination guidance and practical steps.<span class="cn">說出夜尿指引與實際做法。</span></li><li>Explain leptin, ghrelin and orexin in simple words.<span class="cn">以簡單說話解釋瘦素、飢餓素和清醒素。</span></li></ul><div class="callout green"><b>Tick each point only when you can explain it in your own words, in English and in Chinese.</b><p class="cn">當你能夠用自己的話，以英文和中文解釋每一點，才在該點旁加上記號。</p></div></section>
+<footer style="text-align:center;color:#776b78;font-size:.87rem;padding:10px">Health Season One · Lesson 10.5 · Michelle's revision page 🌸<br>Educational only, not medical advice. 只供教育用途，並非醫療建議。</footer>
+<div class="prevnext"><a href="lesson-10.html">← Previous Lesson 10<span class="cn">上一課：第10課</span></a><a href="index.html">Back to Index<span class="cn">返回目錄</span></a><a href="lesson-11.html">Next Lesson 11 →<span class="cn">下一課：第11課</span></a></div>
+</main><!-- AI VOICE READER -->
+<style>
+#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:22px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#aiVoiceBar button{border:0;background:#fdeef5;color:#a45f7d;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer}
+#aiVoiceBar button.on{background:#d77da3;color:#fff}
+#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff;max-width:180px}
+#aiVoiceBar .lbl{color:#a45f7d}
+.aiReading{background:#fdeef5!important;border-radius:8px;box-shadow:0 0 0 6px #fdeef5}
+.aiTap{cursor:pointer}
+</style>
+<div id="aiVoiceBar" role="region" aria-label="AI voice reader">
+<span class="lbl">🎧 AI朗讀（點按任何一段，即由該段開始朗讀）</span>
+<button data-lang="en-GB">🇬🇧 UK</button>
+<button data-lang="en-US">🇺🇸 US</button>
+<button data-lang="zh-HK">廣東話</button>
+<button data-lang="zh-CN">普通話</button>
+<select id="aiVoice" aria-label="Choose voice 選擇語音"></select>
+<button id="aiTest">試聽</button>
+<button id="aiPlay">▶ 讀</button>
+<button id="aiPause">⏸</button>
+<button id="aiStop">⏹</button>
+<select id="aiRate" aria-label="Speed"><option value="0.75">慢</option><option value="0.9" selected>正常</option><option value="1.1">快</option></select>
+</div>
+<script>
+(function(){
+var lang='en-GB',chunks=[],idx=0,playing=false;
+var bar=document.getElementById('aiVoiceBar'),sel=document.getElementById('aiVoice');
+function voicesFor(l){var vs=speechSynthesis.getVoices();var out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.toLowerCase())===0;});
+if(!out.length&&l==='zh-HK')out=vs.filter(function(v){return /yue|hk/i.test(v.lang+' '+v.name);});
+if(!out.length)out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.slice(0,2))===0;});
+return out;}
+function fillVoices(){var vs=voicesFor(lang);sel.innerHTML='';
+if(!vs.length){var o=document.createElement('option');o.textContent='(沒有此語音)';sel.appendChild(o);return;}
+vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |Apple /g,'')+(v.default?' ★':'');sel.appendChild(o);});
+try{var saved=localStorage.getItem('aiVoice-'+lang);if(saved&&vs.some(function(v){return v.name===saved;}))sel.value=saved;}catch(e){}}
+function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].name===sel.value)return vs[i];}
+var f=voicesFor(lang);return f.length?f[0]:null;}
+sel.onchange=function(){try{localStorage.setItem('aiVoice-'+lang,sel.value);}catch(e){}};
+document.getElementById('aiTest').onclick=function(){speechSynthesis.cancel();playing=false;
+var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，這是廣東話語音。','zh-CN':'你好 Michelle，這是普通話語音。'}[lang];
+var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
+var readEls=[],readPos=0;
+function collectEls(){readEls=[];document.querySelectorAll('h1,h2,h3,p,li,td,th').forEach(function(e){
+if(bar.contains(e))return;var t=(e.innerText||'').trim();if(!t)return;
+if(lang.indexOf('en')===0){if(e.classList&&e.classList.contains('cn'))return;}
+else{if(!(e.classList&&e.classList.contains('cn'))&&/[\u4e00-\u9fff]/.test(t)===false&&e.tagName==='P')return;}
+e.classList.add('aiTap');readEls.push(e);});}
+function clearHi(){document.querySelectorAll('.aiReading').forEach(function(e){e.classList.remove('aiReading');});}
+function speakEl(){if(readPos>=readEls.length){playing=false;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';return;}
+var el=readEls[readPos];clearHi();el.classList.add('aiReading');
+el.scrollIntoView({block:'center',behavior:'smooth'});
+var u=new SpeechSynthesisUtterance((el.innerText||'').trim());u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);
+u.onend=function(){readPos++;if(playing)speakEl();};
+u.onerror=function(){readPos++;if(playing)speakEl();};
+speechSynthesis.speak(u);}
+function startFrom(el){collectEls();var i=readEls.indexOf(el);if(i<0)return;
+speechSynthesis.cancel();readPos=i;playing=true;document.getElementById('aiPlay').textContent='🔊 朗讀中';speakEl();}
+document.addEventListener('click',function(ev){var el=ev.target.closest('h1,h2,h3,p,li,td,th');
+if(!el||bar.contains(el))return;startFrom(el);});
+bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
+bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
+speechSynthesis.cancel();playing=false;readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';fillVoices();collectEls();};});
+bar.querySelector('button[data-lang="en-GB"]').classList.add('on');
+document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
+if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 朗讀中';return;}
+collectEls();if(readPos>=readEls.length)readPos=0;speechSynthesis.cancel();playing=true;this.textContent='🔊 朗讀中';speakEl();};
+document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
+document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';};
+if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;collectEls();}
+})();
+</script>
+<!-- /AI VOICE READER -->
+</body></html>
