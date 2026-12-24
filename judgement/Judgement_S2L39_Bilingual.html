@@ -256,22 +256,64 @@ var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Mi
 var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
 u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
 var readEls=[],readPos=0;
+function cleanTxt(t){return (t||'').replace(/\s+/g,' ').trim();}
+function cjkN(t){return (t.match(/[\u4e00-\u9fff]/g)||[]).length;}
+function latinN(t){return (t.match(/[A-Za-z]{2,}/g)||[]).length;}
+function stripCjk(t){return cleanTxt(t.replace(/[\u4e00-\u9fff]/g,' ').replace(/[，。：；、！？「」『』（）【】·—…]/g,' '));}
+function extractText(el){
+var isCn=el.classList&&el.classList.contains('cn'),isEn=el.classList&&el.classList.contains('en');
+var full=cleanTxt(el.innerText||el.textContent);
+if(lang.indexOf('en')===0){
+if(isCn)return '';
+var clone=el.cloneNode(true);
+clone.querySelectorAll('.cn').forEach(function(n){n.remove();});
+var enParts=[];clone.querySelectorAll('.en').forEach(function(n){enParts.push(cleanTxt(n.innerText||n.textContent));});
+var outside=clone.cloneNode(true);outside.querySelectorAll('.en').forEach(function(n){n.remove();});
+if(enParts.length&&cjkN(cleanTxt(outside.innerText||outside.textContent))>8)return enParts.join(' ');
+var t=cleanTxt(clone.innerText||clone.textContent);
+if(!cjkN(t))return t;
+var idx=t.search(/[\u4e00-\u9fff]/),before=t.slice(0,idx);
+if(cjkN(t)>8&&latinN(before)>=3&&idx>20)return cleanTxt(before);
+if(cjkN(t)<=8)return stripCjk(t);
+if(latinN(t)*4<cjkN(t))return '';
+return stripCjk(t);
+}else{
+if(isEn&&!isCn)return '';
+if(isCn)return full;
+var cnParts=[];el.querySelectorAll('.cn').forEach(function(n){cnParts.push(cleanTxt(n.innerText||n.textContent));});
+if(cnParts.length){
+var out2=el.cloneNode(true);out2.querySelectorAll('.cn').forEach(function(n){n.remove();});
+var outT=cleanTxt(out2.innerText||out2.textContent),label='';
+if(cjkN(outT)>0&&cjkN(outT)<=8)label=(outT.match(/[\u4e00-\u9fff]+/g)||[]).join('')+'：';
+return label+cnParts.join(' ');
+}
+var clone2=el.cloneNode(true);
+clone2.querySelectorAll('.en').forEach(function(n){n.remove();});
+var t2=cleanTxt(clone2.innerText||clone2.textContent);
+if(cjkN(t2)<=8)return '';
+for(var k=0;k<t2.length;k++){if(/[\u4e00-\u9fff]/.test(t2[k])){var cand=t2.slice(k);
+if(cjkN(cand)>8&&latinN(cand)*4<cjkN(cand)&&k>10)return cleanTxt(cand);}}
+if(latinN(t2)>=8&&cjkN(t2)<40&&t2.search(/[\u4e00-\u9fff]/)>10)return '';
+return t2;
+}}
 function collectEls(){readEls=[];document.querySelectorAll('h1,h2,h3,p,li,td,th').forEach(function(e){
-if(bar.contains(e))return;var t=(e.innerText||'').trim();if(!t)return;
-if(lang.indexOf('en')===0){if(e.classList&&e.classList.contains('cn'))return;}
-else{if(!(e.classList&&e.classList.contains('cn'))&&/[\u4e00-\u9fff]/.test(t)===false&&e.tagName==='P')return;}
+if(bar.contains(e))return;var t=extractText(e);if(!t)return;
+if(lang.indexOf('en')===0){if(!/[A-Za-z]/.test(t))return;}
+else{if(!/[\u4e00-\u9fff]/.test(t))return;}
 e.classList.add('aiTap');readEls.push(e);});}
 function clearHi(){document.querySelectorAll('.aiReading').forEach(function(e){e.classList.remove('aiReading');});}
 function speakEl(){if(readPos>=readEls.length){playing=false;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';return;}
 var el=readEls[readPos];clearHi();el.classList.add('aiReading');
 el.scrollIntoView({block:'center',behavior:'smooth'});
-var u=new SpeechSynthesisUtterance((el.innerText||'').trim());u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+var u=new SpeechSynthesisUtterance(extractText(el));u.lang=lang;var v=pickVoice();if(v)u.voice=v;
 u.rate=parseFloat(document.getElementById('aiRate').value);
 u.onend=function(){readPos++;if(playing)speakEl();};
 u.onerror=function(){readPos++;if(playing)speakEl();};
 speechSynthesis.speak(u);}
-function startFrom(el){collectEls();var i=readEls.indexOf(el);if(i<0)return;
-speechSynthesis.cancel();readPos=i;playing=true;document.getElementById('aiPlay').textContent='🔊 讀緊';speakEl();}
+function startFrom(el){collectEls();var i=readEls.indexOf(el);
+if(i<0){for(var j=0;j<readEls.length;j++){if(el.compareDocumentPosition(readEls[j])&Node.DOCUMENT_POSITION_FOLLOWING){i=j;break;}}}
+if(i<0)i=readEls.length-1;if(i<0)return;
+speechSynthesis.cancel();readPos=i;playing=true;document.getElementById('aiPlay').textContent='🔊 朗讀中';speakEl();}
 document.addEventListener('click',function(ev){var el=ev.target.closest('h1,h2,h3,p,li,td,th');
 if(!el||bar.contains(el))return;startFrom(el);});
 bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
@@ -279,8 +321,8 @@ bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle
 speechSynthesis.cancel();playing=false;readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';fillVoices();collectEls();};});
 bar.querySelector('button[data-lang="en-GB"]').classList.add('on');
 document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
-if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 讀緊';return;}
-collectEls();if(readPos>=readEls.length)readPos=0;speechSynthesis.cancel();playing=true;this.textContent='🔊 讀緊';speakEl();};
+if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 朗讀中';return;}
+collectEls();if(readPos>=readEls.length)readPos=0;speechSynthesis.cancel();playing=true;this.textContent='🔊 朗讀中';speakEl();};
 document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
 document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';};
 if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;collectEls();}
