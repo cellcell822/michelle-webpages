@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Index 音樂索引 — Michelle's Webpages</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,#fff5f8,#ffe4ee 55%,#f3e8ff);color:#4a2436;line-height:1.65}
+.wrap{max-width:1020px;margin:auto;padding:32px 18px 64px}
+header{text-align:center;padding:34px 18px;background:rgba(255,255,255,.78);border:1px solid #f8bbd0;border-radius:28px;box-shadow:0 10px 32px rgba(194,24,91,.12)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:#c2185b;font-weight:700;font-size:12px}
+h1{font-size:clamp(36px,6vw,58px);margin:8px 0;line-height:1.1}h1 em{color:#d81b60;font-style:normal}
+.lede{max-width:720px;margin:auto;color:#7a4a5e}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
+.stat{background:#fff;border:1px solid #f8bbd0;border-radius:16px;padding:12px 20px;text-align:center}.stat b{display:block;font-size:22px;color:#c2185b}.stat span{font-size:12px;color:#8a5a6e}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px 6px;background:rgba(255,245,248,.92);backdrop-filter:blur(8px)}
+nav a{text-decoration:none;color:#ad1457;background:#fff;border:1px solid #f48fb1;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.search{display:block;max-width:560px;margin:8px auto 22px}input[type=search]{width:100%;padding:14px 18px;border-radius:999px;border:2px solid #f48fb1;font-size:16px;outline:none;background:#fff}
+input[type=search]:focus{border-color:#d81b60;box-shadow:0 0 0 4px rgba(216,27,96,.15)}
+section{background:rgba(255,255,255,.9);border:1px solid #f8bbd0;border-radius:24px;padding:26px 24px;margin:20px 0;box-shadow:0 6px 20px rgba(194,24,91,.07)}
+h2{font-size:28px;margin:0 0 6px;color:#880e4f}h3{font-size:20px;margin:24px 0 6px;color:#ad1457}h4{margin:16px 0 4px;color:#6a1b4d}
+.sub{color:#8a5a6e;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin:16px 0}
+.card{background:#fff5f8;border:1px solid #f8bbd0;border-radius:18px;padding:18px}.card h3{margin-top:0;font-size:18px}.card p,.card li{font-size:14.5px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px;background:#fff}th,td{border:1px solid #f8bbd0;padding:10px;text-align:left;vertical-align:top}th{background:#fce4ec;color:#880e4f}
+.callout{background:#fff0f5;border-left:5px solid #ec407a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.warn{background:#fff8e1;border-left-color:#f9a825}
+ul,ol{padding-left:22px}li{margin:5px 0}
+.check label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #f8bbd0;border-radius:12px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#d81b60;flex:none;margin-top:2px}
+button{background:linear-gradient(92deg,#ff4fa3,#c026d3);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+a{color:#c2185b}footer{text-align:center;color:#8a5a6e;font-size:13px;padding:20px}
+@media(max-width:640px){section{padding:20px 16px}table{font-size:13px}th,td{padding:8px}}
+</style></head>
+<body><div class="wrap">
+<header>
+<p class="kicker">Michelle's Music Journey</p>
+<h1>Music Index <em>音樂索引</em></h1>
+<p class="lede">From scales to songs, from practice room to classroom.<br>由音階到樂曲，由練習室到課室——鋼琴自學、歌唱自學，以及成為音樂教師的準備之路。</p>
+<div class="stats">
+<div class="stat"><b>Grade 8</b><span>Piano 鋼琴</span></div>
+<div class="stat"><b>Grade 8</b><span>Theory 樂理</span></div>
+<div class="stat"><b>3 Paths</b><span>Piano · Singing · Teaching</span></div>
+</div>
+</header>
+
+<nav>
+<a href="#piano">🎹 Piano 鋼琴</a><a href="#singing">🎤 Singing 歌唱</a><a href="#teacher">🏫 Music Teacher 音樂教師</a><a href="#tracker">✅ Weekly Tracker 每週記錄</a><a href="#resources">🔗 Resources 資源</a><a href="../index.html">← Main Index 主索引</a>
+</nav>
+<label class="search"><input id="q" type="search" placeholder="Search this page — try “scale”, “伴奏”, “choir”, “呼吸”…" autocomplete="off"></label>
+
+<section id="start" data-search="starting point grade 8 起點 目標">
+<h2>Your Starting Point 起點與目標</h2>
+<p class="sub">You are not starting from zero. You are returning with a foundation.</p>
+<p>鋼琴八級與樂理八級，代表手指、讀譜與音樂理解已有扎實基礎。多年教學經驗，則代表你懂得把知識拆解、示範與引導學生。現在需要重建的，主要是三件事：<strong>手感與速度的穩定、歌唱的身體協調，以及學校音樂教師的實務技能</strong>（伴奏、指揮、課堂樂器與音樂科技）。</p>
+<div class="callout"><strong>In simple words 簡單來說：</strong>基礎已經存在，練習的任務不是由零開始，而是喚醒、整理，再推向教學應用的水平。先建立可持續的系統，不依賴一時熱情。</div>
+</section>
+
+<section id="piano" data-search="piano scale arpeggio sight reading repertoire 鋼琴 音階 琶音 視奏 曲目">
+<h2>1. Piano Self-Practice 鋼琴自學練習</h2>
+<p class="sub">From scales to songs — technique serves music, never the other way round.</p>
+
+<h3>Scales &amp; Arpeggios 音階與琶音</h3>
+<ul>
+<li><strong>All-keys rotation 全調輪換：</strong>每日練 2–3 個調，一星期覆蓋全部大小調。次序可用五度圈（C–G–D–A–E–B–F♯／D♭–A♭–E♭–B♭–F），亦可按當週樂曲的調性選擇。</li>
+<li><strong>內容：</strong>大調、和聲小調、旋律小調音階（四個八度，雙手同向及反向）；主三和弦琶音、屬七和弦與減七和弦琶音；半音階。</li>
+<li><strong>Metronome ladder 節拍器階梯：</strong>由舒適速度開始，每次加 4–6 bpm；連續三次無錯才再加速。速度不是目標，均勻、放鬆與音色才是。</li>
+<li><strong>Touch &amp; articulation 觸鍵與斷連：</strong>同一音階輪流以連奏、斷奏、重音在不同拍點、漸強漸弱練習，訓練手指獨立與手腕放鬆。</li>
+<li><strong>節奏變化：</strong>長短音型、附點節奏、三連音分組，解決手指不均勻的常見問題。</li>
+</ul>
+
+<h3>Technique 技巧練習</h3>
+<div class="grid">
+<div class="card"><h3>Hanon / Czerny</h3><p>適量使用，每次 5–10 分鐘即可。重點是手腕放鬆、手指貼鍵、聲音均勻；機械式重複至疲勞並無益處。感到痛楚必須停止。</p></div>
+<div class="card"><h3>Chords &amp; Octaves 和弦與八度</h3><p>和弦轉位、八度連奏與斷奏、雙音練習。學校伴奏經常需要穩定和弦節奏，此項直接支援教學。</p></div>
+<div class="card"><h3>Sight-Reading 視奏</h3><p>每日 5–10 分鐘，選低於自身程度兩至三級的樂譜，不停頓、不回頭，先看調號、拍號與樂句結構。視奏是伴奏與教學的核心能力。</p></div>
+<div class="card"><h3>Ear &amp; Harmony 聽覺與和聲</h3><p>彈奏 I–IV–V–I 等和弦進行，練習即興伴奏型（分解和弦、圓舞曲節奏、流行曲節奏），並嘗試把簡單旋律移調。</p></div>
+</div>
+
+<h3>Repertoire Ladder 曲目階梯：由音階到樂曲</h3>
+<table>
+<tr><th>階段</th><th>建議曲目</th><th>訓練重點</th></tr>
+<tr><td>喚醒手感<br>Wake-up</td><td>Bach《平均律》C 大調前奏曲 BWV 846；Mendelssohn《無言歌》選曲；Chopin 華爾茲（A 小調 B.150）</td><td>音色、踏板、樂句呼吸</td></tr>
+<tr><td>鞏固基礎<br>Consolidate</td><td>Bach《平均律》賦格選曲；Beethoven 奏鳴曲 Op.13《悲愴》第二樂章、Op.27 No.2《月光》第一樂章；Mozart 奏鳴曲 K.545</td><td>聲部獨立、結構、古典風格</td></tr>
+<tr><td>提升表現<br>Express</td><td>Chopin 夜曲 Op.9 No.2、Op.27；Debussy《月光》、《阿拉貝斯克》第一首；Schumann《童年情景》選曲</td><td>歌唱性旋律、色彩、自由速度</td></tr>
+<tr><td>挑戰與教學<br>Challenge &amp; Teach</td><td>Beethoven 奏鳴曲快板樂章；Chopin 幻想即興曲；中國鋼琴作品如《彩雲追月》、《牧童短笛》改編版；學校合唱伴奏曲目</td><td>速度、耐力、伴奏與示範能力</td></tr>
+</table>
+<p>同時保留一首「純粹喜歡」的樂曲，不為考試、不為教學，只為享受。音樂教師需要先是一個享受音樂的人。</p>
+
+<h3>Practice System 練習系統</h3>
+<table>
+<tr><th>時間</th><th>30 分鐘</th><th>60 分鐘</th><th>90 分鐘</th></tr>
+<tr><td>熱身</td><td>音階琶音 8 分鐘</td><td>音階琶音 12 分鐘</td><td>音階琶音 15 分鐘</td></tr>
+<tr><td>技巧／視奏</td><td>視奏 5 分鐘</td><td>技巧 8 分鐘＋視奏 8 分鐘</td><td>技巧 12 分鐘＋視奏 10 分鐘</td></tr>
+<tr><td>樂曲</td><td>17 分鐘</td><td>27 分鐘</td><td>45 分鐘（分兩段，中間休息）</td></tr>
+<tr><td>錄音回顧</td><td>—</td><td>5 分鐘</td><td>8 分鐘</td></tr>
+</table>
+<ul>
+<li><strong>Slow practice 慢練：</strong>困難段落以目標速度的一半練習，準確後才逐步加速。</li>
+<li><strong>Hands separate 分手練習：</strong>先分手理解聲部，再合手；合手出錯的位置，回到分手處理。</li>
+<li><strong>Small sections 小段落：</strong>每次只處理 2–4 小節，標記指法與呼吸位置。</li>
+<li><strong>Recording self-review 錄音自檢：</strong>每週錄一次完整演奏，聆聽節奏穩定、旋律突出與踏板清晰度。錄音時保持安靜環境，麥克風置於側方，避免呼吸聲與琴鍵噪音過大。</li>
+</ul>
+
+<h3>Weekly Plan 每週計劃示例</h3>
+<table>
+<tr><th>日子</th><th>重點</th></tr>
+<tr><td>星期一</td><td>音階（升號調）＋主曲目慢練</td></tr>
+<tr><td>星期二</td><td>琶音＋視奏＋伴奏型練習</td></tr>
+<tr><td>星期三</td><td>音階（降號調）＋主曲目分段</td></tr>
+<tr><td>星期四</td><td>技巧練習＋移調與和弦進行</td></tr>
+<tr><td>星期五</td><td>主曲目完整演奏＋錄音</td></tr>
+<tr><td>星期六</td><td>喜歡的樂曲、即興、與家人分享音樂</td></tr>
+<tr><td>星期日</td><td>休息或輕量聆聽，不強迫練習</td></tr>
+</table>
+</section>
+
+<section id="singing" data-search="singing breathing warm up diction vocal health 歌唱 呼吸 熱身 咬字 聲線健康">
+<h2>2. Singing Self-Practice 歌唱自學練習</h2>
+<p class="sub">The voice is an instrument you carry. Train it gently and consistently.</p>
+
+<h3>Breathing &amp; Support 呼吸與支持</h3>
+<ul>
+<li>站立或坐直，肩膀放鬆。吸氣時感受肋骨兩側擴張，腹部自然放鬆，不聳肩。</li>
+<li><strong>長音練習：</strong>以「嘶」聲均勻呼氣 10 秒，逐步延長至 20–30 秒，保持氣流穩定。</li>
+<li><strong>短吸長呼：</strong>短促吸氣，緩慢呼氣，訓練樂句所需的氣息控制。</li>
+</ul>
+
+<h3>Warm-Ups 熱身</h3>
+<ul>
+<li><strong>Lip trill 唇顫音：</strong>雙唇放鬆顫動，由低至高滑音，喚醒聲帶並減少擠壓。</li>
+<li><strong>Humming 哼鳴：</strong>閉口哼唱，感受面部共鳴，聲音向前集中。</li>
+<li><strong>Scales 音階：</strong>以「媽、咪、嗚」等母音唱五聲音階，逐步擴展音域；高音以輕聲先行，不強推。</li>
+<li><strong>Sirens 滑音：</strong>由低至高再返回，如警笛般連貫，連接聲區。</li>
+</ul>
+
+<h3>Pitch, Ear &amp; Diction 音準、聽覺與咬字</h3>
+<ul>
+<li>以鋼琴彈單音跟唱，再練三度、五度音程；錄音後對照，檢查音準漂移。</li>
+<li>練唱和聲聲部：先彈奏主旋律，同時唱第三度或第六度和聲，支援合唱教學。</li>
+<li><strong>Diction 咬字：</strong>粵語注意聲調與入聲字；普通話注意四聲與捲舌音；英語注意母音長短與尾音。先慢讀歌詞，再加入旋律。</li>
+</ul>
+
+<h3>Daily Routine 每日 15–20 分鐘</h3>
+<table>
+<tr><th>時間</th><th>內容</th></tr>
+<tr><td>0–3 分鐘</td><td>呼吸與長音練習</td></tr>
+<tr><td>3–8 分鐘</td><td>唇顫音、哼鳴、滑音熱身</td></tr>
+<tr><td>8–13 分鐘</td><td>音階與音程練習</td></tr>
+<tr><td>13–18 分鐘</td><td>歌曲段落：先讀詞，後唱旋律</td></tr>
+<tr><td>18–20 分鐘</td><td>錄音一小段，聆聽並記錄一項改進點</td></tr>
+</table>
+
+<h3>Recording Practice 錄音練習</h3>
+<ul>
+<li>選擇安靜時段與房間，關閉電視與窗戶，保護專注力。</li>
+<li>麥克風置於口部側方約 20–30 厘米，略低於下巴，斜向收音，避免呼吸聲直接衝擊麥克風。</li>
+<li>每次只錄一小段，聆聽三件事：音準、咬字清晰度、樂句呼吸位置。</li>
+</ul>
+
+<div class="callout warn"><strong>Vocal health 聲線健康：</strong>唱歌時感到喉嚨痛、聲音沙啞超過兩星期、音域明顯縮窄或說話困難，應停止練習並尋求耳鼻喉科醫生或言語治療師意見。避免大聲喊叫、清喉嚨及在疲倦或生病時強行練唱。歌唱練習只供教育參考，並非醫療建議。</div>
+<p><strong>何時尋找教師：</strong>自學三至六個月後，若音域擴展停滯、高音擠壓、音色不穩，或準備帶領學校合唱團，建議每兩星期上一次聲樂課，由教師即場調整身體協調，效率遠高於獨自摸索。</p>
+</section>
+
+<section id="teacher" data-search="music teacher accompaniment conducting curriculum 教室 合唱 伴奏 指揮 課程">
+<h2>3. Becoming a Music Teacher 成為音樂教師</h2>
+<p class="sub">Qualities and skills to acquire — building on teaching experience you already have.</p>
+
+<div class="grid">
+<div class="card"><h3>Piano Accompaniment 鋼琴伴奏</h3><p>學校合唱、早會詩歌、畢業典禮與比賽伴奏。練習看指揮、跟隨呼吸、即時移調，以及在出錯時不中斷地繼續演奏。</p></div>
+<div class="card"><h3>Sight-Reading &amp; Transposing 視奏與移調</h3><p>快速讀譜、把歌曲移高或移低二至三度以配合學生音域，是課堂最實用的技能。</p></div>
+<div class="card"><h3>Conducting 指揮</h3><p>合唱團與小型樂團的基本指揮圖式、起拍與收拍、聲部提示、排練效率。由校內合唱團助理或社區合唱團開始累積經驗。</p></div>
+<div class="card"><h3>Aural &amp; Theory Teaching 聽覺與樂理教學</h3><p>把八級樂理轉化為學生聽得懂的語言：節奏遊戲、聽音練習、和聲色彩、曲式故事。</p></div>
+<div class="card"><h3>Classroom Instruments 課堂樂器</h3><p>直笛、敲擊樂、烏克麗麗、鍵盤樂器與簡單弦樂。目標不是精通全部，而是能示範、編排與帶領合奏。</p></div>
+<div class="card"><h3>Music Technology 音樂科技</h3><p>MuseScore 打譜、DAW 錄音與剪輯、伴奏音軌製作、網上學習資源。科技能力是現代音樂教師的明顯優勢。</p></div>
+</div>
+
+<h3>Curriculum &amp; Qualifications 課程與資格</h3>
+<ul>
+<li>熟悉香港小學與中學音樂課程指引：聆聽、演奏、創作三大範疇，以及評估方式。</li>
+<li>了解公開考試與校外考試的要求，例如音樂科公開試與分級考試的教學銜接。</li>
+<li><strong>資格核查：</strong>申請學校職位前，必須核實學位主修、教育文憑科目與註冊教師要求是否符合目標職位；不同學校與職級要求不同，不應假設自動符合。先查閱教育局與學校招聘的正式要求，再決定進修方向。</li>
+<li>建立作品集：伴奏錄影、合唱排練片段、編曲與教材示例、學生演出紀錄。</li>
+</ul>
+
+<h3>Action Plan 行動計劃</h3>
+<table>
+<tr><th>階段</th><th>目標</th></tr>
+<tr><td>首 3 個月</td><td>重建鋼琴手感與視奏習慣；每日歌唱熱身；學習 MuseScore 基本打譜；錄製第一批練習影片。</td></tr>
+<tr><td>3–6 個月</td><td>練成 6–8 首可示範曲目；掌握常用伴奏型與移調；學習合唱指揮基礎；完成一首合唱編曲。</td></tr>
+<tr><td>6–12 個月</td><td>累積伴奏與帶領合唱的實務經驗；整理作品集；核查資格與進修需要；留意學校音樂科職位並準備面試示範。</td></tr>
+</table>
+<div class="callout"><strong>Qualities 特質：</strong>耐心、聆聽、示範能力、排練組織、對學生音樂品味的尊重，以及持續學習。技巧可以訓練，熱誠與穩定性決定走得多遠。</div>
+</section>
+
+<section id="tracker" class="check" data-search="tracker checklist 每週 記錄 清單">
+<h2>Weekly Practice Tracker 每週練習記錄</h2>
+<p class="sub">Tick what you have done this week. Saved on this device.</p>
+<div id="checks"></div>
+<p><button type="button" id="reset">Reset week 重設本週</button> <span id="score"></span></p>
+</section>
+
+<section id="resources" data-search="resources musescore imslp abrsm 資源">
+<h2>Resources 資源</h2>
+<ul>
+<li><a href="https://musescore.org" target="_blank" rel="noopener">MuseScore</a> — 免費打譜軟件與樂譜社群</li>
+<li><a href="https://imslp.org" target="_blank" rel="noopener">IMSLP</a> — 公共領域樂譜圖書館，古典曲目原版樂譜</li>
+<li><a href="https://www.abrsm.org" target="_blank" rel="noopener">ABRSM</a> — 分級考試、樂理與聽覺訓練資源</li>
+<li>香港教育局音樂科課程指引 — 申請學校職位前查閱最新版本</li>
+</ul>
+<p>Educational only. Vocal and physical practice should stop if pain occurs; seek professional advice when needed.<br>只供教育用途。如練習時感到痛楚，應立即停止並尋求專業意見。</p>
+</section>
+
+<footer><a href="../index.html">← Back to Main Index 返回主索引</a><br>Music Index · Piano · Singing · Teaching</footer>
+</div>
+<script>
+var items=[
+"Piano scales in 2-3 keys 鋼琴音階（2–3 個調）",
+"Piano arpeggios 鋼琴琶音",
+"Sight-reading 10 minutes 視奏 10 分鐘",
+"Main repertoire slow practice 主曲目慢練",
+"Accompaniment pattern / transposing 伴奏型／移調",
+"Singing warm-up 15 minutes 歌唱熱身 15 分鐘",
+"Singing song practice 歌曲練習",
+"Record and review once 錄音自檢一次",
+"Listen to one great performance 聆聽一首優秀演奏",
+"Music tech / MuseScore 音樂科技練習"
+];
+var box=document.getElementById("checks"),score=document.getElementById("score");
+function load(){try{return JSON.parse(localStorage.getItem("music-week")||"[]")}catch(e){return[]}}
+function save(v){try{localStorage.setItem("music-week",JSON.stringify(v))}catch(e){}}
+function render(){
+ var done=load();box.innerHTML="";
+ items.forEach(function(t,i){
+  var label=document.createElement("label");
+  var input=document.createElement("input");input.type="checkbox";input.checked=!!done[i];
+  input.addEventListener("change",function(){var v=load();v[i]=input.checked;save(v);render();});
+  label.appendChild(input);label.appendChild(document.createTextNode(t));box.appendChild(label);
+ });
+ var n=done.filter(Boolean).length;score.textContent=n+" / "+items.length+" done 已完成";
+}
+document.getElementById("reset").addEventListener("click",function(){save([]);render();});
+render();
+var q=document.getElementById("q");
+q.addEventListener("input",function(){
+ var v=q.value.trim().toLowerCase();
+ document.querySelectorAll("section").forEach(function(s){
+  s.style.display=(!v||s.textContent.toLowerCase().indexOf(v)>-1||(s.dataset.search||"").toLowerCase().indexOf(v)>-1)?"":"none";
+ });
+});
+</script>
+</body></html>
