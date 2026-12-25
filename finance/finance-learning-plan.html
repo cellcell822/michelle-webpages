@@ -1,19 +1,44 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Finance Learning Plan 財經學習計劃 — Michelle's Finance</title><style>
-:root{--pink:#d77da3;--pale:#fff0f6;--lav:#f2edfa;--ink:#392f39;--muted:#776b78;--line:#eedde6}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:linear-gradient(#fff5f9,#fff 42%,#fff9f5);font:16px/1.72 "Segoe UI",Arial,"Noto Sans TC",sans-serif}
-header{padding:48px 18px 38px;text-align:center;background:linear-gradient(130deg,#f4c4d8,#f8eaf1 55%,#e9e2f5)}
-header h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:12px auto;color:#593e50}header p{max-width:800px;margin:10px auto;color:#6b5261}
-.kicker{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#a45f7d}
-.pill{display:inline-block;border:1px solid white;background:#ffffffa8;padding:5px 12px;border-radius:30px;margin:4px;font-size:.82rem}
-nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(8px);display:flex;gap:5px;overflow:auto;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}nav a{font-size:.82rem;font-weight:700;color:#79566d;text-decoration:none;padding:5px 9px;border-radius:20px}nav a:hover{background:var(--pale)}
-main{max-width:1030px;margin:auto;padding:20px 16px 90px}section{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,31px);margin:20px 0;box-shadow:0 8px 25px #7044550b}
-h2{font-size:1.5rem;color:#70465e;margin:0 0 8px}h3{font-size:1.1rem;color:#79546d;margin:18px 0 6px}.cn{color:#695667;display:block;margin-top:4px;line-height:1.75}.small{font-size:.87rem;color:var(--muted)}
-.callout{background:var(--pale);border-left:5px solid var(--pink);padding:14px 17px;border-radius:11px;margin:14px 0}.gold{background:#fff6df;border-color:#d2a44b}.green{background:#edf7f0;border-color:#72a989}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:13px 0}.card{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fffafd;text-align:center}.card b{display:block;font-size:1.5rem;color:#c2185b}
-table{border-collapse:collapse;width:100%;margin:13px 0;font-size:.92rem}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:#fff0f5;color:#70465e}tr:nth-child(even) td{background:#fffafd}.num{text-align:right}
-footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px 90px}
-@media(max-width:650px){table{font-size:.8rem}th,td{padding:6px}}
+:root{--pink:#e879a8;--rose:#f7dce8;--deep:#713b57;--ink:#302a30;--muted:#716772;--paper:#fffafd;--lav:#f1eaff;--line:#efd8e3;--green:#e7f4ec;--gold:#fff3d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#fff4f8 0,#fffafd 420px,#fff 100%);color:var(--ink);font:16px/1.75 Inter,"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif}
+header{padding:52px 20px 42px;text-align:center;background:radial-gradient(circle at 15% 15%,#ffe2ee 0,transparent 35%),radial-gradient(circle at 85% 20%,#eee5ff 0,transparent 30%)}
+.kicker{letter-spacing:.14em;text-transform:uppercase;color:#a34f78;font-size:.78rem;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin:12px auto;max-width:950px;color:#67334e}
+.subtitle{font-size:1.2rem;color:#86536d;font-weight:650}
+header p{max-width:850px;margin:16px auto;color:#665965}
+nav{position:sticky;top:0;z-index:10;background:#fffafdeF;backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;overflow-x:auto;white-space:nowrap}
+nav a{color:#78445f;text-decoration:none;font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:20px;background:#fff0f6}
+main{max-width:1080px;margin:28px auto;padding:0 18px 70px}
+section{margin:26px 0;padding:26px clamp(18px,4vw,36px);background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px #8c47600b}
+h2{font-size:1.65rem;color:#743c59;margin:0 0 14px;line-height:1.3}
+h3{font-size:1.15rem;color:#87506b;margin:20px 0 8px}
+p{margin:10px 0;line-height:1.75}.lead{font-size:1.08rem;color:#584a55}
+.en{color:#50434e}.zh,.cn{color:#75566a;background:#fff7fa;border-left:3px solid #e9a4c2;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;line-height:1.75}
+.tag{display:inline-block;background:#f9e5ee;color:#87415f;padding:3px 10px;border-radius:30px;font-size:.78rem;font-weight:800;margin:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+.card{background:#fff8fb;border:1px solid #f2dce6;border-radius:16px;padding:16px}
+.card h3{margin:0 0 7px}.callout{padding:17px 19px;border-radius:15px;background:#fff1f6;border:1px solid #f1cddd;margin:16px 0}
+.note{background:#f5f0ff;border-color:#e4d9f6}.caution{background:#fff8e8;border-color:#f3e1b3}
+.formula{font-size:1.12rem;text-align:center;padding:17px;background:#f8efff;border-radius:14px;color:#633c70;font-weight:800;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:11px;line-height:1.7;vertical-align:top;text-align:left}
+th{background:#fff0f6;color:#783e5b}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:16px 0}
+.flow span{flex:1 1 145px;text-align:center;background:#fff1f6;border:1px solid #efcbdc;border-radius:13px;padding:12px;font-weight:700;color:#76425c}
+.arrow{align-self:center;color:#c06c94;font-size:1.3rem;font-weight:900}
+.small{font-size:.88rem;color:var(--muted)}
+ul,ol{padding-left:1.35rem}li{margin:7px 0;line-height:1.75}
+details{border:1px solid var(--line);border-radius:13px;padding:12px 15px;margin:10px 0;background:#fffafd}
+summary{cursor:pointer;color:#77415d;font-weight:800}
+button{border:0;background:#a94f78;color:white;padding:11px 17px;border-radius:24px;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(.95)}
+.quiz-q{padding:15px;border:1px solid var(--line);border-radius:14px;margin:13px 0}
+.quiz-q label{display:block;padding:5px 0;cursor:pointer}
+#result{font-weight:800;margin-top:14px;color:#743c59}
+footer{text-align:center;color:#8a7581;padding:20px}
+@media(max-width:620px){header{padding:38px 17px 30px}section{padding:21px 17px;border-radius:17px}table{font-size:.84rem}th,td{padding:8px}}
+span.cn{display:block;margin:8px 0 4px;padding:9px 13px;line-height:1.75}
 </style>
 <style>.chk{width:18px;height:18px;accent-color:#d77da3;vertical-align:-3px;margin-right:8px}label{cursor:pointer}</style>
 </head><body>
@@ -21,10 +46,18 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px 9
 <h1>Finance Learning Plan<br>財經學習計劃</h1>
 <p>Relearning business, finance and investment with the same ability and perseverance that built a piano life: mostly self-taught, Grade 8 piano and theory, a master's degree in music education, and more than 14 years as a music teacher. The goal is a financial reserve — wealth built by system, not by luck.</p>
 <p class="cn">以建立鋼琴人生的同一種能力與堅毅，重新學習商業、財經與投資：大部分靠自學，鋼琴與樂理八級，音樂教育碩士，十四年以上音樂教師經驗。目標是建立財務儲備——以系統建立財富，而非靠運氣。</p>
-<span class="pill">🎹 Scales = basics 音階＝基本功</span><span class="pill">📝 Exams = verification 考級＝驗證</span><span class="pill">🔁 Fail, retry, pass 不合格、重考、合格</span><span class="pill">🌱 Decades of persistence 數十年堅持</span>
+<span class="tag">🎹 Scales = basics 音階＝基本功</span><span class="tag">📝 Exams = verification 考級＝驗證</span><span class="tag">🔁 Fail, retry, pass 不合格、重考、合格</span><span class="tag">🌱 Decades of persistence 數十年堅持</span>
 </header>
-<nav><a href="#system">The System 系統</a><a href="#beginner">初階 12課</a><a href="#intermediate">中階 16課</a><a href="#advanced">高階 16課</a><a href="#stage1">Stage 1 基礎</a><a href="#stage2">Stage 2 商業</a><a href="#stage3">Stage 3 估值</a><a href="#stage4">Stage 4 配置</a><a href="#stage5">Stage 5 期權</a><a href="#stage6">Stage 6 判斷</a><a href="#routine">Weekly Routine 每週 routine</a><a href="#checklist">Checklist 清單</a><a href="#links">My Pages 我的頁面</a></nav>
+<nav><a href="#system">The System 系統</a><a href="#beginner">初階 12課</a><a href="#intermediate">中階 16課</a><a href="#advanced">高階 16課</a><a href="#stage1">Stage 1 基礎</a><a href="#stage2">Stage 2 商業</a><a href="#stage3">Stage 3 估值</a><a href="#stage4">Stage 4 配置</a><a href="#stage5">Stage 5 期權</a><a href="#stage6">Stage 6 判斷</a><a href="#routine">Weekly Routine 每週 routine</a><a href="#checklist">Checklist 清單</a><a href="#schools">派別 Schools</a><a href="#resources">資源 Resources</a><a href="#notes">筆記 Notes</a><a href="#keypoints">學習重點</a><a href="#links">My Pages 我的頁面</a></nav>
 <main>
+<section id="definitions"><h2>Key Terms <span class="cn">重要定義</span></h2>
+<ul>
+<li><b>Alpha = Government</b> — rules, money and policy set the environment.<span class="cn">政府——規則、貨幣與政策設定環境。</span></li>
+<li><b>Beta = Company</b> — businesses create value and surplus.<span class="cn">公司——企業創造價值與盈餘。</span></li>
+<li><b>Player = Individual</b> — you decide allocation, risk and behaviour.<span class="cn">個人——你決定配置、風險與行為。</span></li>
+<li><b>Financial reserve 財務儲備</b> — cash and liquid assets kept ready, so fear becomes opportunity instead of forced selling.<span class="cn">隨時可用的現金與流動資產，令恐懼變成機會，而非被迫賣出。</span></li>
+<li><b>Margin of safety 安全邊際</b> — buying well below estimated value, so error does not ruin you.<span class="cn">以遠低於估計價值買入，令錯誤不致造成重傷。</span></li>
+</ul></section>
 <section id="system"><h2>The Piano System, Applied to Finance <span class="cn">鋼琴系統，應用於財經</span></h2>
 <p>Scales are basics. Exams are verification. A failed grade is information, not identity: prepare, retake, pass. Decades of persistence turn small daily practice into mastery. This plan uses exactly that system for business, finance and investment.</p>
 <p class="cn">音階是基本功，考級是驗證。不合格是資訊，不是身份：準備、重考、合格。數十年的堅持，把每天的小練習變成精通。本計劃正是把這套系統用於商業、財經與投資。</p>
@@ -111,13 +144,72 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px 9
 <li><b>Friday:</b> valuation or options paper exercise, maximum risk stated first.<span class="cn">星期五：估值或期權紙上練習，先說出最大風險。</span></li>
 <li><b>Sunday:</b> journal review; grade process, not only profit.<span class="cn">星期日：檢討日誌；評核過程，而非只看利潤。</span></li>
 </ul>
-<div class="callout green"><b>Resources 資源</b><span class="cn">公司年報與業績公布、指數基金官方文件、虛擬組合每週匯報、恐懼與貪婪部署手冊、判斷課程筆記。先讀原始文件，後讀意見。</span>Company annual reports and earnings releases, official index-fund documents, the virtual portfolio weekly report, the Greed and Fear Playbook, and Judgement Course notes. Read primary documents first, opinions second.</div>
+<div class="callout note"><b>Resources 資源</b><span class="cn">公司年報與業績公布、指數基金官方文件、虛擬組合每週匯報、恐懼與貪婪部署手冊、判斷課程筆記。先讀原始文件，後讀意見。</span>Company annual reports and earnings releases, official index-fund documents, the virtual portfolio weekly report, the Greed and Fear Playbook, and Judgement Course notes. Read primary documents first, opinions second.</div>
 </section>
 <section id="checklist"><h2>Progress Checklist <span class="cn">進度清單</span></h2>
 <p>Tick each item when truly done. Progress is saved on this device, like practice marks in a piano book.</p>
 <p class="cn">真正完成才勾選。進度保存在此裝置上，正如鋼琴書上的練習記號。</p>
 <label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="s1"> Stage 1: explain inflation and compound interest aloud, EN + 中文</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="s2"> Stage 2: five-sentence business explanation for one company</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="s3"> Stage 3: one-page valuation note with assumptions</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="s4"> Stage 4: memorise the five Fear & Greed allocation regimes</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="s5"> Stage 5: state maximum loss before any options idea</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="s6"> Stage 6: decision journal kept for four straight weeks</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="w1"> This week: read one company report or chapter</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="w2"> This week: virtual portfolio weekly review read and noted</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="w3"> This week: one practice exercise completed</label><label style="display:block;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" class="chk" data-id="w4"> This week: journal updated, mistakes reviewed</label>
 <p class="small" id="chkMsg"></p>
+</section>
+
+<section id="schools"><h2>Investment Schools <span class="cn">投資派別</span></h2>
+<p>Every school is a method, and every method has a blind spot. Learn the schools to choose consciously, not to join a tribe.</p>
+<p class="cn">每個派別都是一種方法，每種方法都有盲點。學習派別是為了有意識地選擇，而非加入陣營。</p>
+<table><tr><th>School 派別</th><th>Core idea 核心思想</th><th>Strength 強項</th><th>Blind spot 盲點</th></tr>
+<tr><td><b>Value investing</b><span class="cn">價值投資</span></td><td>Buy below intrinsic value with margin of safety<span class="cn">以安全邊際低於內在價值買入</span></td><td>Discipline, downside protection<span class="cn">紀律、下跌保護</span></td><td>Value traps; cheap can stay cheap<span class="cn">價值陷阱；便宜可以長期便宜</span></td></tr>
+<tr><td><b>Growth investing</b><span class="cn">增長投資</span></td><td>Pay for future earnings growth<span class="cn">為未來盈利增長付費</span></td><td>Catches big winners early<span class="cn">及早捕捉大贏家</span></td><td>Forecasts fail; price already perfect<span class="cn">預測落空；價格已反映完美</span></td></tr>
+<tr><td><b>Index / passive</b><span class="cn">指數／被動投資</span></td><td>Own the whole market cheaply<span class="cn">廉價擁有整個市場</span></td><td>Low cost, no stock-picking errors<span class="cn">成本低、無選股錯誤</span></td><td>Owns bubbles too; no defence<span class="cn">同時擁有泡沫；沒有防守</span></td></tr>
+<tr><td><b>Dividend / income</b><span class="cn">股息／收入投資</span></td><td>Cash income from mature companies<span class="cn">由成熟公司收取現金收入</span></td><td>Steady cash flow<span class="cn">穩定現金流</span></td><td>Yield traps; cuts in crises<span class="cn">收益率陷阱；危機時削減股息</span></td></tr>
+<tr><td><b>Momentum / technical</b><span class="cn">動量／技術分析</span></td><td>Follow price trends and signals<span class="cn">跟隨價格趨勢與訊號</span></td><td>Rules-based exits<span class="cn">按規則離場</span></td><td>Whipsaws; signals lag turning points<span class="cn">反覆假訊號；訊號滯後於轉折點</span></td></tr>
+<tr><td><b>Options income</b><span class="cn">期權收入</span></td><td>Sell premium, accept obligation<span class="cn">賣出權金，接受義務</span></td><td>Income in flat markets<span class="cn">橫行市仍有收入</span></td><td>Tail risk; assignment in crashes<span class="cn">尾部風險；大跌時被接貨</span></td></tr>
+<tr><td><b>Macro</b><span class="cn">宏觀投資</span></td><td>Rates, cycles and policy drive assets<span class="cn">利率、周期與政策驅動資產</span></td><td>Sees regime change<span class="cn">看見區間轉變</span></td><td>Forecasting macro is very hard<span class="cn">預測宏觀非常困難</span></td></tr></table>
+<div class="callout"><b>In simple words 簡單來說</b><span class="cn">適合你的組合：指數核心打底、價值紀律選股、恐懼與貪婪配置調節、期權收入小規模輔助。</span>The fit for this plan: index core as the base, value discipline for stock selection, Fear and Greed allocation for adjustment, options income small as a satellite.<br><b>Example 例子：</b><span class="cn">正如演奏：左手和聲穩定（指數），右手旋律選擇（選股），踏板控制情緒（配置）。</span>Like piano playing: left hand harmony steady (index), right hand melody chosen (stocks), pedal controlling emotion (allocation).</div>
+</section>
+<section id="resources"><h2>Online Resources <span class="cn">網上資源</span></h2>
+<p>Free and reputable. Read primary documents first, opinions second. Links checked 25 December 2026.</p>
+<p class="cn">免費而可靠。先讀原始文件，後讀意見。連結於 2026 年 12 月 25 日核查。</p>
+<ul>
+<li><a href="https://www.berkshirehathaway.com/letters/letters.html" target="_blank" rel="noopener">Berkshire Hathaway Shareholder Letters</a> — decades of value-investing teaching, free.<span class="cn">數十年價值投資教材，免費。</span></li>
+<li><a href="https://pages.stern.nyu.edu/~adamodar/" target="_blank" rel="noopener">Aswath Damodaran (NYU Stern)</a> — valuation lectures, data and spreadsheets, free.<span class="cn">估值講座、數據與試算表，免費。</span></li>
+<li><a href="https://www.khanacademy.org/economics-finance-domain" target="_blank" rel="noopener">Khan Academy — Economics &amp; Finance</a> — foundations in plain language.<span class="cn">以淺白語言講解基礎。</span></li>
+<li><a href="https://www.investor.gov/" target="_blank" rel="noopener">Investor.gov (US SEC)</a> — official investor education and fraud warnings.<span class="cn">官方投資者教育與詐騙警告。</span></li>
+<li><a href="https://www.hkex.com.hk/?sc_lang=en" target="_blank" rel="noopener">HKEX 香港交易所</a> — Hong Kong listings, announcements and market data.<span class="cn">香港上市、公告與市場數據。</span></li>
+<li><b>SEC EDGAR</b> (sec.gov) — US company filings: 10-K annual reports and 10-Q quarterly reports.<span class="cn">美國公司文件：10-K 年報與 10-Q 季報。</span></li>
+<li><b>Investopedia</b> — dictionary for terms; verify important claims against primary sources.<span class="cn">術語字典；重要說法須以原始來源核實。</span></li>
+<li><b>Company investor relations pages</b> — earnings releases, presentations and annual reports from the source.<span class="cn">公司投資者關係頁面——業績公布、簡報與年報的源頭。</span></li>
+</ul>
+<div class="callout note"><b>Rule 規則</b><span class="cn">網上意見免費，但錯誤的代價由你支付。任何貼士，先查原始文件，再寫入日誌，最後才考慮行動。</span>Online opinions are free, but mistakes are paid by you. For any tip: check the primary document, write it in the journal, only then consider action.</div>
+</section>
+<section id="notes"><h2>Note-Taking System <span class="cn">筆記系統</span></h2>
+<p>One page per lesson, same structure every time, like practice notes in a piano book. Notes you cannot find again do not exist.</p>
+<p class="cn">每課一頁，每次同一結構，正如鋼琴書上的練習筆記。找不到的筆記等於不存在。</p>
+<h3>Per-lesson note template 每課筆記範本</h3>
+<table><tr><th>Field 欄目</th><th>Write 寫甚麼</th></tr>
+<tr><td>Date / Lesson 日期／課</td><td>e.g. 2026-12-25 · 初階第 1 課 Inflation<span class="cn">例如：2026-12-25 · 初階第 1 課 通脹</span></td></tr>
+<tr><td>Key idea 核心思想</td><td>One sentence, in your own words, English then Chinese<span class="cn">一句話，用自己的文字，先英文後中文</span></td></tr>
+<tr><td>Example 例子</td><td>One everyday example<span class="cn">一個日常例子</span></td></tr>
+<tr><td>練習 done</td><td>Exercise result, including mistakes<span class="cn">練習結果，包括錯誤</span></td></tr>
+<tr><td>實踐 done</td><td>Real action taken: virtual trade, company analysed, journal entry<span class="cn">已採取的真實行動：虛擬交易、已分析公司、日誌記錄</span></td></tr>
+<tr><td>Question left 疑問</td><td>What is still unclear; ask, then update the note<span class="cn">仍不清楚之處；提問後更新筆記</span></td></tr>
+<tr><td>Teach-back 教學式複述</td><td>Explain aloud in two minutes; mark pass or retry<span class="cn">兩分鐘口頭講解；標記合格或重做</span></td></tr></table>
+<h3>Decision journal template 決策日誌範本</h3>
+<table><tr><th>Field 欄目</th><th>Write before / after 交易前／後寫甚麼</th></tr>
+<tr><td>Before 交易前</td><td>Date, action, size, price, reason, emotion, maximum loss, what would change my mind<span class="cn">日期、行動、規模、價格、理由、情緒、最大虧損、甚麼會改變想法</span></td></tr>
+<tr><td>After 結果後</td><td>Outcome, process grade (A–D), mistake type, rule to repair<span class="cn">結果、過程評級（A–D）、錯誤類型、要修補的規則</span></td></tr>
+<tr><td>Monthly 每月</td><td>Repeated mistakes, blind spot of the month, one rule improved<span class="cn">重複錯誤、本月盲點、改進的一條規則</span></td></tr></table>
+<div class="callout"><b>In simple words 簡單來說</b><span class="cn">筆記是給未來的自己的信；日誌是給情緒的鏡子。</span>Notes are letters to your future self; the journal is a mirror for emotion.<br><b>Example 例子：</b><span class="cn">鋼琴老師在樂譜上寫記號，下次練習便知弱點在哪；投資筆記同理。</span>A piano teacher marks the score so the next practice knows the weak points; investment notes work the same way.</div>
+</section>
+<section id="keypoints"><h2>Key Points by Stage <span class="cn">各階段學習重點</span></h2>
+<table><tr><th>Stage 階段</th><th>學習重點 Key points</th><th>Pass standard 合格標準</th></tr>
+<tr><td><b>初階 Stage 1–2</b></td><td>Inflation, compound interest, risk, diversification, cash reserve; business model, moat, three statements<span class="cn">通脹、複利、風險、分散、現金儲備；商業模式、護城河、三張報表</span></td><td>Teach back in EN + 中文；ten-question quiz ≥ 8<span class="cn">以英文與中文教學式複述；十題測驗八題或以上正確</span></td></tr>
+<tr><td><b>中階 Stage 3–4</b></td><td>P/E, free cash flow, margin of safety; index core, five allocation regimes, rebalancing, cash floor<span class="cn">市盈率、自由現金流、安全邊際；指數核心、五個配置區間、再平衡、現金下限</span></td><td>One-page valuation defended; weekly virtual report understood<span class="cn">一頁估值能辯護假設；理解每週虛擬匯報</span></td></tr>
+<tr><td><b>高階 Stage 5–6</b></td><td>Premium, assignment, wheel, maximum risk; greed/fear, blind spots, decision journal, systems<span class="cn">權金、接貨、車輪、最大風險；貪婪與恐懼、盲點、決策日誌、系統</span></td><td>Maximum loss stated before trades; journal four straight weeks<span class="cn">交易前說出最大虧損；日誌連續四星期</span></td></tr></table>
+<ul>
+<li><b>One lesson a week</b> finishes 44 lessons in about eleven months; the exam each stage is teach-back plus practice, not memory alone.<span class="cn">每星期一課，約十一個月完成四十四課；每階段考試是教學式複述加實踐，而非只靠記憶。</span></li>
+<li><b>Theory, 練習, 實踐</b> in every lesson: understand, drill, then act small and record.<span class="cn">每課包含理論、練習、實踐：理解、操練，然後小規模行動並記錄。</span></li>
+<li><b>Reserve first:</b> wealth building starts with cash bullets and a system, not with a hot tip.<span class="cn">儲備先行：建立財富始於現金子彈與系統，而非熱門貼士。</span></li>
+</ul>
 </section>
 <section id="links"><h2>My Related Pages <span class="cn">我的相關頁面</span></h2>
 <ul>
@@ -128,7 +220,7 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:24px 10px 9
 <li><a href="../judgement/index.html">Judgement Course 判斷課程</a> — judgement, surplus and systems.<span class="cn">判斷、盈餘與系統。</span></li>
 <li><a href="index.html">Finance Index 財經索引</a><span class="cn">全部財經頁面與連結。</span></li>
 </ul>
-<div class="callout gold"><b>Educational only, not investment advice.</b><span class="cn">本頁只供教育與學習，並非投資建議，不是買賣任何證券的推薦，也不保證回報。期權與槓桿基金涉及重大風險，投資前應考慮自身情況，必要時諮詢持牌專業人士。</span>This page is for education only, not investment advice or a recommendation, with no return guaranteed. Options and leveraged ETFs involve substantial risk; consider your own situation and consult a licensed professional if needed.</div>
+<div class="callout caution"><b>Educational only, not investment advice.</b><span class="cn">本頁只供教育與學習，並非投資建議，不是買賣任何證券的推薦，也不保證回報。期權與槓桿基金涉及重大風險，投資前應考慮自身情況，必要時諮詢持牌專業人士。</span>This page is for education only, not investment advice or a recommendation, with no return guaranteed. Options and leveraged ETFs involve substantial risk; consider your own situation and consult a licensed professional if needed.</div>
 </section>
 </main>
 <footer>Finance Learning Plan 財經學習計劃 · Educational only, not investment advice. 只供教育用途，並非投資建議。🌸<br><a href="index.html">← Finance Index 財經索引</a></footer>
