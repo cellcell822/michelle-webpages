@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily System 每日系統 — Michelle</title>
+<style>
+:root{--pink:#e7548c;--pink2:#f7a8c4;--soft:#fff0f5;--ink:#4a2438;--muted:#8a5a70;--line:#f3c6da;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,"Noto Sans TC",sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff5f9,#fdf0f6 55%,#f7eefc)}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+header{background:linear-gradient(120deg,#ff8fb8,#e7548c 60%,#c86dd7);color:#fff;border-radius:22px;padding:28px 24px;box-shadow:0 14px 34px -16px rgba(231,84,140,.6)}
+header .kicker{letter-spacing:.18em;text-transform:uppercase;font-size:12px;opacity:.9;margin:0}
+h1{margin:8px 0 6px;font-size:32px}header p{margin:4px 0;line-height:1.7}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.stat{background:rgba(255,255,255,.22);border-radius:14px;padding:10px 16px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:12px}
+nav{position:sticky;top:0;background:rgba(255,245,249,.95);backdrop-filter:blur(6px);padding:10px 4px;display:flex;gap:8px;flex-wrap:wrap;z-index:5}
+nav a{color:var(--pink);text-decoration:none;border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 6px 20px -14px rgba(231,84,140,.45)}
+h2{margin:0 0 6px;font-size:22px}h2 .en{color:var(--pink)} .sub{color:var(--muted);line-height:1.7;margin:4px 0 12px}
+.item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--soft)}
+.item input[type=checkbox]{width:24px;height:24px;accent-color:var(--pink);flex:none;margin-top:2px}
+.item b{font-size:16px}.item p{margin:4px 0;color:var(--muted);line-height:1.65;font-size:14px}
+.item a{color:var(--pink);font-weight:600;text-decoration:none}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--pink);border-radius:999px;padding:1px 10px;font-size:12px;margin-left:6px}
+input[type=number]{width:110px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+button{background:linear-gradient(120deg,#ff8fb8,#e7548c);color:#fff;border:0;border-radius:999px;padding:9px 20px;font-size:15px;cursor:pointer}
+button.ghost{background:#fff;color:var(--pink);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}th{color:var(--pink)}td:first-child,th:first-child{text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--soft)}.card a{color:var(--pink);font-weight:700;text-decoration:none;font-size:16px}.card p{color:var(--muted);line-height:1.65;font-size:14px}
+.note{background:#fff8fb;border-left:4px solid var(--pink2);padding:12px 16px;border-radius:0 12px 12px 0;line-height:1.75}
+ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:center;font-size:13px;line-height:1.7}
+.done{opacity:.65}.done b{text-decoration:line-through}
+@media(max-width:560px){h1{font-size:26px}table{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="kicker">Michelle's Daily System</p>
+<h1>每日系統 Daily System</h1>
+<p>系統，而非意志力。每天五項固定練習，其餘時間自由組合。休息是系統的一部分，不是偷懶。</p>
+<p>A gentle system, not guilt: five daily anchors, free choices for the rest, and rest is a valid choice.</p>
+<div class="stats">
+<div class="stat"><b id="todayScore">0 / 5</b><span>今日完成 Today</span></div>
+<div class="stat"><b id="streak">0</b><span>連續天數 Streak</span></div>
+<div class="stat"><b id="weekScore">0</b><span>本週完成 Week</span></div>
+<div class="stat"><b>6,000+</b><span>每日步數 Steps</span></div>
+</div>
+</header>
+
+<nav>
+<a href="#today">今日清單</a><a href="#week">本週一覽</a><a href="#free">自由組合</a><a href="#mobility">伸展提示</a><a href="#minimum">忙碌日版本</a><a href="#review">每週回顧</a><a href="../index.html">返回主索引</a>
+</nav>
+
+<section id="today">
+<h2><span class="en">Today</span> 今日清單</h2>
+<p class="sub" id="dateLine"></p>
+
+<div class="item" data-key="move"><input type="checkbox" id="cb-move"><div>
+<b>1. 伸展或增肌運動 + 外出步行 6,000 步以上</b><span class="tag">身體 Body</span>
+<p>Stretch or muscle-building exercise, plus 6,000+ steps outdoors. 每星期另加一次外出跑步或踏單車。</p>
+<p>今日步數 Steps today：<input type="number" id="steps" min="0" step="100" placeholder="6000"> <span id="stepsMsg"></span></p>
+</div></div>
+
+<div class="item" data-key="piano"><input type="checkbox" id="cb-piano"><div>
+<b>2. 練琴 30 分鐘</b><span class="tag">音樂 Music</span>
+<p>Piano practice, 30 minutes — scales, sight-reading, or a song you love. <a href="../music/index.html" target="_blank" rel="noopener">Music Index 音樂索引 →</a></p>
+</div></div>
+
+<div class="item" data-key="english"><input type="checkbox" id="cb-english"><div>
+<b>3. 溫習英文 30 分鐘</b><span class="tag">英文 English</span>
+<p>English study, 30 minutes — read, listen, and speak aloud. <a href="../english-study/index.html" target="_blank" rel="noopener">English Study 英文學習 →</a></p>
+</div></div>
+
+<div class="item" data-key="finance"><input type="checkbox" id="cb-finance"><div>
+<b>4. 學習 Finance 30 分鐘</b><span class="tag">財務 Finance</span>
+<p>Business, finance and investment, 30 minutes — theory, exercise, practice. <a href="../finance/finance-learning-plan.html" target="_blank" rel="noopener">Finance 學習計劃 →</a> · <a href="../finance/virtual-portfolio.html" target="_blank" rel="noopener">虛擬組合 →</a></p>
+</div></div>
+
+<div class="item" data-key="speaking"><input type="checkbox" id="cb-speaking"><div>
+<b>5. 說話技巧</b><span class="tag">表達 Speaking</span>
+<p>Speaking skills — Chinese and English. 可與英文溫習結合：朗讀、錄音、聆聽自己的聲音。 <a href="../speaking/index.html" target="_blank" rel="noopener">演說技巧 Speaking Index →</a></p>
+</div></div>
+
+<div class="item" data-key="cardio"><input type="checkbox" id="cb-cardio"><div>
+<b>本星期：外出跑步或踏單車一次</b><span class="tag">每星期 Weekly</span>
+<p>One outdoor run or cycling session this week. 完成後在這裡打勾，本星期內有效。</p>
+</div></div>
+
+<p><button class="ghost" id="resetToday" type="button">清除今日記錄 Reset today</button></p>
+<p class="note">記錄保存在這部裝置的瀏覽器內，按日期儲存。換裝置或清除瀏覽器資料後，記錄不會保留。</p>
+</section>
+
+<section id="week">
+<h2><span class="en">This Week</span> 本週一覽</h2>
+<p class="sub">過去七天的完成情況。有一天休息或未完成，不代表系統失敗；看整體趨勢便可。</p>
+<div id="weekTable"></div>
+</section>
+
+<section id="free">
+<h2><span class="en">Free Choice</span> 其餘時間自由組合</h2>
+<p class="sub">完成五項固定練習後，其餘時間按當日興趣與精力選擇，不需要全部做。</p>
+<div class="grid">
+<div class="card"><a href="../health/index.html" target="_blank" rel="noopener">About Health 健康課程</a><p>第一至四季，64 課雙語溫習。Health Seasons 1–4 revision.</p></div>
+<div class="card"><a href="../judgement/index.html" target="_blank" rel="noopener">Judgement Course 判斷力課程</a><p>Season 2，Lessons 8–40。判斷力、經濟系統與人生決策。</p></div>
+<div class="card"><a href="../Michelle_AI_Computer_Science_Academy.html" target="_blank" rel="noopener">Computer Science and AI</a><p>AI 與電腦科學學院，四個階段自學課程。</p></div>
+<div class="card"><a href="../music/index.html" target="_blank" rel="noopener">音樂 Music</a><p>鋼琴與歌唱自學，彈自己喜歡的歌曲。</p></div>
+<div class="card"><a href="../finance/index.html" target="_blank" rel="noopener">Finance Index 財經索引</a><p>所有財經頁面與重要連結。</p></div>
+<div class="card"><b style="color:var(--pink);font-size:16px">休息 Rest</b><p>休息是正式選項。睡覺、散步、陪伴家人、甚麼也不做，都可以。</p></div>
+</div>
+<label class="item" style="cursor:pointer"><input type="checkbox" id="cb-free"><div><b>今日自由組合已安排</b><p>今天已按興趣選擇了自由項目，或決定好好休息。</p></div></label>
+</section>
+
+<section id="mobility">
+<h2><span class="en">Mobility Notes</span> 伸展提示</h2>
+<ul>
+<li>逐項進行，每項約一分鐘，不需要一次做完全部。</li>
+<li>剛起床時不要立即做全套伸展，以免頭暈；先坐一會、喝水、接觸日光。</li>
+<li>亞洲蹲可在起床後或早餐後進行。</li>
+<li>髖部伸展（臥英雄式）與抱膝貼胸適合睡前進行。</li>
+<li>胸部伸展與懸垂每星期兩至三次便可；懸垂由 10 秒慢慢增至 30 秒。</li>
+<li>原則：輕微繃緊可以，疼痛不可以；關節出現尖銳疼痛便立即停止。</li>
+</ul>
+</section>
+
+<section id="minimum">
+<h2><span class="en">Minimum Version</span> 忙碌日版本</h2>
+<p class="sub">忙碌、疲倦或外出日子，不需要放棄整天系統，改用最低版本，保持習慣不斷線。</p>
+<ul>
+<li>步行 10 分鐘，或在家伸展一項，約一分鐘。</li>
+<li>練琴 10 分鐘：彈一首喜歡的歌曲。</li>
+<li>英文 10 分鐘：朗讀一段文章。</li>
+<li>Finance 10 分鐘：看一課重點或檢查虛擬組合。</li>
+<li>說話技巧 5 分鐘：錄音朗讀，再聆聽一次。</li>
+</ul>
+<p class="note">最低版本也算完成。系統的目標是長期持續，不是每天完美。</p>
+</section>
+
+<section id="review">
+<h2><span class="en">Weekly Review</span> 每週回顧</h2>
+<ul>
+<li>本星期哪一項最容易堅持？哪一項最常跳過？原因是什麼？</li>
+<li>步數與運動量是否足夠？睡眠與精力如何？</li>
+<li>鋼琴、英文、Finance 各學到了什麼新東西？</li>
+<li>下星期只調整一件事，會調整什麼？</li>
+</ul>
+<p class="sub">回顧五分鐘便可。調整系統，不責備自己。</p>
+</section>
+
+<footer>
+<p>Michelle's Daily System 每日系統 · 系統，而非意志力</p>
+<p><a href="../index.html" style="color:var(--pink)">返回主索引 Back to index</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEYS=["move","piano","english","finance","speaking"];
+var LABELS={move:"運動步行",piano:"練琴",english:"英文",finance:"Finance",speaking:"說話技巧"};
+function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function load(){try{return JSON.parse(localStorage.getItem("michelle-daily-system")||"{}");}catch(e){return{};}}
+function save(data){try{localStorage.setItem("michelle-daily-system",JSON.stringify(data));}catch(e){}}
+var data=load();
+var today=new Date(), todayKey=fmt(today);
+if(!data[todayKey])data[todayKey]={};
+var day=data[todayKey];
+var weekStart=new Date(today);weekStart.setDate(today.getDate()-((today.getDay()+6)%7));
+var weekKey="week-"+fmt(weekStart);
+if(!data[weekKey])data[weekKey]={};
+
+var weekdays=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+document.getElementById("dateLine").textContent=today.getFullYear()+" 年 "+(today.getMonth()+1)+" 月 "+today.getDate()+" 日 · "+weekdays[today.getDay()];
+
+function refresh(){
+  var done=0;
+  KEYS.forEach(function(k){
+    var cb=document.getElementById("cb-"+k);
+    cb.checked=!!day[k];
+    cb.closest(".item").classList.toggle("done",!!day[k]);
+    if(day[k])done++;
+  });
+  document.getElementById("cb-cardio").checked=!!data[weekKey].cardio;
+  document.getElementById("cb-free").checked=!!day.free;
+  var steps=document.getElementById("steps");
+  if(document.activeElement!==steps)steps.value=day.steps||"";
+  document.getElementById("stepsMsg").textContent=day.steps>=6000?"已達 6,000 步目標":"";
+  document.getElementById("todayScore").textContent=done+" / 5";
+  // streak: consecutive days up to today (or yesterday if today incomplete) with >=3 done
+  var streak=0,d=new Date(today);
+  function countOn(dt){var r=data[fmt(dt)]||{};return KEYS.filter(function(k){return r[k];}).length;}
+  if(countOn(d)<3)d.setDate(d.getDate()-1);
+  while(countOn(d)>=3){streak++;d.setDate(d.getDate()-1);}
+  document.getElementById("streak").textContent=streak;
+  // week table last 7 days
+  var html="<table><tr><th>日期</th>"+KEYS.map(function(k){return "<th>"+LABELS[k]+"</th>";}).join("")+"<th>步數</th></tr>";
+  var weekTotal=0;
+  for(var i=6;i>=0;i--){
+    var dt=new Date(today);dt.setDate(today.getDate()-i);
+    var r=data[fmt(dt)]||{};
+    html+="<tr><td>"+(dt.getMonth()+1)+"/"+dt.getDate()+" "+weekdays[dt.getDay()].slice(2)+"</td>";
+    KEYS.forEach(function(k){html+="<td>"+(r[k]?"✓":"·")+"</td>";if(r[k]&&i<7)weekTotal++;});
+    html+="<td>"+(r.steps?Number(r.steps).toLocaleString():"—")+"</td></tr>";
+  }
+  html+="</table>";
+  document.getElementById("weekTable").innerHTML=html;
+  document.getElementById("weekScore").textContent=weekTotal;
+}
+KEYS.forEach(function(k){
+  document.getElementById("cb-"+k).addEventListener("change",function(e){day[k]=e.target.checked;save(data);refresh();});
+});
+document.getElementById("cb-cardio").addEventListener("change",function(e){data[weekKey].cardio=e.target.checked;save(data);refresh();});
+document.getElementById("cb-free").addEventListener("change",function(e){day.free=e.target.checked;save(data);refresh();});
+document.getElementById("steps").addEventListener("change",function(e){day.steps=parseInt(e.target.value,10)||0;save(data);refresh();});
+document.getElementById("resetToday").addEventListener("click",function(){data[todayKey]={};day=data[todayKey];save(data);refresh();});
+refresh();
+})();
+</script>
+</body>
+</html>
