@@ -38,10 +38,10 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 <header>
 <p class="kicker">Michelle's Daily System</p>
 <h1>每日系統 Daily System</h1>
-<p>系統，而非意志力。每天五項固定練習，其餘時間自由組合。休息是系統的一部分，不是偷懶。</p>
-<p>A gentle system, not guilt: five daily anchors, free choices for the rest, and rest is a valid choice.</p>
+<p>系統，而非意志力。每天六項固定練習，其餘時間自由組合。休息是系統的一部分，不是偷懶。</p>
+<p>A gentle system, not guilt: six daily anchors, free choices for the rest, and rest is a valid choice.</p>
 <div class="stats">
-<div class="stat"><b id="todayScore">0 / 5</b><span>今日完成 Today</span></div>
+<div class="stat"><b id="todayScore">0 / 6</b><span>今日完成 Today</span></div>
 <div class="stat"><b id="streak">0</b><span>連續天數 Streak</span></div>
 <div class="stat"><b id="weekScore">0</b><span>本週完成 Week</span></div>
 <div class="stat"><b>6,000+</b><span>每日步數 Steps</span></div>
@@ -82,6 +82,11 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 <p>Speaking skills — Chinese and English. 可與英文溫習結合：朗讀、錄音、聆聽自己的聲音。 <a href="../speaking/index.html" target="_blank" rel="noopener">演說技巧 Speaking Index →</a></p>
 </div></div>
 
+<div class="item" data-key="daughter"><input type="checkbox" id="cb-daughter"><div>
+<b>6. 女兒學習及／或遊戲 30 分鐘</b><span class="tag">親子 Family</span>
+<p>Daughter study and/or play time, 30 minutes — 陪伴女兒學習或遊戲，學習與遊戲均可。 <a href="../games/index.html" target="_blank" rel="noopener">Games 遊戲 →</a> · <a href="../english/p1-clothes-at-our-home.html" target="_blank" rel="noopener">P1 English →</a> · <a href="../chinese/p1-lesson-11-yundonghui.html" target="_blank" rel="noopener">P1 中文 →</a></p>
+</div></div>
+
 <div class="item" data-key="cardio"><input type="checkbox" id="cb-cardio"><div>
 <b>本星期：外出跑步或踏單車一次</b><span class="tag">每星期 Weekly</span>
 <p>One outdoor run or cycling session this week. 完成後在這裡打勾，本星期內有效。</p>
@@ -93,7 +98,7 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 </div></div>
 
 <p><button class="ghost" id="resetToday" type="button">清除今日記錄 Reset today</button></p>
-<p class="note">記錄保存在這部裝置的瀏覽器內，按日期儲存。換裝置或清除瀏覽器資料後，記錄不會保留。</p>
+<p class="note">連續天數計算：每天完成六項中至少三項，或勾選旅行模式，便會計入。記錄保存在這部裝置的瀏覽器內，按日期儲存。換裝置或清除瀏覽器資料後，記錄不會保留。</p>
 </section>
 
 <section id="week">
@@ -104,7 +109,7 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 
 <section id="free">
 <h2><span class="en">Free Choice</span> 其餘時間自由組合</h2>
-<p class="sub">完成五項固定練習後，其餘時間按當日興趣與精力選擇，不需要全部做。</p>
+<p class="sub">完成六項固定練習後，其餘時間按當日興趣與精力選擇，不需要全部做。</p>
 <div class="grid">
 <div class="card"><a href="../health/index.html" target="_blank" rel="noopener">About Health 健康課程</a><p>第一至四季，64 課雙語溫習。Health Seasons 1–4 revision.</p></div>
 <div class="card"><a href="../judgement/index.html" target="_blank" rel="noopener">Judgement Course 判斷力課程</a><p>Season 2，Lessons 8–40。判斷力、經濟系統與人生決策。</p></div>
@@ -137,13 +142,14 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 <li>英文 10 分鐘：朗讀一段文章。</li>
 <li>Finance 10 分鐘：看一課重點或檢查虛擬組合。</li>
 <li>說話技巧 5 分鐘：錄音朗讀，再聆聽一次。</li>
+<li>女兒學習及／或遊戲 10 分鐘：共讀一頁或玩一個小遊戲。</li>
 </ul>
 <p class="note">最低版本也算完成。系統的目標是長期持續，不是每天完美。</p>
 </section>
 
 <section id="travel">
 <h2><span class="en">Travel Mode</span> 旅行模式</h2>
-<p class="sub">旅行不是系統中斷，而是系統的另一種形態。在家時每天五項；旅行時只保留最自然的一項，其餘正式休息。</p>
+<p class="sub">旅行不是系統中斷，而是系統的另一種形態。在家時每天六項；旅行時只保留最自然的一項，其餘正式休息。</p>
 <ul>
 <li>步行：遊覽本身通常已超過 6,000 步，記錄步數便可。</li>
 <li>伸展：睡前一項，約一分鐘，例如抱膝貼胸。</li>
@@ -174,8 +180,8 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 <script>
 (function(){
 "use strict";
-var KEYS=["move","piano","english","finance","speaking"];
-var LABELS={move:"運動步行",piano:"練琴",english:"英文",finance:"Finance",speaking:"說話技巧"};
+var KEYS=["move","piano","english","finance","speaking","daughter"];
+var LABELS={move:"運動步行",piano:"練琴",english:"英文",finance:"Finance",speaking:"說話技巧",daughter:"女兒學習遊戲"};
 function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function load(){try{return JSON.parse(localStorage.getItem("michelle-daily-system")||"{}");}catch(e){return{};}}
 function save(data){try{localStorage.setItem("michelle-daily-system",JSON.stringify(data));}catch(e){}}
@@ -204,7 +210,7 @@ function refresh(){
   var steps=document.getElementById("steps");
   if(document.activeElement!==steps)steps.value=day.steps||"";
   document.getElementById("stepsMsg").textContent=day.steps>=6000?"已達 6,000 步目標":"";
-  document.getElementById("todayScore").textContent=done+" / 5";
+  document.getElementById("todayScore").textContent=done+" / 6";
   // streak: consecutive days up to today (or yesterday if today incomplete) with >=3 done
   var streak=0,d=new Date(today);
   function countOn(dt){var r=data[fmt(dt)]||{};return KEYS.filter(function(k){return r[k];}).length;}
