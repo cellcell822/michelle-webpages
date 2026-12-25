@@ -49,7 +49,7 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 </header>
 
 <nav>
-<a href="#today">今日清單</a><a href="#week">本週一覽</a><a href="#free">自由組合</a><a href="#mobility">伸展提示</a><a href="#minimum">忙碌日版本</a><a href="#review">每週回顧</a><a href="../index.html">返回主索引</a>
+<a href="#today">今日清單</a><a href="#week">本週一覽</a><a href="#free">自由組合</a><a href="#mobility">伸展提示</a><a href="#minimum">忙碌日版本</a><a href="#travel">旅行模式</a><a href="#review">每週回顧</a><a href="../index.html">返回主索引</a>
 </nav>
 
 <section id="today">
@@ -85,6 +85,11 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 <div class="item" data-key="cardio"><input type="checkbox" id="cb-cardio"><div>
 <b>本星期：外出跑步或踏單車一次</b><span class="tag">每星期 Weekly</span>
 <p>One outdoor run or cycling session this week. 完成後在這裡打勾，本星期內有效。</p>
+</div></div>
+
+<div class="item" data-key="travel"><input type="checkbox" id="cb-travel"><div>
+<b>✈️ 今日是旅行模式 Travel mode</b><span class="tag">旅行 Travel</span>
+<p>旅行日子勾選此項：步行與陪伴家人便是當日系統，連續天數不會中斷。鋼琴、英文與 Finance 回家後再繼續，不需要補做。</p>
 </div></div>
 
 <p><button class="ghost" id="resetToday" type="button">清除今日記錄 Reset today</button></p>
@@ -136,6 +141,19 @@ ul{line-height:1.85;padding-left:22px}footer{color:var(--muted);text-align:cente
 <p class="note">最低版本也算完成。系統的目標是長期持續，不是每天完美。</p>
 </section>
 
+<section id="travel">
+<h2><span class="en">Travel Mode</span> 旅行模式</h2>
+<p class="sub">旅行不是系統中斷，而是系統的另一種形態。在家時每天五項；旅行時只保留最自然的一項，其餘正式休息。</p>
+<ul>
+<li>步行：遊覽本身通常已超過 6,000 步，記錄步數便可。</li>
+<li>伸展：睡前一項，約一分鐘，例如抱膝貼胸。</li>
+<li>英文與說話技巧：有興趣才做，例如朗讀一段或錄音一分鐘；沒有興趣便休息。</li>
+<li>鋼琴與 Finance：回家後再繼續，不需要旅行期間補做，也不需要回家後加倍。</li>
+<li>在今日清單勾選「旅行模式」，連續天數會繼續計算，本週一覽會以 ✈️ 標示。</li>
+</ul>
+<p class="note">陪伴家人、好好遊覽、好好休息，本身就是旅行日子的完成。</p>
+</section>
+
 <section id="review">
 <h2><span class="en">Weekly Review</span> 每週回顧</h2>
 <ul>
@@ -182,6 +200,7 @@ function refresh(){
   });
   document.getElementById("cb-cardio").checked=!!data[weekKey].cardio;
   document.getElementById("cb-free").checked=!!day.free;
+  document.getElementById("cb-travel").checked=!!day.travel;
   var steps=document.getElementById("steps");
   if(document.activeElement!==steps)steps.value=day.steps||"";
   document.getElementById("stepsMsg").textContent=day.steps>=6000?"已達 6,000 步目標":"";
@@ -189,8 +208,9 @@ function refresh(){
   // streak: consecutive days up to today (or yesterday if today incomplete) with >=3 done
   var streak=0,d=new Date(today);
   function countOn(dt){var r=data[fmt(dt)]||{};return KEYS.filter(function(k){return r[k];}).length;}
-  if(countOn(d)<3)d.setDate(d.getDate()-1);
-  while(countOn(d)>=3){streak++;d.setDate(d.getDate()-1);}
+  function qualifies(dt){var r=data[fmt(dt)]||{};return countOn(dt)>=3||!!r.travel;}
+  if(!qualifies(d))d.setDate(d.getDate()-1);
+  while(qualifies(d)){streak++;d.setDate(d.getDate()-1);}
   document.getElementById("streak").textContent=streak;
   // week table last 7 days
   var html="<table><tr><th>日期</th>"+KEYS.map(function(k){return "<th>"+LABELS[k]+"</th>";}).join("")+"<th>步數</th></tr>";
@@ -198,7 +218,7 @@ function refresh(){
   for(var i=6;i>=0;i--){
     var dt=new Date(today);dt.setDate(today.getDate()-i);
     var r=data[fmt(dt)]||{};
-    html+="<tr><td>"+(dt.getMonth()+1)+"/"+dt.getDate()+" "+weekdays[dt.getDay()].slice(2)+"</td>";
+    html+="<tr><td>"+(dt.getMonth()+1)+"/"+dt.getDate()+" "+weekdays[dt.getDay()].slice(2)+(r.travel?" ✈️":"")+"</td>";
     KEYS.forEach(function(k){html+="<td>"+(r[k]?"✓":"·")+"</td>";if(r[k]&&i<7)weekTotal++;});
     html+="<td>"+(r.steps?Number(r.steps).toLocaleString():"—")+"</td></tr>";
   }
@@ -210,6 +230,7 @@ KEYS.forEach(function(k){
   document.getElementById("cb-"+k).addEventListener("change",function(e){day[k]=e.target.checked;save(data);refresh();});
 });
 document.getElementById("cb-cardio").addEventListener("change",function(e){data[weekKey].cardio=e.target.checked;save(data);refresh();});
+document.getElementById("cb-travel").addEventListener("change",function(e){day.travel=e.target.checked;save(data);refresh();});
 document.getElementById("cb-free").addEventListener("change",function(e){day.free=e.target.checked;save(data);refresh();});
 document.getElementById("steps").addEventListener("change",function(e){day.steps=parseInt(e.target.value,10)||0;save(data);refresh();});
 document.getElementById("resetToday").addEventListener("click",function(){data[todayKey]={};day=data[todayKey];save(data);refresh();});
