@@ -44,7 +44,7 @@ input[type=search]{width:100%;padding:12px 14px;border:1px solid #d9c8d5;border-
 <div class="mini"><b>W24 · Responsible AI</b>偏見、私隱、安全、專題整合</div>
 </div>
 <div class="progress-wrap"><div class="progress-label"><span>My learning progress｜我的學習進度</span><span id="progressText">0 / 16 lessons</span></div><progress id="progressBar" value="0" max="16"></progress><p class="small">勾選每課底部的完成欄，進度會在此頁面即時更新。此進度只保存在目前瀏覽器頁面工作階段中。</p></div>
-<div class="nav"><a href="#week17">Week 17</a><a href="#week18">Week 18</a><a href="#week19">Week 19</a><a href="#week20">Week 20</a><a href="#week21">Week 21</a><a href="#week22">Week 22</a><a href="#week23">Week 23</a><a href="#week24">Week 24</a><a href="#resources">Resources</a><a href="#capstone">Capstone</a></div>
+<div class="nav"><a href="#week17">Week 17</a><a href="#week18">Week 18</a><a href="#week19">Week 19</a><a href="#week20">Week 20</a><a href="#week21">Week 21</a><a href="#week22">Week 22</a><a href="#week23">Week 23</a><a href="#week24">Week 24</a><a href="#deep-dive">Deep Dive 深入學習</a><a href="#resources">Resources</a><a href="#capstone">Capstone</a></div>
 </section>
 <section class="panel"><h2>How to study each lesson｜每課學習方法</h2>
 <ol class="checklist"><li><b>Understand the concept：</b>先用自己的話解釋概念，不要只背定義。</li><li><b>Connect to a real example：</b>找一個教育、日常生活、商業或金融例子。</li><li><b>Try the practical task：</b>完成實作任務，遇到不明白的地方才查工具及文件。</li><li><b>Question the AI output：</b>要求 AI 解釋、舉反例及指出限制，再自行核實。</li><li><b>Reflect：</b>寫下「我學懂了甚麼、仍不明白甚麼、可應用在哪裏」。</li></ol>
@@ -348,6 +348,57 @@ answer = llm_answer(
 <h3>Project submission checklist｜專題交付清單</h3>
 <ul class="checklist"><li>問題、目標及目標使用者</li><li>系統流程圖及資料流程</li><li>選用模型、工具及原因</li><li>資料來源、私隱及權限設計</li><li>至少 5 條測試問題及評估結果</li><li>錯誤處理、限制及 Human-in-the-loop</li><li>下一步改善方向</li></ul>
 </section>
+<section class="panel" id="deep-dive"><h2>Stage Three Deep Dive｜第三階段深入學習</h2><p class="en">Stage Three is important because it connects language models with real knowledge, tools, and responsible use. Learn each idea slowly: first the simple picture, then the real concept, then a small practice task.</p><p class="cn">第三階段十分重要，因為它把語言模型與真實知識、工具和負責任使用連接起來。請慢慢學習每個概念：先理解簡單圖像，再理解真正概念，最後完成小練習。</p>
+<article class="lesson" style="padding:17px"><h3>1. How an LLM Works</h3><p class="zh cn">大型語言模型如何運作</p>
+<p class="en">An LLM is trained on a very large amount of text. It learns patterns in language, then predicts the next token again and again. It does not look up answers in a dictionary, and it does not understand in exactly the human way. Good answers come from strong patterns, good instructions, and good context.</p><p class="cn">大型語言模型使用大量文字進行訓練。它學習語言中的規律，然後一次又一次預測下一個詞元。它不是在字典中查答案，也不是以完全相同於人類的方式理解。良好的答案來自強大的規律、清晰的指令和合適的上下文。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> Like a very well-read student finishing your sentence, one small piece at a time.</p><p class="cn">像一位閱讀量很大的學生，逐小段替你完成句子。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Ask the AI to finish three sentences, then ask why each ending is likely. Compare a clear prompt with a vague prompt.</p><p class="cn">請 AI 完成三個句子，再請它解釋每個結尾為何合理。比較清晰指令與含糊指令的分別。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>2. Tokens and Context Window</h3><p class="zh cn">詞元與上下文視窗</p>
+<p class="en">AI does not read letters or whole words only. It cuts text into tokens, which may be a word, part of a word, punctuation, or part of a Chinese phrase. The context window is the amount of text the model can pay attention to at one time, including your question, earlier messages, retrieved pages, and its answer.</p><p class="cn">AI 並非只閱讀字母或完整詞語。它把文字切成詞元，詞元可以是一個詞、詞的一部分、標點符號，或中文短語的一部分。上下文視窗是模型一次能夠留意到的文字量，包括你的問題、之前的訊息、檢索到的頁面和它的答案。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> The context window is the size of the desk. Only papers on the desk can be used now.</p><p class="cn">上下文視窗就是書桌的大小。只有放在書桌上的文件，現在才能使用。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Paste a long passage and ask for a summary. Then remove the key paragraph and see how the answer changes.</p><p class="cn">貼上一段長文並要求摘要。然後移除關鍵段落，觀察答案如何改變。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>3. Embeddings and Vector Databases</h3><p class="zh cn">嵌入向量與向量資料庫</p>
+<p class="en">An embedding turns meaning into a list of numbers. Texts with similar meaning receive similar numbers, even when they use different words. A vector database stores these numbers and finds the closest meanings quickly. This is how a system can find a page about “sick leave” when you ask about “being ill and absent from work”.</p><p class="cn">嵌入向量把意思轉換成一串數字。意思相近的文字，即使使用不同詞語，也會得到相近的數字。向量資料庫儲存這些數字，並快速找出意思最接近的內容。因此，當你問「生病不能上班」時，系統也能找到有關「病假」的頁面。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> Embeddings are map coordinates for meaning. Similar meanings live near each other.</p><p class="cn">嵌入向量是意思的地圖座標。意思相近的內容，位置也相近。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Write five sentences with similar meanings and five with different meanings. Predict which ones a meaning-search system would group together.</p><p class="cn">寫五句意思相近的句子和五句意思不同的句子。預測意義搜尋系統會把哪些句子歸為一組。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>4. Chunking: Cutting Documents into Useful Pieces</h3><p class="zh cn">分段：把文件切成有用的小段</p>
+<p class="en">Before search, long documents are cut into chunks. A chunk should be small enough to search precisely, but large enough to keep its meaning. Cutting in the middle of an explanation can separate a rule from its exception. Good chunking keeps headings, page numbers, and source names with each piece.</p><p class="cn">搜尋之前，長文件會被切成小段。每段應小得足以精確搜尋，也要大得足以保留完整意思。如果在解釋中間切開，可能把規則與例外情況分開。良好的分段會保留標題、頁碼和來源名稱。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> Cut a cake into slices, but do not cut the candle in half and lose the picture.</p><p class="cn">把蛋糕切成小片，但不要把蠟燭切開，令圖案消失。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Take one page of notes. Mark where you would cut it, and write the heading and source beside each chunk.</p><p class="cn">取一頁筆記，標記你會在哪裏分段，並在每段旁邊寫上標題和來源。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>5. RAG in Detail</h3><p class="zh cn">深入理解 RAG</p>
+<p class="en">RAG has two journeys. First, documents are loaded, cut into chunks, turned into embeddings, and stored. Second, your question is turned into an embedding, similar chunks are retrieved, those chunks are placed into the prompt, and the LLM answers using them. Citations let you check which page supported each claim.</p><p class="cn">RAG 有兩段旅程。第一，文件被載入、切成小段、轉換成嵌入向量並儲存。第二，你的問題被轉換成嵌入向量，系統檢索相近的小段，把它們放進提示中，模型再根據這些內容作答。引用來源讓你核對每個說法來自哪一頁。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> First build the library shelves. Then, for each question, fetch the right pages before answering.</p><p class="cn">先整理圖書館的書架。之後每有問題，先取出正確頁面，再作答。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Design a RAG system for twenty lesson notes. List the documents, chunk size idea, search step, answer rule, and citation format.</p><p class="cn">為二十份課堂筆記設計 RAG 系統。列出文件、分段方法、搜尋步驟、作答規則和引用格式。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>6. Prompt Engineering, RAG, or Fine-Tuning?</h3><p class="zh cn">提示工程、RAG，還是微調？</p>
+<p class="en">Prompt engineering changes the instruction you give now. RAG gives the model extra pages to read now. Fine-tuning trains the model further so its behaviour or style changes more deeply. Use prompting for clear tasks, RAG for changing or private knowledge, and fine-tuning only when many examples show a stable pattern that prompting cannot achieve reliably.</p><p class="cn">提示工程改變你現在給予的指令。RAG 讓模型現在多讀一些頁面。微調則進一步訓練模型，較深入地改變它的行為或風格。清晰任務可用提示；知識經常改變或屬於私人文件時可用 RAG；只有當大量例子顯示穩定規律，而提示無法可靠做到時，才考慮微調。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> Prompting is giving clear instructions. RAG is opening the right book. Fine-tuning is sending the student to extra training.</p><p class="cn">提示是給予清晰指令。RAG 是打開正確的書本。微調是送學生接受額外訓練。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">For three tasks — a formal email, answers from a handbook, and a fixed writing style — choose prompting, RAG, or fine-tuning and explain why.</p><p class="cn">針對三項任務——正式電郵、根據手冊作答、固定寫作風格——選擇提示、RAG 或微調，並解釋原因。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>7. Prompt Engineering in Practice</h3><p class="zh cn">提示工程實踐</p>
+<p class="en">A good prompt states the role, task, audience, limits, format, and examples. It also tells the AI what to do when information is missing. Asking for steps can help planning, but the final answer still needs checking. Clear prompts reduce guessing; they do not remove the need for judgement.</p><p class="cn">良好的提示會說明角色、任務、對象、限制、格式和例子，也會告訴 AI 在資料不足時應如何處理。要求列出步驟有助計劃，但最終答案仍需核對。清晰提示可以減少猜測，卻不能取代判斷。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> Give the cook the dish, the guests, the ingredients, and the serving style. Do not only say, “Cook something nice.”</p><p class="cn">告訴廚師菜式、客人、材料和上菜方式，不要只說「煮一些好吃的」。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Rewrite a vague prompt into role, task, audience, limits, format, and one example. Compare both answers.</p><p class="cn">把含糊提示改寫成角色、任務、對象、限制、格式和一個例子。比較兩次答案。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>8. AI Agents and Tools</h3><p class="zh cn">AI 智能體與工具</p>
+<p class="en">A chatbot mainly answers. An agent can plan steps, use tools such as search, calendars, code, or files, observe results, and continue until a goal is reached or a limit stops it. Tools give power, so permissions, budgets, approval points, and stop rules are essential.</p><p class="cn">聊天機械人主要負責回答。智能體可以計劃步驟，使用搜尋、日曆、程式或檔案等工具，觀察結果，並持續工作，直至達成目標或被限制停止。工具帶來力量，因此權限、預算、批准點和停止規則十分重要。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> A chatbot is an adviser at the desk. An agent is an assistant who can also fetch files and use tools, with your permission.</p><p class="cn">聊天機械人是坐在書桌旁的顧問。智能體是得到你許可後，還能取文件和使用工具的助理。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Draw an agent loop for planning a study week: goal, plan, tool, result, check, next step, stop rule.</p><p class="cn">為計劃一週學習繪畫智能體循環：目標、計劃、工具、結果、檢查、下一步和停止規則。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>9. Multimodal AI</h3><p class="zh cn">多模態 AI</p>
+<p class="en">Multimodal AI can work with more than text, such as images, audio, video, tables, and documents. It may describe a photo, read a chart, transcribe speech, or combine a picture with a question. Each sense can still make mistakes, so important details must be checked against the original.</p><p class="cn">多模態 AI 能處理文字以外的資料，例如圖片、聲音、影片、表格和文件。它可以描述相片、閱讀圖表、轉錄說話，或結合圖片與問題作答。每種感官仍可能出錯，因此重要細節必須與原件核對。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> It is like a student who can read, look, and listen — but still needs to check carefully.</p><p class="cn">它像一位能閱讀、觀看和聆聽的學生，但仍須仔細核對。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Ask AI to describe a chart, then check every number against the chart yourself.</p><p class="cn">請 AI 描述一幅圖表，然後親自把每個數字與圖表核對。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>10. Evaluation and Hallucination</h3><p class="zh cn">評估與幻覺</p>
+<p class="en">Hallucination is a fluent answer that is not supported by facts or sources. Evaluation means testing with known questions, missing-information questions, and difficult cases before trusting a system. Measure whether retrieval found the right pages and whether the answer stayed faithful to them.</p><p class="cn">幻覺是指答案流暢，但沒有事實或來源支持。評估是指在信任系統之前，用已知答案的問題、資料不足的問題和困難個案進行測試。要量度檢索是否找到正確頁面，以及答案是否忠於這些頁面。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> A confident voice is not proof. Check the page, not only the tone.</p><p class="cn">有信心的語氣不是證據。要核對頁面，不只聽語氣。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Create ten test questions: six answerable, two unanswerable, and two tricky. Score retrieval and answer separately.</p><p class="cn">設計十條測試問題：六條可回答、兩條不可回答、兩條刁鑽問題。分別為檢索和答案評分。</p></div></article>
+<article class="lesson" style="padding:17px"><h3>11. AI Safety, Privacy, and Responsible Use</h3><p class="zh cn">AI 安全、私隱與負責任使用</p>
+<p class="en">Do not paste private, medical, financial, or student data into tools without permission and a clear data policy. Watch for prompt injection, where hidden instructions in a document try to make the AI disobey you. Keep humans responsible for important decisions, and record sources, limits, and approvals.</p><p class="cn">未經許可及沒有清晰資料政策時，不要把私人、醫療、財務或學生資料貼進工具。要留意提示注入，即文件中的隱藏指令試圖令 AI 不服從你。重要決定仍由人負責，並應記錄來源、限制和批准。</p>
+<div class="simple"><p><b>In simple words 簡單來說：</b> Give the assistant only the keys it needs, and check what it brings back.</p><p class="cn">只給助理所需的鑰匙，並檢查它帶回甚麼。</p></div>
+<div class="task"><h4>Practice Exercise｜練習</h4><p class="en">Write a safety checklist for using AI with lesson notes: allowed data, forbidden data, approval point, and source check.</p><p class="cn">為使用 AI 處理課堂筆記寫安全清單：允許資料、禁止資料、批准點和來源核對。</p></div></article>
+<div class="notice"><h3>Stage Three Checklist｜第三階段檢查清單</h3><ul class="checklist">
+<li class="en">I can explain an LLM, tokens, and the context window in simple words.</li><li class="cn">我能用簡單說話解釋大型語言模型、詞元和上下文視窗。</li>
+<li class="en">I can explain embeddings, vector search, chunking, and RAG with the library example.</li><li class="cn">我能用圖書館例子解釋嵌入向量、向量搜尋、分段和 RAG。</li>
+<li class="en">I can choose between prompting, RAG, and fine-tuning for a task.</li><li class="cn">我能為一項任務選擇提示、RAG 或微調。</li>
+<li class="en">I can describe agents, tools, permissions, and stop rules.</li><li class="cn">我能說明智能體、工具、權限和停止規則。</li>
+<li class="en">I can test for hallucination and protect private data.</li><li class="cn">我能測試幻覺並保護私人資料。</li></ul></div></section>
 <section class="panel" id="resources">
 <h2>Recommended Websites & Tools｜相關網站及工具</h2>
 <p>以下按學習用途整理。先選 2–3 個核心資源即可，不需要全部同時學習。</p>
@@ -387,4 +438,119 @@ document.getElementById('searchBox').addEventListener('input',e=>{
  });
 });
 </script>
+<style>
+#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:22px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#aiVoiceBar button{border:0;background:#fdeef5;color:#a45f7d;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer}
+#aiVoiceBar button.on{background:#d77da3;color:#fff}
+#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff;max-width:180px}
+#aiVoiceBar .lbl{color:#a45f7d}
+.aiReading{background:#fdeef5!important;border-radius:8px;box-shadow:0 0 0 6px #fdeef5}
+.aiTap{cursor:pointer}
+</style>
+<div id="aiVoiceBar" role="region" aria-label="AI voice reader">
+<span class="lbl">🎧 AI朗讀（按任何一段即由該段開始）</span>
+<button data-lang="en-GB">🇬🇧 UK</button>
+<button data-lang="en-US">🇺🇸 US</button>
+<button data-lang="zh-HK">廣東話</button>
+<button data-lang="zh-CN">普通話</button>
+<select id="aiVoice" aria-label="Choose voice 選擇語音"></select>
+<button id="aiTest">試聽</button>
+<button id="aiPlay">▶ 讀</button>
+<button id="aiPause">⏸</button>
+<button id="aiStop">⏹</button>
+<select id="aiRate" aria-label="Speed"><option value="0.75">慢</option><option value="0.9" selected>正常</option><option value="1.1">快</option></select>
+</div>
+<script>
+(function(){
+var lang='en-GB',chunks=[],idx=0,playing=false;
+var bar=document.getElementById('aiVoiceBar'),sel=document.getElementById('aiVoice');
+function voicesFor(l){var vs=speechSynthesis.getVoices();var out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.toLowerCase())===0;});
+if(!out.length&&l==='zh-HK')out=vs.filter(function(v){return /yue|hk/i.test(v.lang+' '+v.name);});
+if(!out.length)out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.slice(0,2))===0;});
+return out;}
+function fillVoices(){var vs=voicesFor(lang);sel.innerHTML='';
+if(!vs.length){var o=document.createElement('option');o.textContent='(沒有此語音)';sel.appendChild(o);return;}
+vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |Apple /g,'')+(v.default?' ★':'');sel.appendChild(o);});
+try{var saved=localStorage.getItem('aiVoice-'+lang);if(saved&&vs.some(function(v){return v.name===saved;}))sel.value=saved;}catch(e){}}
+function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].name===sel.value)return vs[i];}
+var f=voicesFor(lang);return f.length?f[0]:null;}
+sel.onchange=function(){try{localStorage.setItem('aiVoice-'+lang,sel.value);}catch(e){}};
+document.getElementById('aiTest').onclick=function(){speechSynthesis.cancel();playing=false;
+var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，這是廣東話語音。','zh-CN':'你好 Michelle，這是普通話語音。'}[lang];
+var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
+var readEls=[],readPos=0;
+function cleanTxt(t){return (t||'').replace(/\s+/g,' ').trim();}
+function cjkN(t){return (t.match(/[\u4e00-\u9fff]/g)||[]).length;}
+function latinN(t){return (t.match(/[A-Za-z]{2,}/g)||[]).length;}
+function stripCjk(t){return cleanTxt(t.replace(/[\u4e00-\u9fff]/g,' ').replace(/[，。：；、！？「」『』（）【】·—…]/g,' '));}
+function extractText(el){
+var isCn=el.classList&&el.classList.contains('cn'),isEn=el.classList&&el.classList.contains('en');
+var full=cleanTxt(el.innerText||el.textContent);
+if(lang.indexOf('en')===0){
+if(isCn)return '';
+var clone=el.cloneNode(true);
+clone.querySelectorAll('.cn').forEach(function(n){n.remove();});
+var enParts=[];clone.querySelectorAll('.en').forEach(function(n){enParts.push(cleanTxt(n.innerText||n.textContent));});
+var outside=clone.cloneNode(true);outside.querySelectorAll('.en').forEach(function(n){n.remove();});
+if(enParts.length&&cjkN(cleanTxt(outside.innerText||outside.textContent))>8)return enParts.join(' ');
+var t=cleanTxt(clone.innerText||clone.textContent);
+if(!cjkN(t))return t;
+var idx=t.search(/[\u4e00-\u9fff]/),before=t.slice(0,idx);
+if(cjkN(t)>8&&latinN(before)>=3&&idx>20)return cleanTxt(before);
+if(cjkN(t)<=8)return stripCjk(t);
+if(latinN(t)*4<cjkN(t))return '';
+return stripCjk(t);
+}else{
+if(isEn&&!isCn)return '';
+if(isCn)return full;
+var cnParts=[];el.querySelectorAll('.cn').forEach(function(n){cnParts.push(cleanTxt(n.innerText||n.textContent));});
+if(cnParts.length){
+var out2=el.cloneNode(true);out2.querySelectorAll('.cn').forEach(function(n){n.remove();});
+var outT=cleanTxt(out2.innerText||out2.textContent),label='';
+if(cjkN(outT)>0&&cjkN(outT)<=8)label=(outT.match(/[\u4e00-\u9fff]+/g)||[]).join('')+'：';
+return label+cnParts.join(' ');
+}
+var clone2=el.cloneNode(true);
+clone2.querySelectorAll('.en').forEach(function(n){n.remove();});
+var t2=cleanTxt(clone2.innerText||clone2.textContent);
+if(cjkN(t2)<=8)return '';
+for(var k=0;k<t2.length;k++){if(/[\u4e00-\u9fff]/.test(t2[k])){var cand=t2.slice(k);
+if(cjkN(cand)>8&&latinN(cand)*4<cjkN(cand)&&k>10)return cleanTxt(cand);}}
+if(latinN(t2)>=8&&cjkN(t2)<40&&t2.search(/[\u4e00-\u9fff]/)>10)return '';
+return t2;
+}}
+function collectEls(){readEls=[];document.querySelectorAll('h1,h2,h3,p,li,td,th').forEach(function(e){
+if(bar.contains(e))return;var t=extractText(e);if(!t)return;
+if(lang.indexOf('en')===0){if(!/[A-Za-z]/.test(t))return;}
+else{if(!/[\u4e00-\u9fff]/.test(t))return;}
+e.classList.add('aiTap');readEls.push(e);});}
+function clearHi(){document.querySelectorAll('.aiReading').forEach(function(e){e.classList.remove('aiReading');});}
+function speakEl(){if(readPos>=readEls.length){playing=false;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';return;}
+var el=readEls[readPos];clearHi();el.classList.add('aiReading');
+el.scrollIntoView({block:'center',behavior:'smooth'});
+var u=new SpeechSynthesisUtterance(extractText(el));u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);
+u.onend=function(){readPos++;if(playing)speakEl();};
+u.onerror=function(){readPos++;if(playing)speakEl();};
+speechSynthesis.speak(u);}
+function startFrom(el){collectEls();var i=readEls.indexOf(el);
+if(i<0){for(var j=0;j<readEls.length;j++){if(el.compareDocumentPosition(readEls[j])&Node.DOCUMENT_POSITION_FOLLOWING){i=j;break;}}}
+if(i<0)i=readEls.length-1;if(i<0)return;
+speechSynthesis.cancel();readPos=i;playing=true;document.getElementById('aiPlay').textContent='🔊 朗讀中';speakEl();}
+document.addEventListener('click',function(ev){var el=ev.target.closest('h1,h2,h3,p,li,td,th');
+if(!el||bar.contains(el))return;startFrom(el);});
+bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
+bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
+speechSynthesis.cancel();playing=false;readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';fillVoices();collectEls();};});
+bar.querySelector('button[data-lang="en-GB"]').classList.add('on');
+document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
+if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 朗讀中';return;}
+collectEls();if(readPos>=readEls.length)readPos=0;speechSynthesis.cancel();playing=true;this.textContent='🔊 朗讀中';speakEl();};
+document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
+document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';};
+if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;collectEls();}
+})();
+</script>
+<!-- /AI VOICE READER -->
 </body></html>
