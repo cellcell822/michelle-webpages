@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小一中文 動物詞語學習</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:"PingFang TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;color:#4a2b3a;background:linear-gradient(180deg,#fff0f6,#fff8e6 50%,#e8f7ff);min-height:100vh}
+.wrap{max-width:820px;margin:auto;padding:14px 12px 60px}header{text-align:center;padding:20px 8px 6px}h1{margin:0;font-size:clamp(30px,8vw,46px);color:#d6336c}.sub{font-size:19px;font-weight:700;color:#862e4d}.zoo{font-size:44px;letter-spacing:6px}
+.controls{position:sticky;top:6px;z-index:5;background:rgba(255,240,246,.96);border:3px solid #ffc2d4;border-radius:22px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font-family:inherit;cursor:pointer;border-radius:99px;font-weight:800}button:active{transform:scale(.95)}
+.btn{font-size:18px;padding:11px 20px;background:#fff;color:#c2255c;border:3px solid #ffa8c5;min-height:50px}.btn.active{background:linear-gradient(135deg,#ff6b9d,#f06595);color:#fff}
+section{background:rgba(255,255,255,.9);border:3px solid #ffd6e4;border-radius:28px;padding:18px 12px;margin:18px 0}h2{text-align:center;color:#c2255c;margin:0 0 6px;font-size:30px}.hint{text-align:center;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.card{background:#fff;border:3px solid #ffe3ec;border-radius:24px;padding:14px 8px;text-align:center;cursor:pointer}.card:hover{border-color:#ff8fab}.emoji{font-size:64px;line-height:1.15}.word{font-size:34px;font-weight:900;color:#c2255c}.py{font-size:16px;color:#1971c2;font-weight:700}.jy{font-size:15px;color:#2b8a3e;font-weight:700}.desc{font-size:16px;line-height:1.5}.sent{font-size:16px;background:#fff0f6;border-radius:14px;padding:7px}
+.hidden{display:none!important}
+.quizpic{font-size:110px;text-align:center}.qtext{text-align:center;font-size:24px;font-weight:900}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opt{font-size:28px;padding:18px 8px;background:#fff;border:4px solid #ffc2d4;color:#862e4d;min-height:72px}.opt.correct{background:#d3f9d8;border-color:#2f9e44}.opt.wrong{background:#ffe3e3;border-color:#e03131}
+.score{text-align:center;font-size:21px;font-weight:900}.feedback{text-align:center;font-size:23px;font-weight:900;min-height:34px;color:#2b8a3e}
+.big{display:block;margin:14px auto;font-size:21px;padding:14px 30px;background:linear-gradient(135deg,#51cf66,#2f9e44);color:#fff;border:none}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.emoji{font-size:54px}.word{font-size:30px}}
+</style></head><body><div class="wrap">
+<header><div class="zoo">🐼🦁🐰🐶</div><h1>動物詞語學習</h1><p class="sub">小一中文 · 認識十六種動物</p></header>
+<div class="controls">
+<button class="btn active" id="btnYue" onclick="setLang('yue')">粵語讀音</button>
+<button class="btn" id="btnPut" onclick="setLang('put')">普通話讀音</button>
+<button class="btn active" id="btnPy" onclick="togglePy()">拼音</button>
+<button class="btn active" id="btnJy" onclick="toggleJy()">粵語拼音</button>
+</div>
+<section><h2>一、認識動物</h2><p class="hint">按下動物卡，便可以聆聽詞語和例句。</p><div class="grid" id="grid"></div></section>
+<section><h2>二、選擇題小測驗</h2><p class="hint">看圖片，選出正確的動物詞語。共有十題。</p>
+<p class="score" id="score">第 1 題 / 共 10 題 · 分數：0</p><div class="quizpic" id="qpic"></div><p class="qtext">這是甚麼動物？</p>
+<button class="big" onclick="speakCurrent()">🔊 聆聽提示</button>
+<div class="opts" id="opts"></div><p class="feedback" id="feedback"></p>
+<button class="big hidden" id="nextBtn" onclick="nextQ()">下一題 ➜</button>
+<button class="big hidden" id="againBtn" onclick="startQuiz()">再玩一次</button></section>
+<p style="text-align:center">Private use only 只供私人使用</p></div>
+<script>
+var ANIMALS=[{"w": "貓", "e": "🐱", "py": "māo", "jy": "maau1", "d": "貓有鬍鬚，喜歡捉老鼠。", "s": "小貓在睡覺。"}, {"w": "狗", "e": "🐶", "py": "gǒu", "jy": "gau2", "d": "狗是人類的好朋友，會搖尾巴。", "s": "小狗在跑步。"}, {"w": "鳥", "e": "🐦", "py": "niǎo", "jy": "niu5", "d": "鳥有翅膀，可以在天上飛。", "s": "小鳥在唱歌。"}, {"w": "魚", "e": "🐟", "py": "yú", "jy": "jyu4", "d": "魚住在水裏，用尾巴游泳。", "s": "小魚在水裏游。"}, {"w": "兔子", "e": "🐰", "py": "tùzi", "jy": "tou3 zi2", "d": "兔子耳朵長長，喜歡吃紅蘿蔔。", "s": "兔子跳得很高。"}, {"w": "馬", "e": "🐴", "py": "mǎ", "jy": "maa5", "d": "馬跑得很快，有長長的尾巴。", "s": "馬在草地上跑。"}, {"w": "牛", "e": "🐮", "py": "niú", "jy": "ngau4", "d": "牛身體強壯，喜歡吃草。", "s": "牛在吃草。"}, {"w": "羊", "e": "🐑", "py": "yáng", "jy": "joeng4", "d": "羊身上有軟軟的毛。", "s": "小羊很可愛。"}, {"w": "豬", "e": "🐷", "py": "zhū", "jy": "zyu1", "d": "豬鼻子圓圓，喜歡吃東西。", "s": "小豬在睡覺。"}, {"w": "雞", "e": "🐔", "py": "jī", "jy": "gai1", "d": "雞有尖尖的嘴巴，會生蛋。", "s": "母雞生了一個蛋。"}, {"w": "鴨子", "e": "🦆", "py": "yāzi", "jy": "aap3 zi2", "d": "鴨子喜歡游泳，嘴巴扁扁的。", "s": "鴨子在池塘游泳。"}, {"w": "大象", "e": "🐘", "py": "dàxiàng", "jy": "daai6 zoeng6", "d": "大象身體很大，鼻子很長。", "s": "大象用鼻子喝水。"}, {"w": "獅子", "e": "🦁", "py": "shīzi", "jy": "si1 zi2", "d": "獅子是草原之王，叫聲很大。", "s": "獅子在休息。"}, {"w": "老虎", "e": "🐯", "py": "lǎohǔ", "jy": "lou5 fu2", "d": "老虎身上有花紋，跑得很快。", "s": "老虎在森林裏。"}, {"w": "猴子", "e": "🐵", "py": "hóuzi", "jy": "hau4 zi2", "d": "猴子喜歡爬樹，喜歡吃香蕉。", "s": "猴子在樹上玩。"}, {"w": "熊貓", "e": "🐼", "py": "xióngmāo", "jy": "hung4 maau1", "d": "熊貓黑白相間，喜歡吃竹子。", "s": "熊貓在吃竹子。"}];
+var lang='yue',showPy=true,showJy=true;
+function pickVoice(){var vs=speechSynthesis.getVoices();if(lang==='yue')return vs.find(v=>/yue|Cantonese|粵/i.test(v.lang+v.name))||vs.find(v=>/zh-HK/i.test(v.lang));return vs.find(v=>/zh-CN|zh-TW|Mandarin|普通/i.test(v.lang+v.name));}
+function speak(t){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=lang==='yue'?'yue-Hant-HK':'zh-CN';var v=pickVoice();if(v)u.voice=v;u.rate=.82;speechSynthesis.speak(u);}
+function setLang(l){lang=l;document.getElementById('btnYue').classList.toggle('active',l==='yue');document.getElementById('btnPut').classList.toggle('active',l==='put');speak(l==='yue'?'粵語':'普通話');}
+function togglePy(){showPy=!showPy;document.getElementById('btnPy').classList.toggle('active',showPy);render();}
+function toggleJy(){showJy=!showJy;document.getElementById('btnJy').classList.toggle('active',showJy);render();}
+function render(){document.getElementById('grid').innerHTML=ANIMALS.map(function(a,i){return '<div class="card" onclick="tapCard('+i+')"><div class="emoji">'+a.e+'</div><div class="word">'+a.w+'</div>'+(showPy?'<div class="py">'+a.py+'</div>':'')+(showJy?'<div class="jy">'+a.jy+'</div>':'')+'<p class="desc">'+a.d+'</p><p class="sent">'+a.s+' 🔊</p></div>';}).join('');}
+function tapCard(i){var a=ANIMALS[i];speak(a.w+'。'+a.s);}
+var order=[],qi=0,score=0,answered=false;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startQuiz(){order=shuffle(ANIMALS.map(function(_,i){return i;})).slice(0,10);qi=0;score=0;document.getElementById('againBtn').classList.add('hidden');showQ();}
+function showQ(){answered=false;var a=ANIMALS[order[qi]];document.getElementById('qpic').textContent=a.e;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').classList.add('hidden');
+document.getElementById('score').textContent='第 '+(qi+1)+' 題 / 共 10 題 · 分數：'+score;
+var wrong=shuffle(ANIMALS.filter(function(x){return x.w!==a.w;})).slice(0,3);var opts=shuffle(wrong.concat([a]));
+document.getElementById('opts').innerHTML=opts.map(function(o){return '<button class="opt" onclick="answer(this,\''+o.w+'\')">'+o.e+' '+o.w+'</button>';}).join('');}
+function speakCurrent(){speak(ANIMALS[order[qi]].w);}
+function answer(btn,w){if(answered)return;answered=true;var a=ANIMALS[order[qi]];
+document.querySelectorAll('.opt').forEach(function(b){if(b.textContent.indexOf(a.w)>-1)b.classList.add('correct');});
+if(w===a.w){score++;document.getElementById('feedback').textContent='答對了！你真棒！🌟';speak('答對了！'+a.w);}
+else{btn.classList.add('wrong');document.getElementById('feedback').textContent='不要緊，正確答案是「'+a.w+'」。';speak('正確答案是'+a.w);}
+document.getElementById('score').textContent='第 '+(qi+1)+' 題 / 共 10 題 · 分數：'+score;
+if(qi<9)document.getElementById('nextBtn').classList.remove('hidden');else{document.getElementById('feedback').textContent+=' 測驗完成，你得到 '+score+' 分！'+(score>=8?'太厲害了！🏆':score>=5?'做得很好！🌈':'繼續努力，你可以的！💪');document.getElementById('againBtn').classList.remove('hidden');}}
+function nextQ(){qi++;showQ();}
+render();startQuiz();if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};
+</script></body></html>
