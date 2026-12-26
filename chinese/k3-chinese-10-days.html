@@ -10,11 +10,130 @@
 <div class="days" id="days"></div><div id="lesson"></div><footer>Private use only 只供私人使用</footer></main>
 <script>
 const L=[["我的家人", "👨‍👩‍👧‍👦", "我有一個溫暖的家。爸爸很高，媽媽很溫柔，姐姐喜歡看書。我愛我的家人，每天都和他們一起吃飯、聊天。", [["家人", "👨‍👩‍👧‍👦", "爸爸、媽媽和孩子"], ["溫暖", "☀️", "暖和、舒服"], ["溫柔", "💗", "說話輕聲、態度好"], ["一起", "🤝", "共同做一件事"]], [["「溫柔」是甚麼意思？", ["說話輕聲、態度好", "很大聲", "很快"], 0], ["文中誰喜歡看書？", ["爸爸", "姐姐", "媽媽"], 1], ["「家人」包括誰？", ["老師", "朋友", "爸爸媽媽和孩子"], 2], ["「溫暖」是甚麼感覺？", ["暖和舒服", "很冷", "很吵"], 0], ["我每天和家人做甚麼？", ["上學", "吃飯聊天", "游泳"], 1]]], ["我的學校", "🏫", "我的學校很大，有課室、操場和圖書館。老師教我讀書和寫字，我和同學一起玩耍。我喜歡上學，每天都很快樂。", [["學校", "🏫", "小朋友學習的地方"], ["課室", "🪑", "上課的房間"], ["操場", "⚽", "運動和玩耍的地方"], ["圖書館", "📚", "看書和借書的地方"]], [["小朋友學習的地方是？", ["學校", "公園", "商店"], 0], ["上課的房間叫甚麼？", ["廚房", "課室", "睡房"], 1], ["哪裏可以看書借書？", ["圖書館", "操場", "課室"], 0], ["操場用來做甚麼？", ["睡覺", "運動玩耍", "煮飯"], 1], ["老師教我甚麼？", ["讀書寫字", "開車", "游泳"], 0]]], ["可愛的動物", "🐼", "動物園裏有很多動物。熊貓吃竹子，猴子爬樹，獅子很大聲，大象有長長的鼻子。我們要愛護動物，不要傷害牠們。", [["熊貓", "🐼", "黑白色的動物，愛吃竹子"], ["猴子", "🐵", "喜歡爬樹的動物"], ["獅子", "🦁", "聲音很大的動物"], ["大象", "🐘", "鼻子很長的動物"]], [["熊貓愛吃甚麼？", ["竹子", "魚", "草"], 0], ["誰喜歡爬樹？", ["大象", "猴子", "獅子"], 1], ["哪種動物鼻子很長？", ["熊貓", "獅子", "大象"], 2], ["我們應該怎樣對待動物？", ["傷害牠們", "愛護牠們", "嚇牠們"], 1], ["哪種動物聲音很大？", ["獅子", "熊貓", "猴子"], 0]]], ["好吃的食物", "🍎", "我喜歡吃水果。蘋果是紅色的，香蕉是黃色的，橙子很甜。媽媽說，多吃水果和蔬菜，身體才會健康。", [["蘋果", "🍎", "紅色的水果"], ["香蕉", "🍌", "黃色、彎彎的水果"], ["橙子", "🍊", "橙色、甜甜的水果"], ["健康", "💪", "身體強壯、少生病"]], [["蘋果是甚麼顏色？", ["黃色", "紅色", "綠色"], 1], ["香蕉是甚麼形狀？", ["圓圓的", "彎彎的", "方方的"], 1], ["橙子味道怎樣？", ["很甜", "很鹹", "很辣"], 0], ["多吃甚麼身體健康？", ["糖果", "水果蔬菜", "汽水"], 1], ["「健康」是甚麼意思？", ["身體強壯", "很累", "很餓"], 0]]], ["天氣", "🌦️", "今天天氣晴朗，太陽出來了。昨天天下雨，我穿雨衣和雨靴。明天可能有風，我要穿外套。天氣每天都不同。", [["晴朗", "☀️", "天氣好，有太陽"], ["下雨", "🌧️", "天上落下雨水"], ["雨衣", "🧥", "下雨時穿的衣服"], ["外套", "🧥", "穿在外面的衣服"]], [["晴朗時有甚麼？", ["太陽", "大雨", "雪"], 0], ["下雨時穿甚麼？", ["泳衣", "雨衣", "睡衣"], 1], ["昨天天氣怎樣？", ["晴朗", "下雨", "有雪"], 1], ["有風時穿甚麼？", ["外套", "短褲", "帽子"], 0], ["天氣每天怎樣？", ["一樣", "不同", "很熱"], 1]]], ["我的身體", "🧒", "我有眼睛、耳朵、鼻子和嘴巴。眼睛看東西，耳朵聽聲音，鼻子聞味道，嘴巴說話和吃東西。我要保護我的身體。", [["眼睛", "👀", "看東西的器官"], ["耳朵", "👂", "聽聲音的器官"], ["鼻子", "👃", "聞味道的器官"], ["嘴巴", "👄", "說話和吃東西的器官"]], [["眼睛用來做甚麼？", ["聽聲音", "看東西", "聞味道"], 1], ["耳朵用來做甚麼？", ["聽聲音", "看東西", "吃東西"], 0], ["鼻子用來做甚麼？", ["說話", "聞味道", "看東西"], 1], ["嘴巴可以做甚麼？", ["聽聲音", "看東西", "說話吃東西"], 2], ["我們要怎樣對待身體？", ["保護它", "傷害它", "不理它"], 0]]], ["顏色", "🌈", "彩虹有七種顏色：紅、橙、黃、綠、青、藍、紫。我最喜歡粉紅色，姐姐喜歡藍色。顏色令世界變得美麗。", [["彩虹", "🌈", "雨後天上的七色橋"], ["紅色", "🔴", "蘋果的顏色"], ["藍色", "🔵", "天空的顏色"], ["美麗", "🌸", "好看"]], [["彩虹有幾種顏色？", ["五種", "七種", "十種"], 1], ["蘋果是甚麼顏色？", ["紅色", "藍色", "紫色"], 0], ["天空是甚麼顏色？", ["綠色", "藍色", "橙色"], 1], ["「美麗」是甚麼意思？", ["好看", "很吵", "很快"], 0], ["姐姐喜歡甚麼顏色？", ["粉紅色", "藍色", "黃色"], 1]]], ["交通工具", "🚌", "我每天坐巴士上學。爸爸開汽車，媽媽坐地鐵。飛機在天上飛，輪船在海上行。過馬路時要小心。", [["巴士", "🚌", "在路上行駛的大車"], ["汽車", "🚗", "爸爸開的車"], ["飛機", "✈️", "在天上飛的交通工具"], ["輪船", "🚢", "在海上行的船"]], [["我坐甚麼上學？", ["飛機", "巴士", "輪船"], 1], ["飛機在哪裏飛？", ["海上", "路上", "天上"], 2], ["輪船在哪裏行？", ["海上", "天上", "路上"], 0], ["爸爸開甚麼？", ["汽車", "巴士", "飛機"], 0], ["過馬路時要怎樣？", ["跑快點", "小心", "閉上眼睛"], 1]]], ["大自然", "🌳", "公園裏有大樹和花草。蝴蝶在花上飛，小鳥在樹上唱歌。我喜歡大自然，要保護花草樹木。", [["大樹", "🌳", "很高大的樹"], ["花草", "🌸", "花和草"], ["蝴蝶", "🦋", "有美麗翅膀的昆蟲"], ["小鳥", "🐦", "會飛、會唱歌的動物"]], [["蝴蝶在哪裏飛？", ["花上", "水裏", "屋裏"], 0], ["小鳥在哪裏唱歌？", ["樹上", "海上", "課室"], 0], ["公園裏有甚麼？", ["大樹花草", "汽車", "飛機"], 0], ["我們要保護甚麼？", ["花草樹木", "垃圾", "石頭"], 0], ["蝴蝶有甚麼？", ["美麗翅膀", "長鼻子", "大耳朵"], 0]]], ["節日快樂", "🧧", "新年到了，我們穿新衣服，說恭喜發財。媽媽給我紅包，家人一起吃年糕。我喜歡節日，因為大家都很開心。", [["新年", "🧧", "農曆新年節日"], ["紅包", "🧧", "新年長輩給孩子的祝福"], ["年糕", "🍰", "新年吃的糕點"], ["開心", "😊", "快樂、高興"]], [["新年時說甚麼？", ["生日快樂", "恭喜發財", "早安"], 1], ["誰給我紅包？", ["老師", "媽媽", "同學"], 1], ["新年吃甚麼？", ["年糕", "月餅", "湯圓"], 0], ["「開心」是甚麼意思？", ["快樂", "生氣", "害怕"], 0], ["節日時大家怎樣？", ["很開心", "很累", "很忙"], 0]]]];let day=0,lang='yue',score=0,answered={};
-function speak(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang=='yue'?'yue-Hant-HK':'zh-CN';u.rate=.85;speechSynthesis.speak(u)}
+function speak(t){if(window.__aiStopReader)window.__aiStopReader();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang=='yue'?'yue-Hant-HK':'zh-CN';u.rate=.85;speechSynthesis.speak(u)}
 function setLang(x){lang=x;document.getElementById('yue').classList.toggle('on',x=='yue');document.getElementById('man').classList.toggle('on',x=='man')}
 function render(){document.getElementById('days').innerHTML=L.map((d,i)=>`<button class="${i==day?'on':''}" onclick="day=${i};score=0;answered={};render()">第${i+1}天<br>${d[1]} ${d[0]}</button>`).join('');
-const d=L[day];document.getElementById('lesson').innerHTML=`<section class="card"><h2>第${day+1}天：${d[1]} ${d[0]}</h2><h3>課文（點按聆聽）</h3><p class="passage" onclick="speak(L[day][2])">${d[2]}</p><h3>詞語學習（點按聆聽）</h3><div class="vocab">${d[3].map(v=>`<div class="v" onclick="speak('${v[0]}。${v[2]}')"><div class="e">${v[1]}</div><b>${v[0]}</b><span>${v[2]}</span></div>`).join('')}</div></section>
-<section class="card"><h2>選擇題小測驗</h2><p id="score">得分：0 / 5</p>${d[4].map((q,qi)=>`<div class="q"><h3>${qi+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,oi)=>`<button onclick="answer(this,${qi},${oi})">${'ABC'[oi]}. ${o}</button>`).join('')}</div><p id="fb${qi}"></p></div>`).join('')}<button onclick="score=0;answered={};render()">再玩一次</button></section>`}
+const d=L[day];document.getElementById('lesson').innerHTML=`<section class="card"><h2>第${day+1}天：${d[1]} ${d[0]}</h2><h3>課文（點按聆聽）</h3><p class="passage">${d[2]}</p><h3>詞語學習（點按聆聽）</h3><div class="vocab">${d[3].map(v=>`<div class="v" onclick="speak('${v[0]}。${v[2]}')"><div class="e">${v[1]}</div><b>${v[0]}</b><span>${v[2]}</span></div>`).join('')}</div></section>
+<section class="card"><h2>選擇題小測驗</h2><p id="score">得分：0 / 5</p>${d[4].map((q,qi)=>`<div class="q"><h3>${qi+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,oi)=>`<button onclick="answer(this,${qi},${oi})">${'ABC'[oi]}. ${o}</button>`).join('')}</div><p id="fb${qi}"></p></div>`).join('')}<button onclick="score=0;answered={};render()">再玩一次</button></section>`;if(window.__aiRefreshReader)window.__aiRefreshReader()}
 function answer(btn,qi,oi){if(answered[qi])return;answered[qi]=1;const q=L[day][4][qi];const ok=oi==q[2];btn.classList.add(ok?'right':'wrong');if(ok)score++;document.getElementById('fb'+qi).textContent=ok?'答對了，真棒！🎉':'再想一想，正確答案是：'+q[1][q[2]];document.getElementById('score').textContent='得分：'+score+' / 5'+(Object.keys(answered).length==5?(score==5?'　全部答對，太厲害了！🏆':'　完成測驗，繼續努力！💪'):'');speak(ok?'答對了，真棒':'正確答案是'+q[1][q[2]])}
 render();
-</script></body></html>
+</script>
+<style>
+#aiVoiceBar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;display:flex;gap:6px;align-items:center;background:#fff;border:1.5px solid #f0c9da;border-radius:22px;padding:7px 10px;box-shadow:0 8px 28px rgba(190,90,130,.28);font:600 13px "Segoe UI",Arial,"Noto Sans TC",sans-serif;color:#593e50;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#aiVoiceBar button{border:0;background:#fdeef5;color:#a45f7d;border-radius:999px;padding:6px 11px;font:inherit;cursor:pointer}
+#aiVoiceBar button.on{background:#d77da3;color:#fff}
+#aiVoiceBar select{border:1px solid #f0c9da;border-radius:999px;padding:5px 7px;font:inherit;color:#593e50;background:#fff;max-width:180px}
+#aiVoiceBar .lbl{color:#a45f7d}
+.aiReading{background:#fdeef5!important;border-radius:8px;box-shadow:0 0 0 6px #fdeef5}
+.aiTap{cursor:pointer}
+body{padding-bottom:130px}
+</style>
+<div id="aiVoiceBar" role="region" aria-label="AI voice reader">
+<span class="lbl">🎧 AI朗讀（點按任何一段即由該段開始）</span>
+<button data-lang="en-GB">🇬🇧 UK</button>
+<button data-lang="en-US">🇺🇸 US</button>
+<button data-lang="zh-HK">廣東話</button>
+<button data-lang="zh-CN">普通話</button>
+<select id="aiVoice" aria-label="Choose voice 選擇語音"></select>
+<button id="aiTest">試聽</button>
+<button id="aiPlay">▶ 讀</button>
+<button id="aiPause">⏸</button>
+<button id="aiStop">⏹</button>
+<select id="aiRate" aria-label="Speed"><option value="0.75">慢</option><option value="0.9" selected>正常</option><option value="1.1">快</option></select>
+</div>
+<script>
+(function(){
+var lang='zh-HK',chunks=[],idx=0,playing=false;
+var bar=document.getElementById('aiVoiceBar'),sel=document.getElementById('aiVoice');
+function voicesFor(l){var vs=speechSynthesis.getVoices();var out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.toLowerCase())===0;});
+if(!out.length&&l==='zh-HK')out=vs.filter(function(v){return /yue|hk/i.test(v.lang+' '+v.name);});
+if(!out.length)out=vs.filter(function(v){return (v.lang||'').toLowerCase().indexOf(l.slice(0,2))===0;});
+return out;}
+function fillVoices(){var vs=voicesFor(lang);sel.innerHTML='';
+if(!vs.length){var o=document.createElement('option');o.textContent='(沒有此語音)';sel.appendChild(o);return;}
+vs.forEach(function(v,i){var o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace(/Microsoft |Google |Apple /g,'')+(v.default?' ★':'');sel.appendChild(o);});
+try{var saved=localStorage.getItem('aiVoice-'+lang);if(saved&&vs.some(function(v){return v.name===saved;}))sel.value=saved;}catch(e){}}
+function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(vs[i].name===sel.value)return vs[i];}
+var f=voicesFor(lang);return f.length?f[0]:null;}
+sel.onchange=function(){try{localStorage.setItem('aiVoice-'+lang,sel.value);}catch(e){}};
+document.getElementById('aiTest').onclick=function(){speechSynthesis.cancel();playing=false;
+var sample={'en-GB':'Hello Michelle, this is a British voice.','en-US':'Hello Michelle, this is an American voice.','zh-HK':'你好 Michelle，這是廣東話語音。','zh-CN':'你好 Michelle，這是普通話語音。'}[lang];
+var u=new SpeechSynthesisUtterance(sample);u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);speechSynthesis.speak(u);};
+var readEls=[],readPos=0;
+function cleanTxt(t){return (t||'').replace(/\s+/g,' ').trim();}
+function cjkN(t){return (t.match(/[\u4e00-\u9fff]/g)||[]).length;}
+function latinN(t){return (t.match(/[A-Za-z]{2,}/g)||[]).length;}
+function stripCjk(t){return cleanTxt(t.replace(/[\u4e00-\u9fff]/g,' ').replace(/[，。：；、！？「」『』（）【】·—…]/g,' '));}
+function extractText(el){
+var isCn=el.classList&&el.classList.contains('cn'),isEn=el.classList&&el.classList.contains('en');
+var full=cleanTxt(el.innerText||el.textContent);
+if(lang.indexOf('en')===0){
+if(isCn)return '';
+var clone=el.cloneNode(true);
+clone.querySelectorAll('.cn').forEach(function(n){n.remove();});
+var enParts=[];clone.querySelectorAll('.en').forEach(function(n){enParts.push(cleanTxt(n.innerText||n.textContent));});
+var outside=clone.cloneNode(true);outside.querySelectorAll('.en').forEach(function(n){n.remove();});
+if(enParts.length&&cjkN(cleanTxt(outside.innerText||outside.textContent))>8)return enParts.join(' ');
+var t=cleanTxt(clone.innerText||clone.textContent);
+if(!cjkN(t))return t;
+var idx=t.search(/[\u4e00-\u9fff]/),before=t.slice(0,idx);
+if(cjkN(t)>8&&latinN(before)>=3&&idx>20)return cleanTxt(before);
+if(cjkN(t)<=8)return stripCjk(t);
+if(latinN(t)*4<cjkN(t))return '';
+return stripCjk(t);
+}else{
+if(isEn&&!isCn)return '';
+if(isCn)return full;
+var cnParts=[];el.querySelectorAll('.cn').forEach(function(n){cnParts.push(cleanTxt(n.innerText||n.textContent));});
+if(cnParts.length){
+var out2=el.cloneNode(true);out2.querySelectorAll('.cn').forEach(function(n){n.remove();});
+var outT=cleanTxt(out2.innerText||out2.textContent),label='';
+if(cjkN(outT)>0&&cjkN(outT)<=8)label=(outT.match(/[\u4e00-\u9fff]+/g)||[]).join('')+'：';
+return label+cnParts.join(' ');
+}
+var clone2=el.cloneNode(true);
+clone2.querySelectorAll('.en').forEach(function(n){n.remove();});
+var t2=cleanTxt(clone2.innerText||clone2.textContent);
+if(cjkN(t2)<=8)return '';
+for(var k=0;k<t2.length;k++){if(/[\u4e00-\u9fff]/.test(t2[k])){var cand=t2.slice(k);
+if(cjkN(cand)>8&&latinN(cand)*4<cjkN(cand)&&k>10)return cleanTxt(cand);}}
+if(latinN(t2)>=8&&cjkN(t2)<40&&t2.search(/[\u4e00-\u9fff]/)>10)return '';
+return t2;
+}}
+function collectEls(){readEls=[];document.querySelectorAll('h1,h2,h3,p,li,td,th').forEach(function(e){
+if(bar.contains(e))return;var t=extractText(e);if(!t)return;
+if(lang.indexOf('en')===0){if(!/[A-Za-z]/.test(t))return;}
+else{if(!/[\u4e00-\u9fff]/.test(t))return;}
+e.classList.add('aiTap');readEls.push(e);});}
+function clearHi(){document.querySelectorAll('.aiReading').forEach(function(e){e.classList.remove('aiReading');});}
+function speakEl(){if(readPos>=readEls.length){playing=false;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';return;}
+var el=readEls[readPos];clearHi();el.classList.add('aiReading');
+el.scrollIntoView({block:'center',behavior:'smooth'});
+var u=new SpeechSynthesisUtterance(extractText(el));u.lang=lang;var v=pickVoice();if(v)u.voice=v;
+u.rate=parseFloat(document.getElementById('aiRate').value);
+u.onend=function(){readPos++;if(playing)speakEl();};
+u.onerror=function(){readPos++;if(playing)speakEl();};
+speechSynthesis.speak(u);}
+function startFrom(el){collectEls();var i=readEls.indexOf(el);
+if(i<0){for(var j=0;j<readEls.length;j++){if(el.compareDocumentPosition(readEls[j])&Node.DOCUMENT_POSITION_FOLLOWING){i=j;break;}}}
+if(i<0)i=readEls.length-1;if(i<0)return;
+speechSynthesis.cancel();readPos=i;playing=true;document.getElementById('aiPlay').textContent='🔊 朗讀中';speakEl();}
+document.addEventListener('click',function(ev){var el=ev.target.closest('h1,h2,h3,p,li,td,th');
+if(!el||bar.contains(el))return;startFrom(el);});
+bar.querySelectorAll('button[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;
+bar.querySelectorAll('button[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
+speechSynthesis.cancel();playing=false;readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';fillVoices();collectEls();};});
+bar.querySelector('button[data-lang="zh-HK"]').classList.add('on');
+document.getElementById('aiPlay').onclick=function(){if(!('speechSynthesis' in window)){alert('This browser does not support voice reading.');return;}
+if(speechSynthesis.paused){speechSynthesis.resume();playing=true;this.textContent='🔊 朗讀中';return;}
+collectEls();if(readPos>=readEls.length)readPos=0;speechSynthesis.cancel();playing=true;this.textContent='🔊 朗讀中';speakEl();};
+document.getElementById('aiPause').onclick=function(){if(speechSynthesis.speaking&&!speechSynthesis.paused)speechSynthesis.pause();};
+document.getElementById('aiStop').onclick=function(){playing=false;speechSynthesis.cancel();readPos=0;clearHi();document.getElementById('aiPlay').textContent='▶ 讀';};
+window.__aiStopReader=function(){playing=false;speechSynthesis.cancel();clearHi();document.getElementById('aiPlay').textContent='▶ 讀';};
+window.__aiRefreshReader=function(){window.__aiStopReader();readPos=0;collectEls();};
+if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;collectEls();}
+})();
+</script>
+<!-- /AI VOICE READER -->
+</body></html>
