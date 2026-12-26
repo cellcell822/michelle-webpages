@@ -364,8 +364,10 @@
         thinking: { label: "Thinking & Language 思考與語言", color: "var(--rose)", soft: "var(--rose-soft)" },
         ai:      { label: "AI & Computer Science 人工智能與電腦科學", color: "var(--violet)", soft: "var(--violet-soft)" },
         healthlife: { label: "Health & Daily Life 健康與日常生活", color: "var(--sage)", soft: "var(--sage-soft)" },
-        creative: { label: "Music & Play 音樂與遊戲", color: "var(--blue)", soft: "var(--blue-soft)" },
-        future:  { label: "Money, Family & Travel 財經、家庭與旅行", color: "var(--terra)", soft: "var(--terra-soft)" }
+        music: { label: "Music 音樂", color: "var(--blue)", soft: "var(--blue-soft)" },
+        finance: { label: "Finance 財經", color: "var(--terra)", soft: "var(--terra-soft)" },
+        creative: { label: "Play & Life 遊戲與生活", color: "var(--blue)", soft: "var(--blue-soft)" },
+        future:  { label: "Family & Travel 家庭與旅行", color: "var(--terra)", soft: "var(--terra-soft)" }
       };
 
       // aud: daughters | michelle · sub: subject key · type: site | file
@@ -439,17 +441,17 @@
         { t: "Michelle's Games 遊戲樂園", d: "Games in one place · 新遊戲將加入", u: "games/index.html", aud: "michelle", sub: "creative", type: "file" },
                 { t: "Michelle's English Study 英文學習", d: "15 English articles from CEFR B1 to C2 · AI UK/US voice, vocabulary pronunciation, reflective questions and Chinese translation", u: "english-study/index.html", aud: "michelle", sub: "thinking", type: "file" },
         { t: "S1 Admission 升中選校比較與面試訓練", d: "五校比較、加權指數、面試日期與內容，以及中文面試訓練、英文自我介紹與 Read Aloud 練習", u: "s1admission/index.html", aud: "michelle", sub: "future", type: "file" },
-        { t: "Music 音樂", d: "Piano self-practice from scales to songs, singing practice, and returning to school as an experienced music teacher · 鋼琴與歌唱自學、重返學校任教音樂", u: "music/index.html", aud: "michelle", sub: "creative", type: "file" },
+        { t: "Music 音樂", d: "Piano self-practice from scales to songs, singing practice, and returning to school as an experienced music teacher · 鋼琴與歌唱自學、重返學校任教音樂", u: "music/index.html", aud: "michelle", sub: "music", type: "file" },
         { t: "Speaking Skills 演說技巧", d: "Chinese and English speaking practice, daily routine, recording self-review and learning links (TED, YouTube, MasterClass, Disney+, Netflix) · 中英文演說練習、每日練習與學習連結", u: "speaking/index.html", aud: "michelle", sub: "thinking", type: "file" },
         { t: "Daily System 每日系統", d: "Daily checklist: exercise and 6,000 steps, piano, English, finance and speaking, plus free choices and rest · 每日五項固定練習、自由組合與休息，附打勾追蹤", u: "daily-system/index.html", aud: "michelle", sub: "healthlife", type: "file" },
-        { t: "Finance 財經", d: "All financial pages and important financial links in one place · 所有財經頁面與重要財經連結", u: "finance/index.html", aud: "michelle", sub: "future", type: "file" },
+        { t: "Finance 財經", d: "All financial pages and important financial links in one place · 所有財經頁面與重要財經連結", u: "finance/index.html", aud: "michelle", sub: "finance", type: "file" },
       ];
 
       var AUDIENCES = [
         { key: "michelle", who: "Her Own Shelf", title: "Michelle's own", sub: "Your own learning and life pages" },
         { key: "daughters", who: "The Study Library", title: "For my daughters", sub: "Study pages — school subjects, dictation revision and reading" }
       ];
-      var ORDER = { daughters: ["chinese", "english", "gs"], michelle: ["thinking", "ai", "healthlife", "creative", "future"] };
+      var ORDER = { daughters: ["chinese", "english", "gs"], michelle: ["thinking", "ai", "healthlife", "music", "finance", "future", "creative"] };
 
       var state = { q: "", aud: "all", sub: "all" };
       var main = document.getElementById("main");
