@@ -305,7 +305,9 @@
       .row .t{font-weight:650;letter-spacing:.001em}
       footer{padding:22px 18px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--surface) 68%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
       @media(max-width:560px){header{padding:34px 18px 24px;border-radius:24px}.controls{padding:12px}.stat{flex-basis:29%;padding:11px 4px}.stat b{font-size:24px}.stat span{font-size:10.5px}.seg{display:flex;width:100%}.seg button{flex:1;padding:7px 6px;font-size:13px}}
-    </style>
+    .search-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.search-panel[hidden]{display:none}
+</style>
   </head>
   <body class="mp-collapsed">
     <div class="wrap">
@@ -327,7 +329,8 @@
         </div>
       </header>
 
-      <div class="controls">
+      <button type="button" class="search-toggle" id="searchToggle" aria-expanded="false" aria-controls="searchPanel"><span>🔎 Search &amp; Filter 搜尋與篩選</span><span id="searchToggleIcon">▸</span></button>
+      <div class="controls search-panel" id="searchPanel" hidden>
         <div class="search-row">
           <label class="search">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -1030,5 +1033,8 @@
 })();
 </script>
 <!-- /MIDI PLAYLIST PLAYER -->
-  </body>
+  <script>
+(function(){var t=document.getElementById('searchToggle'),p=document.getElementById('searchPanel'),i=document.getElementById('searchToggleIcon');if(!t||!p)return;var open=false;try{open=localStorage.getItem('cellworld-search-open')==='1'}catch(e){}function set(o){open=o;p.hidden=!o;t.setAttribute('aria-expanded',o?'true':'false');if(i)i.textContent=o?'▾':'▸';try{localStorage.setItem('cellworld-search-open',o?'1':'0')}catch(e){}}set(open);t.addEventListener('click',function(){set(!open);if(open){var q=document.getElementById('q');if(q)q.focus()}})})();
+</script>
+</body>
 </html>
