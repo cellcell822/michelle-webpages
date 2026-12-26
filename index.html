@@ -361,7 +361,8 @@
         chinese: { label: "Chinese 中文", color: "var(--rose)", soft: "var(--rose-soft)" },
         english: { label: "English", color: "var(--blue)", soft: "var(--blue-soft)" },
         gs:      { label: "General Studies 常識", color: "var(--gsgold)", soft: "var(--gsgold-soft)" },
-        thinking: { label: "Thinking & Language 思考與語言", color: "var(--rose)", soft: "var(--rose-soft)" },
+        thinking: { label: "Thinking & Speaking 思考與演說", color: "var(--rose)", soft: "var(--rose-soft)" },
+        english: { label: "English 英文", color: "var(--rose)", soft: "var(--rose-soft)" },
         ai:      { label: "AI & Computer Science 人工智能與電腦科學", color: "var(--violet)", soft: "var(--violet-soft)" },
         healthlife: { label: "Health & Daily Life 健康與日常生活", color: "var(--sage)", soft: "var(--sage-soft)" },
         music: { label: "Music 音樂", color: "var(--blue)", soft: "var(--blue-soft)" },
@@ -439,7 +440,7 @@
         { t: "Addiction", d: "Google Sites page", u: "https://sites.google.com/view/cellcellworldaddiction/home", aud: "michelle", sub: "healthlife", type: "site" },
         { t: "Girls, Getaways & The Great USA — 21 Days", d: "Optimised route & maps · San Francisco → Boston → New York → Washington, D.C.", u: "USA_21_Day_Girls_Trip_Route_Optimised_Maps.html", aud: "michelle", sub: "future", type: "file" },
         { t: "Michelle's Games 遊戲樂園", d: "Games in one place · 新遊戲將加入", u: "games/index.html", aud: "michelle", sub: "creative", type: "file" },
-                { t: "Michelle's English Study 英文學習", d: "15 English articles from CEFR B1 to C2 · AI UK/US voice, vocabulary pronunciation, reflective questions and Chinese translation", u: "english-study/index.html", aud: "michelle", sub: "thinking", type: "file" },
+                { t: "Michelle's English Study 英文學習", d: "15 English articles from CEFR B1 to C2 · AI UK/US voice, vocabulary pronunciation, reflective questions and Chinese translation", u: "english-study/index.html", aud: "michelle", sub: "english", type: "file" },
         { t: "S1 Admission 升中選校比較與面試訓練", d: "五校比較、加權指數、面試日期與內容，以及中文面試訓練、英文自我介紹與 Read Aloud 練習", u: "s1admission/index.html", aud: "michelle", sub: "future", type: "file" },
         { t: "Music 音樂", d: "Piano self-practice from scales to songs, singing practice, and returning to school as an experienced music teacher · 鋼琴與歌唱自學、重返學校任教音樂", u: "music/index.html", aud: "michelle", sub: "music", type: "file" },
         { t: "Speaking Skills 演說技巧", d: "Chinese and English speaking practice, daily routine, recording self-review and learning links (TED, YouTube, MasterClass, Disney+, Netflix) · 中英文演說練習、每日練習與學習連結", u: "speaking/index.html", aud: "michelle", sub: "thinking", type: "file" },
@@ -451,7 +452,7 @@
         { key: "michelle", who: "Her Own Shelf", title: "Michelle's own", sub: "Your own learning and life pages" },
         { key: "daughters", who: "The Study Library", title: "For my daughters", sub: "Study pages — school subjects, dictation revision and reading" }
       ];
-      var ORDER = { daughters: ["chinese", "english", "gs"], michelle: ["thinking", "ai", "healthlife", "music", "finance", "future", "creative"] };
+      var ORDER = { daughters: ["chinese", "english", "gs"], michelle: ["thinking", "english", "ai", "healthlife", "music", "finance", "future", "creative"] };
 
       var state = { q: "", aud: "all", sub: "all" };
       var main = document.getElementById("main");
